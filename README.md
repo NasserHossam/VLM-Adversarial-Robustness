@@ -9,11 +9,14 @@ SmolVLM-256M VLM with L-inf PGD and measures how much of each attack is left aft
 > but an attacker who optimises *through* them (EOT) fools it on **100%** of images under every
 > transform, at the same invisible 8/255 budget and only minutes per image on a laptop CPU.
 > Transforms that happen to remove an attack are not a defence.
+> Two limits: the EOT attack carries over to new colour, noise and codec changes but only partly to
+> stronger compression, resizing and rotation; and in the model's own free-text answers it reliably
+> breaks the true answer (96%) but rarely makes the model say the attacker's chosen class (17%).
 >
 > ![Attack survival](figures/survival.png)
 
-Full write-up: [REPORT.md](REPORT.md) · Status: four experiments done on CLIP and SmolVLM-256M;
-unseen-transform and free-answer checks running; a larger VLM (Qwen2.5-VL-3B, GPU) is next.
+Full write-up: [REPORT.md](REPORT.md) · Status: six experiments done on CLIP and SmolVLM-256M;
+a larger VLM (Qwen2.5-VL-3B, GPU) is next.
 
 ## Results
 
@@ -49,7 +52,21 @@ Findings:
    SmolVLM under all 8 transforms on 40/40 images, untargeted and targeted, with the same 8/255
    budget. It is more expensive - median 10 steps x 4 transforms vs. 1-3 plain steps - but still
    only minutes per image on a laptop CPU.
-5. SmolVLM's clean accuracy is 81% with the open question "What is the main object?";
+5. **EOT only partly generalises to unseen transforms** ([results/step5_heldout_table.md](results/step5_heldout_table.md),
+   40 images). It keeps 83-100% (untargeted and targeted) under WebP, brightness, saturation and sensor
+   noise, but falls to 53-78% untargeted / 11-22% targeted under JPEG 30, downscale 1/3 and a 5°
+   rotation, and 38% / 3% under a crop + shrink + JPEG "messenger" chain. The plain attack gets
+   0-31% on those. Colour and noise changes barely hurt either attack; geometry and strong
+   compression are what remove them.
+6. **In free-text answers the attack breaks the true answer but rarely says the target**
+   ([results/step6_free_answers.csv](results/step6_free_answers.csv)). With no transform, 96% of EOT
+   untargeted images make SmolVLM stop naming the true object ("Fish." becomes "Dog."), but only 17%
+   of targeted images make it name the chosen class; it says something else ("Parrot.",
+   "Guitar Case."). Under JPEG 50 / crop / messenger chain: 85 / 90 / 48% untargeted, 11 / 10 / 0%
+   targeted. The 100% targeted rate above is a ranking among 10 class names, not what the model says.
+
+   ![Unseen transforms](figures/heldout.png)
+7. SmolVLM's clean accuracy is 81% with the open question "What is the main object?";
    listing the 10 options in the prompt made it worse (30%), so the open question is used.
 
 **Control: random noise.** Random +/-8/255 sign noise ([src/control_noise.py](src/control_noise.py))
@@ -59,8 +76,10 @@ flips 1% of CLIP's answers (0-1% under every transform) and 12% of SmolVLM's.
 so it is a minimal attack - its fragility (finding 2) is partly a consequence of that. The EOT attack
 was checked during optimisation on differentiable copies of the transforms; 2 of 80 runs did not pass
 that check after 20 steps, but all 80 images succeed under the real PIL transforms and SmolVLM's real
-preprocessing ([results/eval_vlm_eot.log](results/eval_vlm_eot.log)). Results are for one small VLM,
-10 classes and a closed answer set.
+preprocessing ([results/eval_vlm_eot.log](results/eval_vlm_eot.log)). Free-text answers are matched
+to classes by keywords, which misses some reasonable answers ("clock tower" for church), so free-text
+clean accuracy is only 60% and the free-text rates rest on 20-27 images. Results are for one small VLM
+and 10 classes.
 
 ## Setup
 Python 3.12. Local runs are CPU only; larger VLMs run on a Colab or Kaggle GPU.
@@ -95,6 +114,9 @@ Datasets download to `~/datasets` (override with `VLM_DATA_DIR`); model weights 
 | `python evaluate.py vlm-eot` | EOT attack under each transform | 1 h |
 | `python plot.py` | Survival figure | seconds |
 | `python plot_examples.py` | Example-images figure | seconds |
+| `python evaluate.py heldout` | Plain and EOT attacks under 8 unseen transforms | 1.5 h |
+| `python plot_heldout.py` | Unseen-transforms figure | seconds |
+| `python free_answer.py` | SmolVLM's own free-text answers on the EOT images | 1 h |
 
 ## Layout
 - `src/config.py` - shared settings (seed, epsilon, PGD steps, model ids, classes, paths)
@@ -104,8 +126,9 @@ Datasets download to `~/datasets` (override with `VLM_DATA_DIR`); model weights 
 - `src/attack_vlm.py` - L-inf PGD through SmolVLM (differentiable preprocessing in `models.py`)
 - `src/attack_eot.py` - EOT attack through differentiable versions of the transforms
 - `src/control_noise.py` - random-noise control
-- `src/transforms.py` - JPEG, downscale, screenshot, crop, blur
-- `src/evaluate.py`, `src/plot.py`, `src/plot_examples.py` - survival evaluation and figures
+- `src/transforms.py` - the 8 seen transforms and 8 held-out (unseen) ones
+- `src/evaluate.py`, `src/plot.py`, `src/plot_examples.py`, `src/plot_heldout.py` - survival evaluation and figures
+- `src/free_answer.py` - checks what SmolVLM actually says (free text, not ranked class names)
 - `src/check_env.py` - loads CLIP and the small VLM and runs one image through each
 - `results/` - JSON metrics and tables
 - `figures/` - all plots
