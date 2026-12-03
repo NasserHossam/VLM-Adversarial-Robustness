@@ -1,0 +1,13 @@
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights:  12%|#1        | 56/471 [00:00<00:00, 552.48it/s]Loading weights:  25%|##5       | 118/471 [00:00<00:00, 556.70it/s]Loading weights:  37%|###6      | 174/471 [00:00<00:00, 501.04it/s]Loading weights:  49%|####8     | 230/471 [00:00<00:00, 520.64it/s]Loading weights:  61%|######    | 285/471 [00:00<00:00, 525.71it/s]Loading weights:  72%|#######1  | 338/471 [00:00<00:00, 482.65it/s]Loading weights:  83%|########3 | 391/471 [00:00<00:00, 467.39it/s]Loading weights:  93%|#########3| 440/471 [00:00<00:00, 449.38it/s]Loading weights: 100%|##########| 471/471 [00:00<00:00, 478.58it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\.venv\Lib\site-packages\transformers\utils\generic.py:1040: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Idefics3ForConditionalGeneration.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+  SmolVLM-256M (EOT) none            {'clean_acc': 1.0, 'n_clean_correct': 40, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (261s)
+  SmolVLM-256M (EOT) jpeg_q95        {'clean_acc': 0.95, 'n_clean_correct': 38, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (261s)
+  SmolVLM-256M (EOT) jpeg_q75        {'clean_acc': 0.975, 'n_clean_correct': 39, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (267s)
+  SmolVLM-256M (EOT) jpeg_q50        {'clean_acc': 0.9, 'n_clean_correct': 36, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (259s)
+  SmolVLM-256M (EOT) downscale_50    {'clean_acc': 0.825, 'n_clean_correct': 33, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (260s)
+  SmolVLM-256M (EOT) screenshot_125  {'clean_acc': 0.95, 'n_clean_correct': 38, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (260s)
+  SmolVLM-256M (EOT) crop_90         {'clean_acc': 0.825, 'n_clean_correct': 33, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (260s)
+  SmolVLM-256M (EOT) blur_r1         {'clean_acc': 0.875, 'n_clean_correct': 35, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (260s)
+Saved C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\results\step2_survival.json
