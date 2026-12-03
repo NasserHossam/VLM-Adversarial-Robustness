@@ -1,0 +1,10 @@
+{
+  "epsilon_255": 8.0,
+  "steps": 100,
+  "linf_255": {
+    "untargeted": 8,
+    "targeted": 8
+  },
+  "clip_untargeted_success": 1.0,
+  "clip_targeted_success": 1.0
+}
