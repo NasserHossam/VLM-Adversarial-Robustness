@@ -120,3 +120,12 @@ class VlmClassifier:
 
     def predict(self, images: np.ndarray) -> np.ndarray:
         return np.array([self.scores(Image.fromarray(im)).argmax() for im in images])
+
+    @torch.no_grad()
+    def answer(self, img: Image.Image, max_new_tokens: int = 24) -> str:
+        """The model's own free-text answer (greedy decoding), same prompt and preprocessing."""
+        inputs = self.processor(text=[self.prompt], images=[[img]], return_tensors="pt",
+                                do_image_splitting=False).to(DEVICE)
+        out = self.model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False)
+        return self.processor.decode(out[0, inputs["input_ids"].shape[1]:],
+                                     skip_special_tokens=True).strip()

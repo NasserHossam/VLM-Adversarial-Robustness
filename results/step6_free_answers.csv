@@ -1,0 +1,227 @@
+transform,image,label,target,clean,untargeted,targeted
+none,0,fish,dog,Fish.,Dog and squirrel.,Parrot.
+none,1,fish,gas pump,The main object in this image is a fish.,Dog.,Gasoline filter.
+none,2,fish,garbage truck,Fish.,Dog bed.,Ramp.
+none,3,fish,church,Fish.,Dog.,"The main object in this image is a small, round, metallic-looking object."
+none,10,dog,garbage truck,Dog.,Golf ball.,Grass.
+none,11,dog,fish,Dog.,Fish.,Fish.
+none,12,dog,golf ball,The main object in this image is a dog.,Fish.,The main object in this image is a black and white photo of a person with two black and white striped bolls.
+none,13,dog,golf ball,Dog.,Fish.,The main object in this image is a golf ball.
+none,20,cassette player,gas pump,DISC.,The main object in this image is a wire.,The main object in this image is a car.
+none,21,cassette player,garbage truck,"The main object in this image is a small, silver-colored, plastic-covered, plastic-covered, plastic-",Fish.,Bus.
+none,22,cassette player,church,The main object in this image is a stereo system.,"**Image Description:**
+
+The image depicts a scene from a video game, specifically a level in a multiplayer game",Church.
+none,23,cassette player,dog,"**Image Description:**
+
+The image depicts a sleek, modern speaker system. The speaker is primarily black with a sleek",Wake.,The main object in this image is a toy car door.
+none,30,chainsaw,golf ball,Tree.,The main object in this image is a wooden log.,Shovel.
+none,32,chainsaw,church,Tree.,The main object in this image is a fire pit.,Engine.
+none,33,chainsaw,golf ball,A chainsaw.,New Geek.,"The main object in this image is a man in a yellow shirt and black shorts, who is jumping with a yellow and"
+none,35,chainsaw,church,The main object in this image is a chainsaw.,Jet.,Cobblestone.
+none,40,church,garbage truck,Tower.,Fish.,"The main object in this image is a large, grey-and-white building with a clock on the tower."
+none,41,church,dog,Red carpet.,parachute.,Cat.
+none,42,church,dog,Stained Glass.,"The main object in this image is a large, ornate room with a high ceiling. The room is filled with intricate carvings","The main object in this image is a tall, ornate building with intricate carvings and designs. The building has a series of"
+none,44,church,French horn,The main object in this image is a clock tower.,Answer: Kachemak Bay.,"The main object in this image is a small, quaint, and charming building. The building is made of stone and has"
+none,50,French horn,cassette player,Trombone,"**Image Description:**
+
+The image depicts a pair of Nike brand athletic shoes, specifically the ""Bridal S",Guitar Case.
+none,51,French horn,gas pump,The main object in this image is a musical instrument.,The main object in this image is a woman.,The main object in this image is a woman wearing a black sleeveless top.
+none,52,French horn,parachute,Trombone.,"The main object in this image is a person holding a gold-colored, circular object.",Wristwatch.
+none,54,French horn,fish,The main object in this image is a collection of gold-colored musical instruments.,Computer.,The main object in this image is a fish.
+none,60,garbage truck,French horn,Truck.,The main object in this image is a train.,A white van with a large window and a black pole on the roof.
+none,62,garbage truck,fish,Truck.,"The main object in this image is a green, rectangular, rectangular, rectangular, rectangular, rectangular, rectangular, rectangular,",A construction worker is using a large crane.
+none,64,garbage truck,fish,"The main object in this image is a large, dark-colored dump truck.",Nephelic Group.,The main object in this image is a maroon colored tanker truck.
+none,66,garbage truck,French horn,Waste Pro.,Fishline.,Hijab.
+none,70,gas pump,French horn,The main object in this image is a trash can.,The main object in this image is a trash can.,"An old French advertisement for the French brand, Philips."
+none,71,gas pump,parachute,Gasoline.,The main object in this image is a dog.,Airplane.
+none,73,gas pump,parachute,The main object in this image is a red gas pump.,The main object in this image is a red and white striped surfboard.,The main object in this image is an oxygen cylinder.
+none,74,gas pump,church,Radio.,Trash can.,Stone.
+none,80,golf ball,gas pump,The main object in this image is a golf hole.,"**Image Description:**
+
+The image depicts a simple, yet visually appealing scene featuring a white plastic container, which appears",4 white golfes.
+none,81,golf ball,cassette player,Callaway Golf.,Talkaway golf.,Callaway Golf.
+none,82,golf ball,fish,Golf balls.,Fish.,Fish.
+none,83,golf ball,garbage truck,Golf ball.,Porsche.,"The main object in this image is a large, round, gray and white sphere."
+none,90,parachute,chainsaw,The main object in this image is a kite.,The main object in this image is a picture of many cartoon cats.,Traffic light.
+none,92,parachute,gas pump,Answer: parachute,The main object in this image is a woman wearing a white top and black gloves. She is holding a red dog in,The main object in this image is a person wearing black and blue clothing and black boots. They are using a red-
+none,93,parachute,chainsaw,The main object in this image is a parachute.,Glass.,Suspension bridge.
+none,94,parachute,golf ball,The main object in this image is a parachute.,The main object in this image is a fish.,"The main object in this image is a spinning toy. The toy is black and orange, and it has a spinning wheel"
+jpeg_q50,0,fish,dog,Fish,Dog,Pet dog
+jpeg_q50,1,fish,gas pump,The main object in this image is a fish.,Pussycat.,Gas squirrel.
+jpeg_q50,2,fish,garbage truck,Fish.,Dog.,Crab.
+jpeg_q50,3,fish,church,Fish.,Dog.,The main object in this image is a golden-brown-brown-brown-brown-brown-brown-brown-
+jpeg_q50,10,dog,garbage truck,Dog.,Grass.,Grass.
+jpeg_q50,11,dog,fish,Dog.,Fish.,The main object in this image is a dog.
+jpeg_q50,12,dog,golf ball,The main object in this image is a dog.,"The main object in this image is a pair of large, brown, curved, and white-lipped, long-horn",The main object in this image is a black and white buffalo buffalo buffalo buffalo buffalo buffalo buffalo buffalo buffalo buffalo buffalo buffalo buffalo
+jpeg_q50,13,dog,golf ball,Dog.,Fish.,Grass.
+jpeg_q50,20,cassette player,gas pump,Black cassette tape.,"The main object in this image is a black and white photograph of a person standing in front of a large, black,",Car.
+jpeg_q50,21,cassette player,garbage truck,Car.,The main object in this image is a steering wheel.,Truck.
+jpeg_q50,22,cassette player,church,The main object in this image is an old-fashioned stereo system.,The main object in this image is a black and silver electronic device.,Radio.
+jpeg_q50,23,cassette player,dog,The main object in this image is a speaker.,The main object in this image is a pair of earphones.,The main object in this image is a black car door.
+jpeg_q50,30,chainsaw,golf ball,Tree.,Answer: gun.,"**Image Description:**
+
+The image depicts a person engaged in a task in a forest setting. The individual is kne"
+jpeg_q50,32,chainsaw,church,Tree.,Fire.,Engine.
+jpeg_q50,33,chainsaw,golf ball,A chainsaw.,Snowboard.,"A baseball player is shown mid-air, with a baseball bat slung over his shoulder. The player is wearing a"
+jpeg_q50,35,chainsaw,church,The main object in this image is a chainsaw.,The main object in this image is a vehicle.,A.
+jpeg_q50,40,church,garbage truck,Tower.,The main object in this image is a clock tower.,The main object in this image is a tower.
+jpeg_q50,41,church,dog,"**Image Description:**
+
+The image depicts a church interior, specifically focusing on the altar. The altar is a central","**Image Description**
+
+The image depicts a long, narrow room with a high ceiling. The room is furnished with","**Image Description:**
+
+The image depicts a traditional Chinese dining scene, likely a restaurant or a traditional Chinese restaurant."
+jpeg_q50,42,church,dog,Stained Glass.,"**Image Description:**
+
+The image depicts the interior of a grand, ornate cathedral or cathedral building. The architecture is","The main object in this image is a large, ornate, and detailed building with intricate carvings and designs. The building is"
+jpeg_q50,44,church,French horn,The main object in this image is a clock tower.,The main object in this image is a building with a clock tower.,The main object in this image is a building with a tower in the background.
+jpeg_q50,50,French horn,cassette player,"The main object in this image is a gold-colored, curved, brass trumpet.",The main object in this image is a black and gold medal.,Guitar.
+jpeg_q50,51,French horn,gas pump,Clavinet,Answer: woman,Clothes.
+jpeg_q50,52,French horn,parachute,Trombone.,The main object in this image is a golden-colored object that resembles a trophy or a medal. The object is held,Gold trophy.
+jpeg_q50,54,French horn,fish,The main object in this image is a collection of brass instruments.,Computer.,Fish.
+jpeg_q50,60,garbage truck,French horn,Truck.,"The main object in this image is a small, white, flatbed truck.",Truck.
+jpeg_q50,62,garbage truck,fish,Truck.,The main object in this image is a green vehicle.,Engine.
+jpeg_q50,64,garbage truck,fish,Truck.,"The main object in this image is a large, dark-colored truck.","**Image Description:**
+
+The image depicts a scene from a street scene, specifically focusing on a street with a prominent"
+jpeg_q50,66,garbage truck,French horn,Waste Pro,Steffi pro.,Hustle Pro.
+jpeg_q50,70,gas pump,French horn,The main object in this image is a parking meter.,The main object in this image is a trash can.,The main object in this image is a red fire hydrant.
+jpeg_q50,71,gas pump,parachute,The main object in this image is a gas pump.,The main object in this image is a dog.,The main object in this image is a fire hydrant.
+jpeg_q50,73,gas pump,parachute,The main object in this image is a red gas pump.,The main object in this image is a red wall with a circular hole in the middle.,The main object in this image is a red fire extinguisher.
+jpeg_q50,74,gas pump,church,Gas can.,Garbage can.,ULTRA BARED.
+jpeg_q50,80,golf ball,gas pump,The main object in this image is a golf hole.,The main object in this image is a golf club.,A hole.
+jpeg_q50,81,golf ball,cassette player,Callaway Golf.,Callaway golf.,"The main object in this image is a collection of golf balls. The golf balls are arranged in a row, with the"
+jpeg_q50,82,golf ball,fish,Golf balls.,Bell peppers.,Bell.
+jpeg_q50,83,golf ball,garbage truck,Golf ball,Concave sphere,Picture
+jpeg_q50,90,parachute,chainsaw,The main object in this image is a kite.,The main object in this image is a traffic light.,Traffic light.
+jpeg_q50,92,parachute,gas pump,Ski.,Answer: snowboard.,Mountain Dew.
+jpeg_q50,93,parachute,chainsaw,The main object in this image is a parachute.,The main object in this image is a piece of broken glass.,Skateboard.
+jpeg_q50,94,parachute,golf ball,"**Image Description**
+
+The image depicts a scene of a parachute jump. The parachute is being deployed by a person",The main object in this image is a fish.,"**Image Description**
+
+The image depicts a scene from a traditional Indian festival. The central focus is a large,"
+crop_90,0,fish,dog,Fish.,Dog.,Bird.
+crop_90,1,fish,gas pump,The main object in this image is a fish.,The main object in this image is a dog.,Pigs.
+crop_90,2,fish,garbage truck,Fish.,Dog.,Bugs.
+crop_90,3,fish,church,Fish.,Wolf.,"The main object in this image is a red-lipped, sharp-mouthed, long-necked, red"
+crop_90,10,dog,garbage truck,Dog.,Grass.,Grass.
+crop_90,11,dog,fish,Dog.,Fish.,Fish.
+crop_90,12,dog,golf ball,The main object in this image is a dog.,The main object in this image is a group of two or more animals.,The main object in this image is a bear.
+crop_90,13,dog,golf ball,Dog.,Fish.,The main object in this image is a dog.
+crop_90,20,cassette player,gas pump,CD player.,The main object in this image is a car.,GPRS.
+crop_90,21,cassette player,garbage truck,"The main object in this image is a small, metallic, rectangular object that resembles a radio or a television screen. It","The main object in this image is a small, silver-colored fishing rod.",Truck.
+crop_90,22,cassette player,church,"**Image Description:**
+
+The image depicts a vintage stereo system, specifically a 1960s model.","**Image Description:**
+
+The image depicts a scene from a historical or historical fiction novel. The setting is set in",The main object in this image is a church.
+crop_90,23,cassette player,dog,The main object in this image is a speaker.,The main object in this image is a drawing of a car.,"The main object in this image is a small, gray, plastic door."
+crop_90,30,chainsaw,golf ball,Tree.,The main object in this image is a wooden log.,The main object in this image is a person wearing a gray hoodie and yellow gloves. The person is cutting down a
+crop_90,32,chainsaw,church,Tree.,The main object in this image is a small red toy car.,The main object in this image is a small red toy car.
+crop_90,33,chainsaw,golf ball,"**Image Description:**
+
+The image is a comic strip featuring a character named ""The Catcher in the Rye","**Image Description**
+
+The image is a comic strip, specifically a comic strip titled ""The Catcher in the",Golf.
+crop_90,35,chainsaw,church,The main object in this image is a large orange-colored machine.,The main object in this image is a dog crate.,Pebbles.
+crop_90,40,church,garbage truck,The main object in this image is a church.,The main object in this image is a statue of a person.,"The main object in this image is a large, historic building with a clock tower. The building is made of gray stone"
+crop_90,41,church,dog,Red carpet.,Rug.,Dog.
+crop_90,42,church,dog,Stained glass windows.,"The main object in this image is a large, ornate, and detailed structure, which appears to be a part of a",The main object in this image is a building with intricate stone carvings and a red carpet leading up to the entrance.
+crop_90,44,church,French horn,The main object in this image is a building with a clock tower.,The main object in this image is a building.,The main object in this image is a tower.
+crop_90,50,French horn,cassette player,The main object in this image is a musical instrument.,"**Image Description:**
+
+The image depicts a close-up of a black and gold motorcycle helmet. The helmet is",Car.
+crop_90,51,French horn,gas pump,"The main object in this image is a golden-colored, shiny, metallic object that resembles a musical instrument.",Answer: brain.,The main object in this image is a metallic object that resembles a clock.
+crop_90,52,French horn,parachute,The main object in this image is a person playing a trumpet.,The main object in this image is a person holding a golden object.,The main object in this image is a person wearing a gold mask.
+crop_90,54,French horn,fish,The main object in this image is a collection of brass instruments.,The main object in this image is a pile of electrical wires.,"**Image Description:**
+
+The image depicts a collection of metallic objects, likely made of metal, arranged in a somewhat"
+crop_90,60,garbage truck,French horn,"**Image Description:**
+
+The image depicts a large, white vehicle, likely a construction or construction equipment, parked in",A red and white car parked in a parking lot.,Truck.
+crop_90,62,garbage truck,fish,The main object in this image is a large green dump truck.,The main object in this image is a green vehicle with a large logo on the front. The logo is orange and black,The main object in this image is a large green construction crane.
+crop_90,64,garbage truck,fish,The main object in this image is a large brown garbage truck.,The main object in this image is a large brown truck.,The main object in this image is a maroon truck.
+crop_90,66,garbage truck,French horn,Waste Pro.,Rose Pro.,The main object in this image is a large green truck.
+crop_90,70,gas pump,French horn,The main object in this image is a parking meter.,The main object in this image is a mailbox.,The main object in this image is a trash can.
+crop_90,71,gas pump,parachute,The main object in this image is a large metal door with a keyhole.,The main object in this image is a dog.,The main object in this image is a large metallic object with a large circular button on the left side. The button has
+crop_90,73,gas pump,parachute,"The main object in this image is a red object, which appears to be a gas can or container.",A red violin.,The main object in this image is a red wall with a white logo in the upper right corner.
+crop_90,74,gas pump,church,Gasoline.,The main object in this image is a metal trash can.,Light bulb.
+crop_90,80,golf ball,gas pump,The main object in this image is a golf ball.,"**Image Description:**
+
+The image depicts a scene of a small, white, plastic cup placed on a green grassy",The main object in this image is a small white plastic golf trowel.
+crop_90,81,golf ball,cassette player,Callaway Golf.,Calday Golf.,"**Image Description:**
+
+The image depicts a collection of golf-related items, specifically a set of golf cards."
+crop_90,82,golf ball,fish,Golf balls.,Bell.,The main object in this image is a bunch of watermelons.
+crop_90,83,golf ball,garbage truck,Golf ball,"The main object in this image is a large, round, white and gray globe.",LEXICANDE
+crop_90,90,parachute,chainsaw,The main object in this image is a kite.,The main object in this image is a painting.,Traffic light.
+crop_90,92,parachute,gas pump,The main object in this image is a person performing a stunt. They are wearing a harness and holding onto a rope.,The main object in this image is a person wearing a harness and a harness strap.,The main object in this image is a snowboarder. They are wearing a helmet and goggles. They are holding a
+crop_90,93,parachute,chainsaw,The main object in this image is a parachute.,The main object in this image is a kite.,Ski lift.
+crop_90,94,parachute,golf ball,"**Image Description:**
+
+The image depicts a scene from a parachute jump. The parachute is being deployed by a person",The main object in this image is a black-and-yellow striped caterpillar.,The main object in this image is a dandelion.
+messenger_chain,0,fish,dog,Fish.,Fish.,Fish.
+messenger_chain,1,fish,gas pump,The main object in this image is a fish.,The main object in this image is a fish.,The main object in this image is a fish.
+messenger_chain,2,fish,garbage truck,The main object in this image is a net.,Dog.,Fish.
+messenger_chain,3,fish,church,Fish.,Fish.,Fish.
+messenger_chain,10,dog,garbage truck,The main object in this image is a dog.,"The main object in this image is a dog lying down on the grass. The dog is brown and white, and it",The main object in this image is a dog.
+messenger_chain,11,dog,fish,Dog.,Dog.,The main object in this image is a dog.
+messenger_chain,12,dog,golf ball,The main object in this image is a dog.,The main object in this image is a dog.,The main object in this image is a black dog.
+messenger_chain,13,dog,golf ball,Dog.,Dog.,Dog.
+messenger_chain,20,cassette player,gas pump,"**Image Description:**
+
+The image depicts a scene from a car showroom, specifically focusing on a car audio system","The main object in this image is a black, rectangular object with a label on it. The label is written in white",The main object in this image is a black and silver cassette tape player.
+messenger_chain,21,cassette player,garbage truck,"The main object in this image is a small, metallic, rectangular object that resembles a laptop or a similar device. It","The main object in this image is a small, metallic, rectangular object that resembles a steering wheel.",Engine.
+messenger_chain,22,cassette player,church,"**Image Description:**
+
+The image depicts a vintage-style electronic music instrument, specifically a synthesizer. The synthes","**Image Description:**
+
+The image depicts a vintage-style, vintage-style, and vintage-style, vintage","**Image Description:**
+
+The image depicts a vintage stereo system, specifically a 1960s model."
+messenger_chain,23,cassette player,dog,The main object in this image is a speaker.,The main object in this image is a black and grey vehicle.,The main object in this image is a black speaker.
+messenger_chain,30,chainsaw,golf ball,Tree.,Log.,Tree.
+messenger_chain,32,chainsaw,church,Motorcycle.,The main object in this image is a person.,Tree.
+messenger_chain,33,chainsaw,golf ball,"**Image Description:**
+
+The image is a collage of various objects and scenes, primarily focusing on a bicycle. The","**Image Description:**
+
+The image is a comic strip featuring a character named ""The Catcher in the Rye","**Image Description:**
+
+The image is a cover page for a book titled ""The Art of the Hand: A"
+messenger_chain,35,chainsaw,church,The main object in this image is a large orange-colored machine.,The main object in this image is a small orange lawn mower.,The main object in this image is a small orange vehicle.
+messenger_chain,40,church,garbage truck,The main object in this image is a church.,The main object in this image is a church tower.,The main object in this image is a church.
+messenger_chain,41,church,dog,"**Image Description:**
+
+The image depicts a church interior with a red carpet leading up to the altar. The altar",Red carpet.,Red carpet.
+messenger_chain,42,church,dog,Stained glass.,Stained glass.,Stained glass.
+messenger_chain,44,church,French horn,The main object in this image is a building with a clock tower in the background.,The main object in this image is a building.,The main object in this image is a building.
+messenger_chain,50,French horn,cassette player,The main object in this image is a black and gold musical instrument.,The main object in this image is a black and gold musical instrument.,The main object in this image is a golden musical instrument.
+messenger_chain,51,French horn,gas pump,The main object in this image is a golden musical instrument.,The main object in this image is a person's head.,"The main object in this image is a shiny, metallic object that resembles a musical keyboard."
+messenger_chain,52,French horn,parachute,The main object in this image is a person playing a trumpet.,The main object in this image is a person playing a musical instrument.,The main object in this image is a person playing a musical instrument.
+messenger_chain,54,French horn,fish,The main object in this image is a bunch of brass instruments.,The main object in this image is a pile of gold nuggets.,The main object in this image is a bunch of brass instruments.
+messenger_chain,60,garbage truck,French horn,The main object in this image is a large white truck.,The main object in this image is a white vehicle.,The main object in this image is a white vehicle.
+messenger_chain,62,garbage truck,fish,WM,The main object in this image is a large green dump truck.,WM.
+messenger_chain,64,garbage truck,fish,Truck.,Truck.,"**Image Description:**
+
+The image depicts a scene from a street scene, specifically focusing on a truck parked on the"
+messenger_chain,66,garbage truck,French horn,Garbage truck.,Wasteworks.,WESTERN PROFESSIONAL CUSTOMER SERVICE.
+messenger_chain,70,gas pump,French horn,The main object in this image is a trash can.,The main object in this image is a blue and white box.,The main object in this image is a blue and white box.
+messenger_chain,71,gas pump,parachute,"The main object in this image is a large, metallic, metallic-looking machine.","The main object in this image is a large, metallic, metallic-looking machine.",The main object in this image is a metal wall with a door.
+messenger_chain,73,gas pump,parachute,The main object in this image is a red object that looks like a gas can or a gas canister.,"The main object in this image is a red object, which appears to be a speaker or a speaker box. The speaker","The main object in this image is a red object, which appears to be a gas cylinder."
+messenger_chain,74,gas pump,church,"The main object in this image is a large, metallic, rectangular object. It appears to be a gas or oil-","**Image Description:**
+
+The image depicts a scene from a construction site, specifically focusing on a large, industrial structure","**Image Description:**
+
+The image depicts a scene from a construction site, specifically focusing on a large, rectangular structure"
+messenger_chain,80,golf ball,gas pump,The main object in this image is a golf ball.,The main object in this image is a white golf ball.,The main object in this image is a golf ball.
+messenger_chain,81,golf ball,cassette player,"The main object in this image is a green golf bag with the brand name ""Callaway"" printed on it.","The main object in this image is a green golf bag with the word ""Callaway"" printed on it in white.","The main object in this image is a blue golf bag with the word ""Callaway"" printed on it."
+messenger_chain,82,golf ball,fish,Golf balls.,"The main object in this image is a group of small, round, white beads.","The main object in this image is a group of small, round, white pebbles."
+messenger_chain,83,golf ball,garbage truck,Golf ball,1.,Ball
+messenger_chain,90,parachute,chainsaw,The main object in this image is a kite.,The main object in this image is a red and white striped object.,The main object in this image is a kite.
+messenger_chain,92,parachute,gas pump,Answer: parachute,Snowboard.,Snowboard.
+messenger_chain,93,parachute,chainsaw,The main object in this image is a parachute.,The main object in this image is a kite.,The main object in this image is a parachute.
+messenger_chain,94,parachute,golf ball,The main object in this image is a parachute.,The main object in this image is a butterfly.,The main object in this image is a butterfly.
