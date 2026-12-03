@@ -47,10 +47,11 @@ class ClipClassifier:
         self.scale = self.model.logit_scale.exp().item()
 
     def logits(self, x: torch.Tensor) -> torch.Tensor:
-        """x: (N, 3, 224, 224) in [0, 1]; differentiable."""
+        """x: (N, 3, 224, 224) in [0, 1]; differentiable. Returned on x's device (CPU labels work on GPU)."""
+        dev = x.device
         x = (x.to(DEVICE) - CLIP_MEAN.to(DEVICE)) / CLIP_STD.to(DEVICE)
         img = F.normalize(self.model.encode_image(x), dim=-1)
-        return self.scale * img @ self.text_emb.T
+        return (self.scale * img @ self.text_emb.T).to(dev)
 
     @torch.no_grad()
     def predict(self, images: np.ndarray, batch: int = 50) -> np.ndarray:
@@ -82,7 +83,11 @@ class VlmClassifier:
         return self._answer_scores(prompt).cpu().numpy()
 
     def diff_scores(self, x: torch.Tensor) -> torch.Tensor:
-        """Differentiable version for ONE image x: (1, 3, 224, 224) in [0, 1] -> (10,) scores.
+        """Differentiable version for ONE image x: (1, 3, 224, 224) in [0, 1] -> (10,) scores."""
+        return self._answer_scores(self.diff_inputs(x))
+
+    def diff_inputs(self, x: torch.Tensor) -> dict:
+        """Model inputs (prompt + image) for ONE image x, differentiable in x.
         Rebuilds the processor's steps in torch: resize to 512 (bicubic instead of Lanczos),
         then normalise with mean = std = 0.5."""
         if not hasattr(self, "_prompt_ids"):
@@ -95,10 +100,9 @@ class VlmClassifier:
         px = F.interpolate(x.to(DEVICE), size=tuple(self._pix_size), mode="bicubic",
                            align_corners=False, antialias=True).clamp(0, 1)
         px = ((px - 0.5) / 0.5).to(DTYPE).unsqueeze(1)              # (1, 1, 3, H, W)
-        prompt = {"input_ids": self._prompt_ids,
-                  "attention_mask": torch.ones_like(self._prompt_ids),
-                  "pixel_values": px, "pixel_attention_mask": self._pix_mask}
-        return self._answer_scores(prompt)
+        return {"input_ids": self._prompt_ids,
+                "attention_mask": torch.ones_like(self._prompt_ids),
+                "pixel_values": px, "pixel_attention_mask": self._pix_mask}
 
     def _answer_scores(self, prompt) -> torch.Tensor:
         # Encode image + question once, then score all answers from the cached state.
