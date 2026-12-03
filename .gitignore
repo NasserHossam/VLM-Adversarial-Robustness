@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Datasets (downloaded to ~/datasets, never committed)
+data/
+datasets/
+
+# Model weights (Hugging Face cache lives in ~/.cache/huggingface)
+models/*.pt
+models/*.pth
+models/*.safetensors
+
+# Large adversarial image dumps
+results/**/*.npz
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
