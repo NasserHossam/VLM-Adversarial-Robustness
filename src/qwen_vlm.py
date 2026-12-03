@@ -31,9 +31,14 @@ class QwenClassifier:
     def __init__(self, model_id: str = QWEN):
         self.processor = AutoProcessor.from_pretrained(model_id)
         self.model = AutoModelForImageTextToText.from_pretrained(model_id, dtype=QWEN_DTYPE)
-        self.model.eval().to(DEVICE)
+        self.model.to(DEVICE)
         for p in self.model.parameters():
             p.requires_grad_(False)
+        # Gradients for 10 answers x 3B parameters do not fit a 15 GB T4: recompute each layer in
+        # the backward pass instead of storing it. HF only checkpoints in train mode, which changes
+        # nothing else here (Qwen's dropout is 0); generation switches to eval mode.
+        self.model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+        self.model.train()
         ip = self.processor.image_processor
         self.patch, self.merge, self.tps = ip.patch_size, ip.merge_size, ip.temporal_patch_size
         self.mean = torch.tensor(ip.image_mean).view(1, 3, 1, 1)
@@ -81,8 +86,9 @@ class QwenClassifier:
             full[k, :L], full[k, L:L + len(a)], mask[k, :L + len(a)] = ids[0], torch.tensor(a), 1
         out = self.model(input_ids=full.to(DEVICE), attention_mask=mask.to(DEVICE),
                          pixel_values=pv.to(DEVICE, QWEN_DTYPE).repeat(n, 1),
-                         image_grid_thw=grid.repeat(n, 1).to(DEVICE))
-        lp = out.logits[:, L - 1:L - 1 + A].float().log_softmax(-1)
+                         image_grid_thw=grid.repeat(n, 1).to(DEVICE),
+                         logits_to_keep=A + 1)             # only positions L-1 .. L+A-1
+        lp = out.logits[:, :A].float().log_softmax(-1)
         return torch.stack([lp[k, torch.arange(len(a)), torch.tensor(a, device=lp.device)].sum()
                             for k, a in enumerate(self.answers)]).cpu()
 
@@ -100,5 +106,7 @@ class QwenClassifier:
     @torch.no_grad()
     def answer(self, img: Image.Image, max_new_tokens: int = 24) -> str:
         inputs = self.processor(text=[self.prompt], images=[img], return_tensors="pt").to(DEVICE)
+        self.model.eval()
         out = self.model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False)
+        self.model.train()
         return self.processor.decode(out[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip()
