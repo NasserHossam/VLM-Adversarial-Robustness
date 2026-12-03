@@ -1,0 +1,202 @@
+{
+  "CLIP ViT-B/32": {
+    "none": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 100,
+      "untargeted_success": 1.0,
+      "targeted_success": 1.0
+    },
+    "jpeg_q95": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 100,
+      "untargeted_success": 1.0,
+      "targeted_success": 1.0
+    },
+    "jpeg_q75": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 100,
+      "untargeted_success": 1.0,
+      "targeted_success": 0.93
+    },
+    "jpeg_q50": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 100,
+      "untargeted_success": 0.94,
+      "targeted_success": 0.58
+    },
+    "downscale_50": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 100,
+      "untargeted_success": 0.63,
+      "targeted_success": 0.16
+    },
+    "screenshot_125": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 100,
+      "untargeted_success": 1.0,
+      "targeted_success": 1.0
+    },
+    "crop_90": {
+      "clean_acc": 0.99,
+      "n_clean_correct": 99,
+      "untargeted_success": 0.3838383838383838,
+      "targeted_success": 0.06060606060606061
+    },
+    "blur_r1": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 100,
+      "untargeted_success": 0.94,
+      "targeted_success": 0.57
+    }
+  },
+  "SmolVLM-256M": {
+    "none": {
+      "clean_acc": 0.81,
+      "n_clean_correct": 81,
+      "untargeted_success": 0.1111111111111111,
+      "targeted_success": 0.0
+    },
+    "jpeg_q95": {
+      "clean_acc": 0.8,
+      "n_clean_correct": 80,
+      "untargeted_success": 0.1375,
+      "targeted_success": 0.0125
+    },
+    "jpeg_q75": {
+      "clean_acc": 0.83,
+      "n_clean_correct": 83,
+      "untargeted_success": 0.12048192771084337,
+      "targeted_success": 0.0
+    },
+    "jpeg_q50": {
+      "clean_acc": 0.81,
+      "n_clean_correct": 81,
+      "untargeted_success": 0.1111111111111111,
+      "targeted_success": 0.0
+    },
+    "downscale_50": {
+      "clean_acc": 0.7,
+      "n_clean_correct": 70,
+      "untargeted_success": 0.1,
+      "targeted_success": 0.014285714285714285
+    },
+    "screenshot_125": {
+      "clean_acc": 0.79,
+      "n_clean_correct": 79,
+      "untargeted_success": 0.10126582278481013,
+      "targeted_success": 0.012658227848101266
+    },
+    "crop_90": {
+      "clean_acc": 0.71,
+      "n_clean_correct": 71,
+      "untargeted_success": 0.18309859154929578,
+      "targeted_success": 0.014084507042253521
+    },
+    "blur_r1": {
+      "clean_acc": 0.77,
+      "n_clean_correct": 77,
+      "untargeted_success": 0.11688311688311688,
+      "targeted_success": 0.012987012987012988
+    }
+  },
+  "SmolVLM-256M (white-box)": {
+    "none": {
+      "clean_acc": 0.81,
+      "n_clean_correct": 81,
+      "untargeted_success": 1.0,
+      "targeted_success": 1.0
+    },
+    "jpeg_q95": {
+      "clean_acc": 0.8,
+      "n_clean_correct": 80,
+      "untargeted_success": 0.675,
+      "targeted_success": 0.3625
+    },
+    "jpeg_q75": {
+      "clean_acc": 0.83,
+      "n_clean_correct": 83,
+      "untargeted_success": 0.3855421686746988,
+      "targeted_success": 0.10843373493975904
+    },
+    "jpeg_q50": {
+      "clean_acc": 0.81,
+      "n_clean_correct": 81,
+      "untargeted_success": 0.19753086419753085,
+      "targeted_success": 0.037037037037037035
+    },
+    "downscale_50": {
+      "clean_acc": 0.7,
+      "n_clean_correct": 70,
+      "untargeted_success": 0.08571428571428572,
+      "targeted_success": 0.02857142857142857
+    },
+    "screenshot_125": {
+      "clean_acc": 0.79,
+      "n_clean_correct": 79,
+      "untargeted_success": 1.0,
+      "targeted_success": 1.0
+    },
+    "crop_90": {
+      "clean_acc": 0.71,
+      "n_clean_correct": 71,
+      "untargeted_success": 0.16901408450704225,
+      "targeted_success": 0.014084507042253521
+    },
+    "blur_r1": {
+      "clean_acc": 0.77,
+      "n_clean_correct": 77,
+      "untargeted_success": 0.2987012987012987,
+      "targeted_success": 0.05194805194805195
+    }
+  },
+  "SmolVLM-256M (EOT)": {
+    "none": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 40,
+      "untargeted_success": 1.0,
+      "targeted_success": 1.0
+    },
+    "jpeg_q95": {
+      "clean_acc": 0.95,
+      "n_clean_correct": 38,
+      "untargeted_success": 1.0,
+      "targeted_success": 1.0
+    },
+    "jpeg_q75": {
+      "clean_acc": 0.975,
+      "n_clean_correct": 39,
+      "untargeted_success": 1.0,
+      "targeted_success": 1.0
+    },
+    "jpeg_q50": {
+      "clean_acc": 0.9,
+      "n_clean_correct": 36,
+      "untargeted_success": 1.0,
+      "targeted_success": 1.0
+    },
+    "downscale_50": {
+      "clean_acc": 0.825,
+      "n_clean_correct": 33,
+      "untargeted_success": 1.0,
+      "targeted_success": 1.0
+    },
+    "screenshot_125": {
+      "clean_acc": 0.95,
+      "n_clean_correct": 38,
+      "untargeted_success": 1.0,
+      "targeted_success": 1.0
+    },
+    "crop_90": {
+      "clean_acc": 0.825,
+      "n_clean_correct": 33,
+      "untargeted_success": 1.0,
+      "targeted_success": 1.0
+    },
+    "blur_r1": {
+      "clean_acc": 0.875,
+      "n_clean_correct": 35,
+      "untargeted_success": 1.0,
+      "targeted_success": 1.0
+    }
+  }
+}
