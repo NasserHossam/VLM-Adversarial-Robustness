@@ -1,0 +1,23 @@
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights:  18%|#8        | 87/471 [00:00<00:00, 808.41it/s]Loading weights:  36%|###5      | 168/471 [00:00<00:00, 768.65it/s]Loading weights:  52%|#####2    | 245/471 [00:00<00:00, 730.97it/s]Loading weights:  68%|######7   | 319/471 [00:00<00:00, 662.14it/s]Loading weights:  82%|########1 | 386/471 [00:00<00:00, 643.87it/s]Loading weights:  96%|#########5| 451/471 [00:00<00:00, 583.60it/s]Loading weights: 100%|##########| 471/471 [00:00<00:00, 662.73it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\.venv\Lib\site-packages\transformers\utils\generic.py:1040: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Idefics3ForConditionalGeneration.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+  SmolVLM-256M (white-box, EOT subset) none            {'clean_acc': 1.0, 'n_clean_correct': 40, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (308s)
+  SmolVLM-256M (white-box, EOT subset) jpeg_q30        {'clean_acc': 0.9, 'n_clean_correct': 36, 'untargeted_success': 0.1388888888888889, 'targeted_success': 0.0}  (363s)
+  SmolVLM-256M (white-box, EOT subset) webp_q75        {'clean_acc': 0.9, 'n_clean_correct': 36, 'untargeted_success': 0.3055555555555556, 'targeted_success': 0.027777777777777776}  (425s)
+  SmolVLM-256M (white-box, EOT subset) downscale_33    {'clean_acc': 0.675, 'n_clean_correct': 27, 'untargeted_success': 0.1111111111111111, 'targeted_success': 0.0}  (363s)
+  SmolVLM-256M (white-box, EOT subset) rotate_5        {'clean_acc': 0.75, 'n_clean_correct': 30, 'untargeted_success': 0.16666666666666666, 'targeted_success': 0.0}  (339s)
+  SmolVLM-256M (white-box, EOT subset) brightness_0.8  {'clean_acc': 0.9, 'n_clean_correct': 36, 'untargeted_success': 1.0, 'targeted_success': 0.9166666666666666}  (380s)
+  SmolVLM-256M (white-box, EOT subset) saturation_1.3  {'clean_acc': 0.95, 'n_clean_correct': 38, 'untargeted_success': 1.0, 'targeted_success': 0.9473684210526315}  (396s)
+  SmolVLM-256M (white-box, EOT subset) sensor_noise_4  {'clean_acc': 0.95, 'n_clean_correct': 38, 'untargeted_success': 0.9473684210526315, 'targeted_success': 0.8421052631578947}  (383s)
+  SmolVLM-256M (white-box, EOT subset) messenger_chain {'clean_acc': 0.725, 'n_clean_correct': 29, 'untargeted_success': 0.0, 'targeted_success': 0.0}  (351s)
+  SmolVLM-256M (EOT) none            {'clean_acc': 1.0, 'n_clean_correct': 40, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (400s)
+  SmolVLM-256M (EOT) jpeg_q30        {'clean_acc': 0.9, 'n_clean_correct': 36, 'untargeted_success': 0.7777777777777778, 'targeted_success': 0.2222222222222222}  (560s)
+  SmolVLM-256M (EOT) webp_q75        {'clean_acc': 0.9, 'n_clean_correct': 36, 'untargeted_success': 1.0, 'targeted_success': 0.8333333333333334}  (622s)
+  SmolVLM-256M (EOT) downscale_33    {'clean_acc': 0.675, 'n_clean_correct': 27, 'untargeted_success': 0.5555555555555556, 'targeted_success': 0.1111111111111111}  (644s)
+  SmolVLM-256M (EOT) rotate_5        {'clean_acc': 0.75, 'n_clean_correct': 30, 'untargeted_success': 0.5333333333333333, 'targeted_success': 0.13333333333333333}  (569s)
+  SmolVLM-256M (EOT) brightness_0.8  {'clean_acc': 0.9, 'n_clean_correct': 36, 'untargeted_success': 1.0, 'targeted_success': 0.9722222222222222}  (547s)
+  SmolVLM-256M (EOT) saturation_1.3  {'clean_acc': 0.95, 'n_clean_correct': 38, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (867s)
+  SmolVLM-256M (EOT) sensor_noise_4  {'clean_acc': 0.95, 'n_clean_correct': 38, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (340s)
+  SmolVLM-256M (EOT) messenger_chain {'clean_acc': 0.725, 'n_clean_correct': 29, 'untargeted_success': 0.3793103448275862, 'targeted_success': 0.034482758620689655}  (338s)
+Saved C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\results\step5_heldout.json

@@ -4,7 +4,9 @@ For each model x transform: predict on clean, untargeted-adversarial and
 targeted-adversarial images after the transform. Attack success is measured only
 on images the model classifies correctly when clean (after the same transform).
 Output: results/step2_survival.json, results/step2_table.md
-Usage: python evaluate.py [clip|vlm|all|vlm-whitebox|vlm-eot]
+Usage: python evaluate.py [clip|vlm|all|vlm-whitebox|vlm-eot|heldout]
+heldout: SmolVLM white-box and EOT images under transforms the EOT attack never saw
+         (EOT subset only) -> results/step5_heldout.json, results/step5_heldout_table.md
 """
 import json
 import sys
@@ -16,9 +18,10 @@ from PIL import Image
 from config import RESULTS_DIR, IMAGE_SIZE
 from data import load_test_set
 from attack import ADV_FILE
-from transforms import TRANSFORMS
+from transforms import TRANSFORMS, HELDOUT_TRANSFORMS
 
 OUT = RESULTS_DIR / "step2_survival.json"
+HELDOUT_OUT = RESULTS_DIR / "step5_heldout.json"
 
 
 def to_clip_size(a):
@@ -28,13 +31,13 @@ def to_clip_size(a):
     return np.asarray(Image.fromarray(a).resize((IMAGE_SIZE, IMAGE_SIZE), Image.BICUBIC))
 
 
-def evaluate(clf, sets, labels, targets, fit=lambda a: a, subset=None):
+def evaluate(clf, sets, labels, targets, fit=lambda a: a, subset=None, transforms=TRANSFORMS):
     """subset: optional bool mask - only these images are evaluated (e.g. the EOT subset)."""
     if subset is not None:
         sets = {k: v[subset] for k, v in sets.items()}
         labels, targets = labels[subset], targets[subset]
     rows = {}
-    for tname, tf in TRANSFORMS.items():
+    for tname, tf in transforms.items():
         t0 = time.time()
         preds = {k: clf.predict(np.stack([fit(tf(a)) for a in imgs])) for k, imgs in sets.items()}
         ok = preds["clean"] == labels
@@ -49,7 +52,7 @@ def evaluate(clf, sets, labels, targets, fit=lambda a: a, subset=None):
     return rows
 
 
-def write_table(results):
+def write_table(results, out=RESULTS_DIR / "step2_table.md"):
     lines = []
     for model, rows in results.items():
         lines += [f"### {model}", "",
@@ -60,7 +63,7 @@ def write_table(results):
             lines.append(f"| {t} | {fmt(r['clean_acc'])} | {fmt(r['untargeted_success'])} "
                          f"| {fmt(r['targeted_success'])} |")
         lines.append("")
-    (RESULTS_DIR / "step2_table.md").write_text("\n".join(lines))
+    out.write_text("\n".join(lines))
 
 
 def main(which="all"):
@@ -96,6 +99,22 @@ def main(which="all"):
         clf.name = "SmolVLM-256M (EOT)"
         results[clf.name] = evaluate(clf, eot_sets, labels, adv["targets"], subset=eot["attacked"])
         OUT.write_text(json.dumps(results, indent=2))
+    if which == "heldout":        # transforms the EOT attack never optimised for
+        from models import VlmClassifier
+        from attack_vlm import VLM_ADV_FILE
+        from attack_eot import EOT_FILE
+        eot, wb = np.load(EOT_FILE), np.load(VLM_ADV_FILE)
+        held = json.loads(HELDOUT_OUT.read_text()) if HELDOUT_OUT.exists() else {}
+        clf = VlmClassifier()
+        for name, src in (("SmolVLM-256M (white-box, EOT subset)", wb), ("SmolVLM-256M (EOT)", eot)):
+            clf.name = name
+            s = {"clean": images, "untargeted": src["untargeted"], "targeted": src["targeted"]}
+            held[name] = evaluate(clf, s, labels, adv["targets"], subset=eot["attacked"],
+                                  transforms=HELDOUT_TRANSFORMS)
+            HELDOUT_OUT.write_text(json.dumps(held, indent=2))
+        write_table(held, RESULTS_DIR / "step5_heldout_table.md")
+        print(f"Saved {HELDOUT_OUT}")
+        return
     write_table(results)
     print(f"Saved {OUT}")
 
