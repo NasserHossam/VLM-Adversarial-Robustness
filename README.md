@@ -4,14 +4,18 @@ Do adversarial images that fool a vision-language model (VLM) survive everyday i
 such as JPEG compression, screenshots, resizing and cropping? This project attacks CLIP and the
 SmolVLM-256M VLM with L-inf PGD and measures how much of each attack is left after each transform.
 
-Status: experiments 1-3 done on CLIP and SmolVLM-256M; a larger VLM (Qwen2.5-VL-3B, GPU) is next.
+> [!IMPORTANT]
+> **Key result:** JPEG, resizing and cropping wipe out a naive attack on SmolVLM (as low as 9% success),
+> but an attacker who optimises *through* them (EOT) fools it on **100%** of images under every
+> transform, at the same invisible 8/255 budget and only minutes per image on a laptop CPU.
+> Transforms that happen to remove an attack are not a defence.
+>
+> ![Attack survival](figures/survival.png)
 
-Full write-up: [REPORT.md](REPORT.md).
-
-**Headline: everyday handling (JPEG, cropping, resizing, blur) stops a naive attack on SmolVLM, but gives no protection against an attacker who plans for it.** An EOT attack that optimises through the transforms fools SmolVLM on 100% of its images under every transform, targeted included.
+Full write-up: [REPORT.md](REPORT.md) · Status: four experiments done on CLIP and SmolVLM-256M;
+unseen-transform and free-answer checks running; a larger VLM (Qwen2.5-VL-3B, GPU) is next.
 
 ## Results
-![Attack survival](figures/survival.png)
 
 100 Imagenette images (10 classes), L-inf budget 8/255. Attack success is counted only on images
 the model gets right when clean, after the same transform. Full numbers:
