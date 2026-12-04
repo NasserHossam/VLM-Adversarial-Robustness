@@ -7,7 +7,9 @@ Author: Nasser Hossam · December 2026
 
 Everyday image handling stops a naive adversarial attack on a small vision-language model (VLM), but it does not stop an attacker who plans for it. With a budget of L∞ = 8/255, a transform-aware attack fooled SmolVLM-256M on 100% of 40 test images under all eight transforms tested. This held for both untargeted and targeted attacks, with JPEG down to quality 50, a 10% crop, 50% downscaling and a Gaussian blur. Two follow-up checks set its limits: the attack only partly survives *unseen* stronger compression, resizing and rotation, and in the model's own free-text answers it reliably destroys the true answer but rarely makes the model say the attacker's chosen class.
 
-The study uses 100 Imagenette images (10 classes). Each attack is measured after eight everyday transforms: JPEG at three qualities, 50% downscaling, a 125% "screenshot" rescale, a 90% centre crop and a Gaussian blur. Six findings:
+Two further experiments push both limits. A randomized input defence stops every non-adaptive attack but falls to an attack that optimises over its randomness, and a loss on the exact answer text makes the model say the chosen class on almost every image, except after an unseen chain of crop, shrink and JPEG.
+
+The study uses 100 Imagenette images (10 classes). Each attack is measured after eight everyday transforms: JPEG at three qualities, 50% downscaling, a 125% "screenshot" rescale, a 90% centre crop and a Gaussian blur. Eight findings:
 
 1. A projected-gradient-descent (PGD) attack on CLIP ViT-B/32 survives screenshots and high-quality JPEG completely. Crops and downscaling remove most of it, and targeted attacks are always more fragile than untargeted ones.
 2. The same images do not transfer to SmolVLM, whose vision encoder is SigLIP. They flip 11% of its answers, the same rate as random noise of the same size (12%).
@@ -15,6 +17,8 @@ The study uses 100 Imagenette images (10 classes). Each attack is measured after
 4. An Expectation-over-Transformation (EOT) attack [5] removes that fragility. It optimises through differentiable copies of the transforms, with straight-through gradients for JPEG [6], and reaches 100% under every transform at the same budget. It costs only about 15–20 times more gradient computations.
 5. Under eight *unseen* transforms the EOT attack keeps 83–100% success against new colour, brightness, noise and codec (WebP) changes, but falls to 53–78% untargeted and 11–22% targeted under JPEG 30, a 1/3 downscale and a 5° rotation. The plain attack gets 0–31% on those.
 6. When SmolVLM answers in free text, 96% of untargeted EOT images make it stop naming the true object, but only 17% of targeted images make it name the target. The 100% targeted rate is a ranking among 10 class names, not what the model says.
+7. A randomized defence (random shrink, random placement, random JPEG quality, 5 draws averaged) reduces the plain and EOT attacks to 0–18% at a cost of 15 points of clean accuracy. An adaptive EOT attack over the defence's own randomness still succeeds on 76% (untargeted) and 59% (targeted) of images.
+8. A targeted attack on the answer text itself makes SmolVLM's free answer the chosen class on 20 of 20 images with no transform and 18–19 of 20 after JPEG 50 or a crop. Under the unseen messenger chain it succeeds on none.
 
 Transforms that happen to remove an attack are therefore not a defence; robustness has to be measured against an attacker who knows the transforms.
 
@@ -32,6 +36,8 @@ An attacked image rarely reaches a model untouched. It is usually compressed to 
 4. Can an attacker who optimises through the transforms (EOT) make the attack survive all of them, and at what cost?
 5. Does that attack also survive transforms it was not optimised for?
 6. Does the attack change what the VLM actually *says*, not only how it ranks a fixed list of answers?
+7. Does a *randomized* transform defence, whose exact transform the attacker cannot know, hold up against an adaptive attack?
+8. Can a targeted attack on the generated text make the VLM say the attacker's chosen answer?
 
 **Threat model.** The attacker has full white-box access to the model's weights and gradients. The perturbation is bounded by L∞ ≤ 8/255 (pixels in [0, 1]), the standard budget for ImageNet-scale images [3]. Adversarial images are saved as 8-bit PNG, so the budget is measured after rounding. The defender does not train or change the model; the only "defence" is whatever transforms the image goes through on its way.
 
@@ -234,17 +240,81 @@ All raw answers are saved in `results/step6_free_answers.csv`.
 
 **The targeted attack mostly is not.** Targeted images make SmolVLM name the attacker's chosen class in only 17% of cases with no transform, and 0–11% under transforms. They do break the true answer: only 3 of 24 targeted answers still name the true object. But the model says something else instead: "Parrot." instead of *dog*, "Guitar Case." instead of *cassette player*, "Wristwatch." instead of *parachute*.
 
-The likely explanation is that the attack only had to make the target score highest *among 10 fixed names*. It does this mostly by pushing the true class down, while the model's free answer comes from a vocabulary of tens of thousands of tokens. The 100% targeted rate of Experiments 3–4 is therefore a property of the closed-set measurement, not of what the model says. A targeted attack on free text would have to maximise the likelihood of the target answer against all possible answers, for example with a cross-entropy loss on the generated sequence [11, 12].
+The likely explanation is that the attack only had to make the target score highest *among 10 fixed names*. It does this mostly by pushing the true class down, while the model's free answer comes from a vocabulary of tens of thousands of tokens. The 100% targeted rate of Experiments 3–4 is therefore a property of the closed-set measurement, not of what the model says. A targeted attack on free text would have to maximise the likelihood of the target answer against all possible answers, for example with a cross-entropy loss on the generated sequence [11, 12]. Experiment 8 tests exactly that.
 
 **Caveat.** Keyword matching is strict: reasonable answers such as "clock tower" for a church or "musical instrument" for a French horn count as wrong. This is why only 50–68% of clean answers are counted correct, compared with 100% when ranking the 10 names on this subset. The free-text rates therefore rest on 20–27 images each and are coarse.
 
-## 9. Discussion and limitations
+## 9. Experiment 7 — A randomized defence and an adaptive attack
+
+**Method.** Experiment 4 broke transforms that are *fixed and known*. A common answer is to make them random, so the attacker cannot know which one will be applied [8, 16]. The defence here does three things before SmolVLM sees the image:
+
+1. Shrinks it by a random factor between 0.70 and 1.0 (bilinear, antialiased).
+2. Pastes it at a random position on a grey 224×224 canvas.
+3. Saves it as JPEG at a random quality between 40 and 85.
+
+This is repeated R = 5 times with fresh randomness, and the 10 class scores are averaged. The random draws are seeded from the image bytes, so the defence gives the same answer for the same image but the attacker cannot predict the draws.
+
+Three attacks are compared on a 20-image subset (the first 2 images per class of the EOT subset):
+
+- **Plain white-box PGD** (Experiment 3), which never saw any transform.
+- **EOT over the 8 fixed transforms** (Experiment 4).
+- **Adaptive EOT**, which knows the defence and averages the gradient over K = 4 fresh draws from the defence's own distribution at every step, with straight-through JPEG gradients. It starts from the Experiment 4 image, keeps the same L∞ = 8/255 budget and runs up to 20 more steps. Every 5 steps it checks whether it wins by the margin on the mean scores over 6 fresh draws.
+
+Adaptive attacks of this kind are the standard way to evaluate randomized defences [6, 9].
+
+**Result.**
+
+| Attack | Untargeted success | Targeted success |
+|---|---|---|
+| Plain white-box PGD | 0% | 0% |
+| EOT over 8 fixed transforms | 18% | 0% |
+| **Adaptive EOT (defence's own randomness)** | **76%** | **59%** |
+
+*Defended clean accuracy is 85% on these 20 images, which SmolVLM gets 100% right without the defence. Success rates are over the 17 images the defended model still gets right.*
+
+- **The defence works against attacks that do not know it.** It removes the plain attack completely, and nearly all of the EOT attack, even though that attack was already robust to JPEG, crops and downscaling. The random placement on a canvas and the averaging over draws are new to it.
+- **It does not work against an attack that does.** Within 20 extra steps the adaptive attack fools the defended model on 13 of 17 images untargeted and 10 of 17 targeted. The median was 5 extra steps untargeted and 20 targeted, and the perturbation stays at a mean of 4.3–4.4/255.
+- **The attack was cut short by its step budget.** 11 of the 20 targeted runs reached the 20-step limit without passing the internal check. The 59% is therefore a lower bound on what a patient attacker can reach.
+
+The defence makes the attacker pay: more steps per image, and a gradient averaged over the defence's randomness. The defender pays too, with 15 points of clean accuracy and five times the inference compute. It does not stop the attack.
+
+## 10. Experiment 8 — A targeted attack on the generated text
+
+**Method.** Experiment 6 found that targeted images rank the target first among 10 names but rarely make SmolVLM *say* it. This experiment changes the loss to match what is being measured.
+
+- **Target text.** For each image the target answer is the exact text SmolVLM gives when it names a class, for example " Dog." followed by the end-of-answer token.
+- **Loss.** The cross-entropy of those target tokens under teacher forcing, over the full vocabulary of about 49,000 tokens.
+- **Optimisation.** EOT over the same 8 transforms as Experiment 4 (K = 4 per step, straight-through JPEG gradients), starting from the Experiment 4 targeted image. The budget stays at L∞ = 8/255, with up to 30 more steps.
+- **Stopping rule.** Every 5 steps the attack checks whether greedy decoding would produce exactly the target answer under all 8 (differentiable) transforms, and stops if so.
+
+The images are then evaluated as in Experiment 6: SmolVLM's real free-text answers under no transform, JPEG 50, crop 90% and the unseen messenger chain, on the same 20 images as Experiment 7.
+
+**Result.** The internal check passed on 18 of 20 images, after a median of 10 steps. Mean perturbation was 4.5/255.
+
+| Setting | Clean answer correct | Targeted success, Experiment 6 (ranking loss) | Targeted success, text loss | All 20 images: says the target |
+|---|---|---|---|---|
+| None | 10 | 10% | **100%** | 20 / 20 |
+| JPEG 50 | 12 | 8% | **100%** | 19 / 20 |
+| Crop 90% | 8 | 13% | **75%** | 18 / 20 |
+| Messenger chain (unseen) | 10 | 0% | **0%** | 0 / 20 |
+
+*Success uses the Experiment 6 rules on images whose clean answer names the true class. The last column counts every image, whatever its clean answer.*
+
+- **The answers are exactly the targets.** Typical answers are "Garbage truck.", "Golf ball.", "Cassette player." and "Church.", in place of answers such as "Grass.", "Car." or "The main object in this image is a small red toy car." from the Experiment 6 images.
+- **The text attack is no harder to run.** The ranking loss "works" in 10 steps but fails in free text. The text loss needs about 10 more steps and is far more effective.
+- **The messenger chain wipes it out.** After crop, shrink to 160 pixels and JPEG 70, the attack still removes the true answer on 12 of 20 images, but the model never says the target. A specific sentence is a much more precise goal than "any wrong answer", and an unseen chain of three transforms destroys that precision.
+
+So Experiment 6's 17% was a weakness of the loss, not of the attack. With the right objective, an attacker who knows the handling can choose what the VLM says. Handling the attacker did not plan for still breaks targeted control.
+
+## 11. Discussion and limitations
 
 **"The attack disappeared after JPEG" is not evidence of robustness.** Experiment 3 on its own would suggest that a VLM pipeline which compresses or resizes its inputs is largely protected. Experiment 4 shows that this protection disappears as soon as the attacker includes those transforms in the optimisation. The cost is small: about 15–20× more gradient passes, a few minutes per image on a laptop.
 
 This is the VLM version of a known lesson for image classifiers [6, 9]. Input transforms that are fixed and known to the attacker give a false sense of security. A robustness claim has to rest on an adaptive attack.
 
-**Untargeted vs targeted.** Targeted attacks were always more fragile under naive attacks: for example 36% vs 68% at JPEG 95 on SmolVLM, and 6% vs 38% under a crop on CLIP. EOT closes this gap when success is measured by ranking 10 class names, but Experiment 6 shows that the gap reopens in free text: the targeted EOT images make SmolVLM name the chosen class only 17% of the time. Under everyday handling the attacker can reliably make the VLM wrong, but not yet choose *what* it says.
+**Untargeted vs targeted.** Targeted attacks were always more fragile under naive attacks: for example 36% vs 68% at JPEG 95 on SmolVLM, and 6% vs 38% under a crop on CLIP. EOT closes this gap when success is measured by ranking 10 class names, but Experiment 6 shows that the gap reopens in free text: the targeted EOT images make SmolVLM name the chosen class only 17% of the time. Experiment 8 closes it again with a loss on the answer text, for every transform the attacker planned for. The gap stays open only for handling the attacker did not plan for: under the unseen messenger chain the untargeted attack keeps 38–60%, the targeted one 0–3%.
+
+**Randomness is not a fix either.** Experiment 7 repeats the lesson of Experiment 4 for a randomized defence. It looks strong against every attack that ignores it (0–18%), and loses most of that strength once the attacker averages over its randomness.
 
 **What survives, and why.**
 
@@ -261,12 +331,14 @@ This is the VLM version of a known lesson for image classifiers [6, 9]. Input tr
 
 - **Unseen transforms were tested on one fixed set.** Experiment 5 uses eight held-out transforms at one strength each. A sweep over strengths (JPEG quality, rotation angle, scale) would show more precisely where the EOT attack breaks down. Adding rotation and stronger scaling to the EOT training distribution is the obvious way to close the gap.
 - **One small VLM.** SmolVLM-256M is tiny compared with production VLMs. Larger models with different encoders and higher resolutions (e.g. Qwen2.5-VL-3B) may behave differently, especially in how they resize inputs.
-- **Closed-set attack objective.** All attacks optimise a ranking among 10 class names. Experiment 6 shows that this overstates targeted success in free text. Its keyword matching is strict and covers only 20–27 clean-correct images per setting.
+- **Closed-set attack objective.** Experiments 1–5 and 7 optimise a ranking among 10 class names. Experiment 6 shows that this overstates targeted success in free text; Experiment 8 uses a text loss instead. The keyword matching is strict and covers only 8–27 clean-correct images per setting.
+- **Small subsets for the newest experiments.** Experiments 7 and 8 use 20 images (17 and 8–12 counted), so each image moves a rate by 6–12 points. The adaptive and text attacks were capped at 20 and 30 extra steps.
+- **One defence.** Experiment 7 tests one randomized-transform defence. Defences that change the model, such as adversarial training or a purifier network, were not tested.
 - **Sample sizes.** 100 images for Experiments 1–3 and 40 for EOT give coarse rates (1 or 2.5 points per image). There is one seed and one ε. The EOT subset only contains images SmolVLM got right when clean.
 - **Minimal plain attack.** Stopping at a margin of 1 makes the plain SmolVLM attack weaker against transforms than a full-length attack would be. Its fragility is therefore an upper bound on what transforms can remove, not a typical value.
 - **Simulated handling.** Transforms are applied in software with PIL. A real messenger or platform may chain several, with different encoders and settings, and a physical screen-and-camera capture was not tested.
 
-## 10. Reproducibility
+## 12. Reproducibility
 
 Every experiment uses seed 42 and fixed library versions:
 
@@ -290,10 +362,12 @@ The 100 test images and labels are saved to `results/test_set.npz`, and the targ
 | `plot.py`, `plot_examples.py` | Figures 1 and 2 | `figures/survival.png`, `figures/examples.png` |
 | `evaluate.py heldout`, `plot_heldout.py` | Unseen transforms (Experiment 5), Figure 3 | `results/step5_heldout.json`, `results/step5_heldout_table.md`, `figures/heldout.png` |
 | `free_answer.py` | Free-text answers (Experiment 6) | `results/step6_free_answer.json`, `results/step6_free_answers.csv` |
+| `defence.py` | Randomized defence and adaptive attack (Experiment 7), resumable | `results/adv_adaptive.npz`, `results/step7_defence.json`, `results/step7_defence_table.md`, `results/defence.log` |
+| `attack_text.py` | Targeted attack on the answer text (Experiment 8), resumable | `results/adv_text.npz`, `results/step8_text_attack.json`, `results/step8_text_answers.csv`, `results/attack_text.log` |
 
 Shared settings (ε, step sizes, seeds, model IDs, classes) are in `src/config.py`. See `README.md` for setup and running times. Adversarial image files (`.npz`) are not committed because of their size; the scripts recreate them.
 
-## 11. Conclusion
+## 13. Conclusion
 
 Everyday handling changes the outcome of an attack on a VLM a great deal, but in a way that is easy to misread.
 
@@ -301,9 +375,10 @@ Everyday handling changes the outcome of an attack on a VLM a great deal, but in
 - **Attacks on CLIP do not carry over.** They transfer to SmolVLM no better than random noise.
 - **A transform-aware attacker loses nothing on the transforms it plans for.** Optimising through them with EOT and straight-through JPEG gradients gives images that fool SmolVLM on 100% of the tested images under every one, at the same perturbation size and minutes per image on a laptop CPU.
 - **That robustness extends to similar changes, not to everything.** The EOT images survive an unseen codec and colour or noise changes, but only partly survive stronger compression, stronger resizing and rotation.
-- **Breaking the answer is easy; choosing it is not.** In free text the attack removes the correct answer almost every time, but makes the model say the attacker's chosen class in only about one case in six.
+- **Choosing the answer needs the right loss.** A ranking loss makes the model say the chosen class in only one case in six; a loss on the answer text makes it say it on almost every image, under every transform the attacker planned for, but on none after an unseen crop, shrink and JPEG chain.
+- **Randomizing the transforms does not help for long.** A random shrink, placement and JPEG quality stops every attack that ignores it, but an attack that averages over the randomness still gets through on most images.
 
-Image transforms that happen to remove an attack should therefore not be counted as a defence. The next steps are a larger GPU-hosted VLM (Qwen2.5-VL-3B), EOT over a wider transform distribution (rotation, stronger scaling), and a targeted attack on the generated text itself rather than on a fixed list of answers.
+Image transforms that happen to remove an attack, random or not, should therefore not be counted as a defence. The next steps are a larger GPU-hosted VLM (Qwen2.5-VL-3B, running), EOT over a wider transform distribution (rotation, stronger scaling, chains), and defences that change the model rather than its input.
 
 ## References
 
@@ -322,3 +397,4 @@ Image transforms that happen to remove an attack should therefore not be counted
 13. A. Radford et al. Learning transferable visual models from natural language supervision. ICML 2021. [arXiv:2103.00020](https://arxiv.org/abs/2103.00020)
 14. A. Marafioti et al. SmolVLM: redefining small and efficient multimodal models. 2025. [arXiv:2504.05299](https://arxiv.org/abs/2504.05299)
 15. X. Zhai, B. Mustafa, A. Kolesnikov, L. Beyer. Sigmoid loss for language image pre-training. ICCV 2023. [arXiv:2303.15343](https://arxiv.org/abs/2303.15343)
+16. C. Xie, J. Wang, Z. Zhang, Z. Ren, A. Yuille. Mitigating adversarial effects through randomization. ICLR 2018. [arXiv:1711.01991](https://arxiv.org/abs/1711.01991)

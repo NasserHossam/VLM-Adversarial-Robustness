@@ -12,11 +12,14 @@ SmolVLM-256M VLM with L-inf PGD and measures how much of each attack is left aft
 > Two limits: the EOT attack carries over to new colour, noise and codec changes but only partly to
 > stronger compression, resizing and rotation; and in the model's own free-text answers it reliably
 > breaks the true answer (96%) but rarely makes the model say the attacker's chosen class (17%).
+> Both can be pushed further: a loss on the exact answer text makes SmolVLM *say* the chosen class
+> on 100% of images (but not after a crop + shrink + JPEG chain it never saw), and a randomized
+> input defence that stops every non-adaptive attack still falls to an adaptive one (76% / 59%).
 >
 > ![Attack survival](figures/survival.png)
 
-Full write-up: [REPORT.md](REPORT.md) · Status: six experiments done on CLIP and SmolVLM-256M;
-a larger VLM (Qwen2.5-VL-3B, GPU) is next.
+Full write-up: [REPORT.md](REPORT.md) · Status: eight experiments done on CLIP and SmolVLM-256M;
+the same pipeline on a larger VLM (Qwen2.5-VL-3B, Colab GPU) is running.
 
 ## Results
 
@@ -66,7 +69,22 @@ Findings:
    targeted. The 100% targeted rate above is a ranking among 10 class names, not what the model says.
 
    ![Unseen transforms](figures/heldout.png)
-7. SmolVLM's clean accuracy is 81% with the open question "What is the main object?";
+7. **A randomized input defence stops naive attacks but not an adaptive one**
+   ([results/step7_defence_table.md](results/step7_defence_table.md), 20 images). Before SmolVLM sees
+   an image, shrink it to a random 70-100%, paste it at a random place on a grey canvas, JPEG it at a
+   random quality 40-85, and average the scores over 5 such draws. This costs 15 points of clean
+   accuracy (85% on images it otherwise gets all right) and 5x the compute. It stops the plain attack
+   completely (0 / 0%) and the EOT attack almost completely (18 / 0%), but EOT over the defence's own
+   random distribution - same 8/255 budget, at most 20 more steps - gets through on 76% untargeted
+   and 59% targeted. Randomness raises the attacker's cost; it does not stop the attack.
+8. **A targeted attack on the answer text makes the model say the target**
+   ([results/step8_text_answers.csv](results/step8_text_answers.csv), 20 images). Replacing the
+   10-name ranking loss with a cross-entropy loss on the exact answer (" Dog." + end of answer), with
+   EOT over the same 8 transforms, makes SmolVLM's free answer the chosen class on 20/20 images with
+   no transform, 19/20 after JPEG 50 and 18/20 after a crop (17% before, finding 6), in a median of
+   10 more steps. Under the unseen messenger chain it is 0/20: the model still drops the true answer
+   on 12/20 but never says the target. Exact text is more brittle to unseen handling than "be wrong".
+9. SmolVLM's clean accuracy is 81% with the open question "What is the main object?";
    listing the 10 options in the prompt made it worse (30%), so the open question is used.
 
 **Control: random noise.** Random +/-8/255 sign noise ([src/control_noise.py](src/control_noise.py))
@@ -117,6 +135,9 @@ Datasets download to `~/datasets` (override with `VLM_DATA_DIR`); model weights 
 | `python evaluate.py heldout` | Plain and EOT attacks under 8 unseen transforms | 1.5 h |
 | `python plot_heldout.py` | Unseen-transforms figure | seconds |
 | `python free_answer.py` | SmolVLM's own free-text answers on the EOT images | 1 h |
+| `python defence.py` | Randomized defence vs plain, EOT and adaptive attacks (resumable) | 3-4 h |
+| `python attack_text.py` | Targeted attack on the answer text, and its free answers (resumable) | 1.5-2 h |
+| `run_qwen.py` via [notebooks/qwen_colab.ipynb](notebooks/qwen_colab.ipynb) | Steps 1-6 on Qwen2.5-VL-3B | 6-7 h on a Colab T4 |
 
 ## Layout
 - `src/config.py` - shared settings (seed, epsilon, PGD steps, model ids, classes, paths)
@@ -129,6 +150,9 @@ Datasets download to `~/datasets` (override with `VLM_DATA_DIR`); model weights 
 - `src/transforms.py` - the 8 seen transforms and 8 held-out (unseen) ones
 - `src/evaluate.py`, `src/plot.py`, `src/plot_examples.py`, `src/plot_heldout.py` - survival evaluation and figures
 - `src/free_answer.py` - checks what SmolVLM actually says (free text, not ranked class names)
+- `src/defence.py` - randomized resize + pad + JPEG defence and the adaptive attack on it
+- `src/attack_text.py` - targeted attack on the exact answer text (teacher-forced cross-entropy)
+- `src/qwen_vlm.py`, `src/run_qwen.py`, `notebooks/qwen_colab.ipynb` - the same experiments on Qwen2.5-VL-3B (GPU)
 - `src/check_env.py` - loads CLIP and the small VLM and runs one image through each
 - `results/` - JSON metrics and tables
 - `figures/` - all plots

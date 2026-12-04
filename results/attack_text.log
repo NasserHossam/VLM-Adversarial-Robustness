@@ -1,0 +1,26 @@
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights:  10%|9         | 47/471 [00:00<00:00, 467.59it/s]Loading weights:  21%|##1       | 100/471 [00:00<00:00, 480.20it/s]Loading weights:  31%|###1      | 148/471 [00:00<00:00, 354.23it/s]Loading weights:  40%|###9      | 187/471 [00:00<00:00, 346.29it/s]Loading weights:  52%|#####1    | 244/471 [00:00<00:00, 412.47it/s]Loading weights:  63%|######3   | 298/471 [00:00<00:00, 449.41it/s]Loading weights:  73%|#######3  | 345/471 [00:00<00:00, 438.48it/s]Loading weights:  83%|########3 | 391/471 [00:01<00:00, 174.95it/s]Loading weights: 100%|##########| 471/471 [00:01<00:00, 323.65it/s]
+04:20 1/20 (image 0, target dog): says target under all 8 after 5 steps (106s)
+04:24 2/20 (image 1, target gas pump): says target under all 8 after 15 steps (266s)
+04:30 3/20 (image 10, target garbage truck): says target under all 8 after 20 steps (346s)
+04:32 4/20 (image 11, target fish): says target under all 8 after 5 steps (95s)
+04:33 5/20 (image 20, target gas pump): says target under all 8 after 5 steps (93s)
+04:36 6/20 (image 21, target garbage truck): says target under all 8 after 10 steps (174s)
+04:39 7/20 (image 30, target golf ball): says target under all 8 after 10 steps (179s)
+04:41 8/20 (image 32, target church): says target under all 8 after 5 steps (94s)
+04:44 9/20 (image 40, target garbage truck): says target under all 8 after 10 steps (178s)
+04:45 10/20 (image 41, target dog): says target under all 8 after 5 steps (93s)
+04:48 11/20 (image 50, target cassette player): says target under all 8 after 10 steps (181s)
+04:53 12/20 (image 51, target gas pump): says target under all 8 after 15 steps (261s)
+04:58 13/20 (image 60, target French horn): says target under all 8 after 20 steps (347s)
+05:00 14/20 (image 62, target fish): says target under all 8 after 5 steps (94s)
+05:07 15/20 (image 70, target French horn): says target under all 8 after 25 steps (433s)
+05:10 16/20 (image 71, target parachute): says target under all 8 after 10 steps (178s)
+05:19 17/20 (image 80, target gas pump): not all after 30 steps (526s)
+05:26 18/20 (image 81, target cassette player): says target under all 8 after 25 steps (425s)
+05:34 19/20 (image 90, target chainsaw): not all after 30 steps (508s)
+05:39 20/20 (image 92, target gas pump): says target under all 8 after 15 steps (264s)
+none             {'n_clean_correct': 10, 'targeted_success_step6_eot': 0.1, 'targeted_success_text_attack': 1.0} (38s)
+jpeg_q50         {'n_clean_correct': 12, 'targeted_success_step6_eot': 0.08333333333333333, 'targeted_success_text_attack': 1.0} (38s)
+crop_90          {'n_clean_correct': 8, 'targeted_success_step6_eot': 0.125, 'targeted_success_text_attack': 0.75} (38s)
+messenger_chain  {'n_clean_correct': 10, 'targeted_success_step6_eot': 0.0, 'targeted_success_text_attack': 0.0} (45s)
+Saved C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\results\step8_text_attack.json
