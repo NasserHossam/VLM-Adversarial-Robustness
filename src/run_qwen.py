@@ -55,6 +55,17 @@ def save_json(path, key, value):
     return d
 
 
+def done_already(stage):
+    """Stages whose output is complete. whitebox and eot resume image by image on their own."""
+    surv = json.loads(SURV.read_text()) if SURV.exists() else {}
+    held = json.loads(HELD.read_text()) if HELD.exists() else {}
+    return {"clean": "clean_pred" in load(WB_FILE),
+            "transfer": "Qwen2.5-VL-3B (CLIP attack transferred)" in surv,
+            "eval-wb": "Qwen2.5-VL-3B (white-box)" in surv,
+            "eval-eot": "Qwen2.5-VL-3B (EOT)" in held,
+            "free": (OUT_DIR / "qwen_free_answer.json").exists()}.get(stage, False)
+
+
 def check(clf, images):
     img = Image.fromarray(images[0])
     ids, pv, grid = clf.real_inputs(img)
@@ -151,6 +162,9 @@ def main(stage):
     for st in stages:
         print(f"===== {st} =====", flush=True)
         t0 = time.time()
+        if done_already(st):          # a resumed run (free GPU quotas end mid-run) skips finished stages
+            print(f"already done - delete its entry in results/qwen/ to redo it", flush=True)
+            continue
         if st == "check":
             check(clf, images)
         elif st == "clean":
