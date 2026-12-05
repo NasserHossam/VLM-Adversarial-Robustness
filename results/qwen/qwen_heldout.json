@@ -1,0 +1,114 @@
+{
+  "Qwen2.5-VL-3B (white-box, EOT subset)": {
+    "none": {
+      "clean_acc": 1,
+      "n_clean_correct": 40,
+      "untargeted_success": 0.775,
+      "targeted_success": 0.95
+    },
+    "jpeg_q30": {
+      "clean_acc": 1,
+      "n_clean_correct": 40,
+      "untargeted_success": 0.025,
+      "targeted_success": 0
+    },
+    "webp_q75": {
+      "clean_acc": 1,
+      "n_clean_correct": 40,
+      "untargeted_success": 0.125,
+      "targeted_success": 0
+    },
+    "downscale_33": {
+      "clean_acc": 0.975,
+      "n_clean_correct": 39,
+      "untargeted_success": 0.1282051282051282,
+      "targeted_success": 0.02564102564102564
+    },
+    "rotate_5": {
+      "clean_acc": 0.95,
+      "n_clean_correct": 38,
+      "untargeted_success": 0.02631578947368421,
+      "targeted_success": 0
+    },
+    "brightness_0.8": {
+      "clean_acc": 0.975,
+      "n_clean_correct": 39,
+      "untargeted_success": 0.717948717948718,
+      "targeted_success": 0.7948717948717948
+    },
+    "saturation_1.3": {
+      "clean_acc": 1,
+      "n_clean_correct": 40,
+      "untargeted_success": 0.775,
+      "targeted_success": 0.9
+    },
+    "sensor_noise_4": {
+      "clean_acc": 1,
+      "n_clean_correct": 40,
+      "untargeted_success": 0.75,
+      "targeted_success": 0.85
+    },
+    "messenger_chain": {
+      "clean_acc": 0.975,
+      "n_clean_correct": 39,
+      "untargeted_success": 0,
+      "targeted_success": 0
+    }
+  },
+  "Qwen2.5-VL-3B (EOT)": {
+    "none": {
+      "clean_acc": 1,
+      "n_clean_correct": 40,
+      "untargeted_success": 0.7,
+      "targeted_success": 0.625
+    },
+    "jpeg_q30": {
+      "clean_acc": 1,
+      "n_clean_correct": 40,
+      "untargeted_success": 0.525,
+      "targeted_success": 0.1
+    },
+    "webp_q75": {
+      "clean_acc": 1,
+      "n_clean_correct": 40,
+      "untargeted_success": 0.675,
+      "targeted_success": 0.425
+    },
+    "downscale_33": {
+      "clean_acc": 0.975,
+      "n_clean_correct": 39,
+      "untargeted_success": 0.46153846153846156,
+      "targeted_success": 0.07692307692307693
+    },
+    "rotate_5": {
+      "clean_acc": 0.95,
+      "n_clean_correct": 38,
+      "untargeted_success": 0.21052631578947367,
+      "targeted_success": 0.02631578947368421
+    },
+    "brightness_0.8": {
+      "clean_acc": 0.975,
+      "n_clean_correct": 39,
+      "untargeted_success": 0.6923076923076923,
+      "targeted_success": 0.5384615384615384
+    },
+    "saturation_1.3": {
+      "clean_acc": 1,
+      "n_clean_correct": 40,
+      "untargeted_success": 0.7,
+      "targeted_success": 0.575
+    },
+    "sensor_noise_4": {
+      "clean_acc": 1,
+      "n_clean_correct": 40,
+      "untargeted_success": 0.7,
+      "targeted_success": 0.55
+    },
+    "messenger_chain": {
+      "clean_acc": 0.975,
+      "n_clean_correct": 39,
+      "untargeted_success": 0.20512820512820512,
+      "targeted_success": 0.02564102564102564
+    }
+  }
+}

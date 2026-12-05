@@ -15,11 +15,13 @@ SmolVLM-256M VLM with L-inf PGD and measures how much of each attack is left aft
 > Both can be pushed further: a loss on the exact answer text makes SmolVLM *say* the chosen class
 > on 100% of images (but not after a crop + shrink + JPEG chain it never saw), and a randomized
 > input defence that stops every non-adaptive attack still falls to an adaptive one (76% / 59%).
+> The larger **Qwen2.5-VL-3B** is harder: the same EOT attack keeps 45-70% under JPEG and resizing
+> rather than 100%, and a 125% screenshot - harmless for SmolVLM - removes most attacks on it.
 >
 > ![Attack survival](figures/survival.png)
 
-Full write-up: [REPORT.md](REPORT.md) · Status: eight experiments done on CLIP and SmolVLM-256M;
-the same pipeline on a larger VLM (Qwen2.5-VL-3B, Colab GPU) is running.
+Full write-up: [REPORT.md](REPORT.md) · Status: eight experiments on CLIP and SmolVLM-256M, and
+the first six repeated on Qwen2.5-VL-3B (free Colab and Kaggle GPUs).
 
 ## Results
 
@@ -84,7 +86,27 @@ Findings:
    no transform, 19/20 after JPEG 50 and 18/20 after a crop (17% before, finding 6), in a median of
    10 more steps. Under the unseen messenger chain it is 0/20: the model still drops the true answer
    on 12/20 but never says the target. Exact text is more brittle to unseen handling than "be wrong".
-9. SmolVLM's clean accuracy is 81% with the open question "What is the main object?";
+9. **A larger VLM, Qwen2.5-VL-3B, is clearly harder to attack in a way that survives**
+   ([results/qwen/](results/qwen/), same images, targets, budget and code). Untargeted / targeted success:
+
+   | | Qwen: CLIP attack | Qwen: own attack | Qwen: own EOT* | SmolVLM: own EOT* |
+   |---|---|---|---|---|
+   | None | 3 / 0% | 78 / 96% | 70 / 62% | 100 / 100% |
+   | JPEG 50 | 2 / 1% | 2 / 1% | 70 / 45% | 100 / 100% |
+   | Downscale 50% | 5 / 1% | 1 / 2% | 68 / 45% | 100 / 100% |
+   | Crop 90% | 4 / 2% | 1 / 2% | 50 / 38% | 100 / 100% |
+   | Screenshot 125% | 2 / 2% | 4 / 2% | 31 / 36% | 100 / 100% |
+   | Unseen messenger chain | - | 0 / 0% | 21 / 3% | 38 / 3% |
+   | Free text, no transform | - | - | 60 / 11% | 96 / 17% |
+
+   Qwen answers better (96% clean, 88% in free text vs 81% / 60%), CLIP attacks transfer to it even
+   less, and its own plain attack is as fragile as SmolVLM's. EOT still helps a lot (JPEG 50: 2% to
+   70%), but with the same 20-step budget it passed its own all-transforms check on only 13/40
+   untargeted and 10/40 targeted images (SmolVLM: 78/80), so these rates are lower bounds. The
+   screenshot result is new: Qwen keeps the input resolution, so a 224 px image becomes a 16x16 patch
+   grid and a 280 px screenshot a 20x20 one - the perturbation lands on different patches. SmolVLM
+   resizes every input to 512 px, so a screenshot changes almost nothing for it.
+10. SmolVLM's clean accuracy is 81% with the open question "What is the main object?";
    listing the 10 options in the prompt made it worse (30%), so the open question is used.
 
 **Control: random noise.** Random +/-8/255 sign noise ([src/control_noise.py](src/control_noise.py))
@@ -96,8 +118,10 @@ was checked during optimisation on differentiable copies of the transforms; 2 of
 that check after 20 steps, but all 80 images succeed under the real PIL transforms and SmolVLM's real
 preprocessing ([results/eval_vlm_eot.log](results/eval_vlm_eot.log)). Free-text answers are matched
 to classes by keywords, which misses some reasonable answers ("clock tower" for church), so free-text
-clean accuracy is only 60% and the free-text rates rest on 20-27 images. Results are for one small VLM
-and 10 classes.
+clean accuracy is only 60% and the free-text rates rest on 20-27 images. On Qwen (fp16 on a T4), the
+plain untargeted attack failed on 21 of 96 images after 40 steps while the targeted one failed on 4;
+a likely but unverified cause is that the untargeted loss gradient vanishes in fp16 when Qwen is very
+sure of the true class. Results are for two VLMs and 10 classes.
 
 ## Setup
 Python 3.12. Local runs are CPU only; larger VLMs run on a Colab or Kaggle GPU.
@@ -116,7 +140,7 @@ Datasets download to `~/datasets` (override with `VLM_DATA_DIR`); model weights 
 |---|---|---|
 | Attack surrogate | CLIP ViT-B/32 (OpenAI) | Laptop CPU |
 | Small target VLM | SmolVLM-256M-Instruct | Laptop CPU |
-| Larger target VLMs | Qwen2.5-VL-3B, LLaVA-1.5-7B | Colab/Kaggle GPU |
+| Larger target VLM | Qwen2.5-VL-3B-Instruct (fp16) | Colab / Kaggle T4 GPU |
 
 ## Run (from the `src` folder, in order)
 | Command | Step | Approx. CPU time |
@@ -137,7 +161,7 @@ Datasets download to `~/datasets` (override with `VLM_DATA_DIR`); model weights 
 | `python free_answer.py` | SmolVLM's own free-text answers on the EOT images | 1 h |
 | `python defence.py` | Randomized defence vs plain, EOT and adaptive attacks (resumable) | 3-4 h |
 | `python attack_text.py` | Targeted attack on the answer text, and its free answers (resumable) | 1.5-2 h |
-| `run_qwen.py` via [notebooks/qwen_colab.ipynb](notebooks/qwen_colab.ipynb) | Steps 1-6 on Qwen2.5-VL-3B | 6-7 h on a Colab T4 |
+| `run_qwen.py` via [notebooks/qwen_colab.ipynb](notebooks/qwen_colab.ipynb) or [notebooks/qwen_kaggle.ipynb](notebooks/qwen_kaggle.ipynb) | Steps 1-6 on Qwen2.5-VL-3B (resumable) | about 8 h on a T4 GPU |
 
 ## Layout
 - `src/config.py` - shared settings (seed, epsilon, PGD steps, model ids, classes, paths)
@@ -152,7 +176,7 @@ Datasets download to `~/datasets` (override with `VLM_DATA_DIR`); model weights 
 - `src/free_answer.py` - checks what SmolVLM actually says (free text, not ranked class names)
 - `src/defence.py` - randomized resize + pad + JPEG defence and the adaptive attack on it
 - `src/attack_text.py` - targeted attack on the exact answer text (teacher-forced cross-entropy)
-- `src/qwen_vlm.py`, `src/run_qwen.py`, `notebooks/qwen_colab.ipynb` - the same experiments on Qwen2.5-VL-3B (GPU)
+- `src/qwen_vlm.py`, `src/run_qwen.py`, `notebooks/qwen_colab.ipynb`, `notebooks/qwen_kaggle.ipynb` - the same experiments on Qwen2.5-VL-3B (GPU); results in `results/qwen/`
 - `src/check_env.py` - loads CLIP and the small VLM and runs one image through each
 - `results/` - JSON metrics and tables
 - `figures/` - all plots
