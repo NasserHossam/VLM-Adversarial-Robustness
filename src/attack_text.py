@@ -11,7 +11,9 @@ Evaluation re-uses step 6: free-text answers under none / JPEG 50 / crop / messe
 the clean answers from results/step6_free_answers.csv to decide which images count.
 Output: results/adv_text.npz, results/attack_text.log,
         results/step8_text_attack.json, results/step8_text_answers.csv
-Usage: python attack_text.py [attack|eval|both]
+With `qwen` as the second argument it runs on Qwen2.5-VL-3B (GPU), whose answer has no full stop
+("Golf ball" + <|im_end|>), on the Qwen subset of defence.py; output goes to results/qwen/.
+Usage: python attack_text.py [attack|eval|both] [smolvlm|qwen]
 """
 import csv
 import json
@@ -28,17 +30,31 @@ from config import EPSILON, RESULTS_DIR, CLASSES, set_seed
 from data import load_test_set
 from attack import ADV_FILE
 from attack_eot import EOT_FILE, TORCH_TRANSFORMS
-from defence import subset_indices
+import defence
+from attack_vlm import loss_grad
 from free_answer import SETTINGS, names
 from models import VlmClassifier, to_tensor, to_uint8
 
 TEXT_FILE = RESULTS_DIR / "adv_text.npz"
 OUT = RESULTS_DIR / "step8_text_attack.json"
+ANSWERS = RESULTS_DIR / "step8_text_answers.csv"
+START_FROM = EOT_FILE                                # targeted EOT images to start from
+STEP6_CSV = RESULTS_DIR / "step6_free_answers.csv"   # clean and step-6 answers to compare with
 STEPS, ALPHA, K, CHECK_EVERY = 30, 1 / 255, 4, 5
+
+
+def use_qwen():
+    global TEXT_FILE, OUT, ANSWERS, START_FROM, STEP6_CSV
+    q = RESULTS_DIR / "qwen"
+    TEXT_FILE, OUT, ANSWERS = q / "adv_qwen_text.npz", q / "qwen_text_attack.json", q / "qwen_text_answers.csv"
+    START_FROM, STEP6_CSV = q / "adv_qwen_eot.npz", q / "qwen_free_answers.csv"
+    defence.use_qwen()
 
 
 def answer_ids(vlm, c):
     """Token ids of the answer the model would give for class c: ' Dog.' + <end_of_utterance>."""
+    if hasattr(vlm, "answer_ids"):
+        return vlm.answer_ids(c)
     name = CLASSES[c][0].upper() + CLASSES[c][1:]
     tok = vlm.processor.tokenizer
     ids = tok(" " + name + ".", add_special_tokens=False).input_ids
@@ -47,6 +63,8 @@ def answer_ids(vlm, c):
 
 def answer_logits(vlm, x, tgt):
     """Teacher-forced logits for the target answer tokens, shape (len(tgt), vocab)."""
+    if hasattr(vlm, "answer_logits"):
+        return vlm.answer_logits(x, tgt)
     inp = vlm.diff_inputs(x)
     ids = torch.cat([inp["input_ids"], tgt.unsqueeze(0)], dim=1)
     out = vlm.model(input_ids=ids, attention_mask=torch.ones_like(ids),
@@ -71,7 +89,7 @@ def text_one(vlm, x, x0, tgt):
         for name in random.sample(names_, K):
             logits = answer_logits(vlm, TORCH_TRANSFORMS[name](x + delta).clamp(0, 1), tgt)
             loss = loss + F.cross_entropy(logits, tgt) / K
-        grad, = torch.autograd.grad(loss, delta)
+        grad = loss_grad(vlm, loss, delta)
         delta = (delta - ALPHA * grad.sign()).clamp(-EPSILON, EPSILON)
         delta = ((x + delta).clamp(0, 1) - x).detach().requires_grad_(True)
         if step % CHECK_EVERY == 0 and says_target(vlm, x + delta, tgt):
@@ -84,8 +102,8 @@ def attack(vlm):
     random.seed(0)
     images, _ = load_test_set()
     targets = np.load(ADV_FILE)["targets"]
-    eot = np.load(EOT_FILE)
-    idx = subset_indices()
+    eot = np.load(START_FROM)
+    idx = defence.subset_indices()
     saved = dict(np.load(TEXT_FILE)) if TEXT_FILE.exists() else {}
     saved["subset"] = idx
     adv = saved.get("targeted", images.copy())
@@ -109,8 +127,8 @@ def evaluate(vlm):
     images, labels = load_test_set()
     targets = np.load(ADV_FILE)["targets"]
     adv = np.load(TEXT_FILE)["targeted"]
-    idx = subset_indices()
-    with open(RESULTS_DIR / "step6_free_answers.csv", encoding="utf-8") as f:
+    idx = defence.subset_indices()
+    with open(STEP6_CSV, encoding="utf-8") as f:
         step6 = {(r["transform"], int(r["image"])): r for r in csv.DictReader(f)}
     rows, res = [], {}
     for tname, tf in SETTINGS.items():
@@ -131,15 +149,20 @@ def evaluate(vlm):
                       "targeted_success_text_attack": float(new[ok].mean())}
         print(f"{tname:16s} {res[tname]} ({time.time() - t0:.0f}s)", flush=True)
         OUT.write_text(json.dumps(res, indent=2))
-        with open(RESULTS_DIR / "step8_text_answers.csv", "w", newline="", encoding="utf-8") as f:
+        with open(ANSWERS, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0]))
             w.writeheader()
             w.writerows(rows)
     print(f"Saved {OUT}", flush=True)
 
 
-def main(what):
-    vlm = VlmClassifier()
+def main(what, model="smolvlm"):
+    if model == "qwen":
+        from qwen_vlm import QwenClassifier
+        use_qwen()
+        vlm = QwenClassifier()
+    else:
+        vlm = VlmClassifier()
     for p in vlm.model.parameters():
         p.requires_grad_(False)
     if what in ("attack", "both"):
@@ -149,4 +172,4 @@ def main(what):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "both")
+    main(sys.argv[1] if len(sys.argv) > 1 else "both", sys.argv[2] if len(sys.argv) > 2 else "smolvlm")

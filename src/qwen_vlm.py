@@ -100,6 +100,21 @@ class QwenClassifier:
         """(1, 3, H, W) in [0, 1] -> (10,) scores on the CPU (so attack code can stay device-agnostic)."""
         return self._scores(*self.diff_inputs(x))
 
+    # ---- free-text target (attack_text.py) ----
+    def answer_ids(self, c: int) -> torch.Tensor:
+        """The exact answer Qwen gives when it names class c: "Golf ball" + <|im_end|> (no full stop)."""
+        end = self.processor.tokenizer.convert_tokens_to_ids("<|im_end|>")
+        return torch.tensor(self.answers[c] + [end])
+
+    def answer_logits(self, x: torch.Tensor, tgt: torch.Tensor) -> torch.Tensor:
+        """Teacher-forced logits for the answer tokens tgt, shape (len(tgt), vocab), on the CPU."""
+        ids, pv, grid = self.diff_inputs(x)
+        full = torch.cat([ids, tgt.unsqueeze(0)], dim=1).to(DEVICE)
+        out = self.model(input_ids=full, attention_mask=torch.ones_like(full),
+                         pixel_values=pv.to(DEVICE, QWEN_DTYPE), image_grid_thw=grid.to(DEVICE),
+                         logits_to_keep=len(tgt) + 1)      # positions L-1 .. L+len(tgt)-1
+        return out.logits[0, :len(tgt)].float().cpu()
+
     def predict(self, images: np.ndarray) -> np.ndarray:
         return np.array([self.scores(Image.fromarray(im)).argmax() for im in images])
 

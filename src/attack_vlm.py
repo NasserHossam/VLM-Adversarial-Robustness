@@ -35,6 +35,14 @@ def won(scores, y, targeted):
     return (others.max() - scores[y]).item() > MARGIN
 
 
+def loss_grad(vlm, loss, delta):
+    """Gradient of loss w.r.t. delta. A model can set `loss_scale` (fp16 models): the loss is
+    multiplied before the backward pass so tiny gradients do not underflow to zero. Only the sign
+    of the gradient is used, so the scale changes nothing else."""
+    grad, = torch.autograd.grad(loss * getattr(vlm, "loss_scale", 1.0), delta)
+    return torch.nan_to_num(grad)
+
+
 def pgd_one(vlm, x, y, targeted):
     """Returns (adversarial x, steps used, success under the differentiable model)."""
     delta = torch.empty_like(x).uniform_(-EPSILON, EPSILON)
@@ -44,7 +52,7 @@ def pgd_one(vlm, x, y, targeted):
         if won(scores.detach(), y, targeted):
             return (x + delta).detach(), step - 1, True
         loss = F.cross_entropy(scores.unsqueeze(0), torch.tensor([y]))
-        grad, = torch.autograd.grad(loss, delta)
+        grad = loss_grad(vlm, loss, delta)
         step_ = -ALPHA * grad.sign() if targeted else ALPHA * grad.sign()
         delta = (delta + step_).clamp(-EPSILON, EPSILON)
         delta = ((x + delta).clamp(0, 1) - x).detach().requires_grad_(True)

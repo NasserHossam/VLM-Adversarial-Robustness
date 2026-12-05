@@ -14,6 +14,12 @@ Stages (python run_qwen.py <stage>):
   eval-eot  - EOT images under the 8 seen transforms; white-box and EOT under the 8 unseen ones
   free      - Qwen's own free-text answers on the EOT subset
   all       - everything above, in order
+Follow-ups (second run):
+  fp16-check    - why did the plain untargeted attack fail on some images? Re-attack those with the
+                  loss scaled by 1024 (fp16 gradients can underflow to zero), then re-evaluate
+  eot-long      - continue the EOT attack for up to 40 more steps (loss-scaled) on every image that
+                  did not yet win under all 8 transforms
+  eval-eot-long - those images under the seen and unseen transforms, and Qwen's free-text answers
 Output: results/qwen/ (qwen_survival.json, qwen_table.md, qwen_heldout.json, qwen_heldout_table.md,
         qwen_free_answer.json, qwen_free_answers.csv, *.log; adversarial images in *.npz)
 """
@@ -30,8 +36,10 @@ from PIL import Image
 from config import RESULTS_DIR, CLASSES, set_seed
 from data import load_test_set
 from attack import ADV_FILE
-from attack_vlm import pgd_one
-from attack_eot import eot_one, N_PER_CLASS
+import torch.nn.functional as F
+
+from attack_vlm import pgd_one, loss_grad
+from attack_eot import eot_one, wins_all, N_PER_CLASS
 from evaluate import evaluate, write_table
 from free_answer import SETTINGS, names
 from transforms import TRANSFORMS, HELDOUT_TRANSFORMS
@@ -41,6 +49,8 @@ from qwen_vlm import QwenClassifier
 OUT_DIR = RESULTS_DIR / "qwen"
 OUT_DIR.mkdir(exist_ok=True)
 WB_FILE, EOT_FILE = OUT_DIR / "adv_qwen.npz", OUT_DIR / "adv_qwen_eot.npz"
+SCALED_FILE, LONG_FILE = OUT_DIR / "adv_qwen_scaled.npz", OUT_DIR / "adv_qwen_eot_long.npz"
+LOSS_SCALE, EXTRA_STEPS = 1024.0, 40
 SURV, HELD = OUT_DIR / "qwen_survival.json", OUT_DIR / "qwen_heldout.json"
 
 
@@ -128,8 +138,8 @@ def run_eot(clf, images, labels, targets):
                   f"({time.time() - t0:.0f}s)", flush=True)
 
 
-def run_free(clf, images, labels, targets):
-    eot = load(EOT_FILE)
+def run_free(clf, images, labels, targets, src=EOT_FILE, tag=""):
+    eot = load(src)
     idx = np.where(eot["attacked"])[0]
     sets = {"clean": images, "untargeted": eot["untargeted"], "targeted": eot["targeted"]}
     rows, summary = [], {}
@@ -144,11 +154,90 @@ def run_free(clf, images, labels, targets):
         print(tname, summary[tname], flush=True)
         rows += [{"transform": tname, "image": int(i), "label": CLASSES[labels[i]], "target": CLASSES[targets[i]],
                   **{k: ans[k][j] for k in sets}} for j, i in enumerate(idx)]
-    (OUT_DIR / "qwen_free_answer.json").write_text(json.dumps(summary, indent=2))
-    with open(OUT_DIR / "qwen_free_answers.csv", "w", newline="", encoding="utf-8") as f:
+    (OUT_DIR / f"qwen_free_answer{tag}.json").write_text(json.dumps(summary, indent=2))
+    with open(OUT_DIR / f"qwen_free_answers{tag}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
+
+
+def grad_nonzero(clf, x, y):
+    """Fraction of pixels with a nonzero gradient of the untargeted loss (at the clean image)."""
+    x = x.clone().requires_grad_(True)
+    loss = F.cross_entropy(clf.diff_scores(x).float().unsqueeze(0), torch.tensor([y]))
+    return float((loss_grad(clf, loss, x) != 0).float().mean()), float(loss)
+
+
+def fp16_check(clf, images, labels, targets):
+    """Plain untargeted PGD failed on images where it should be easy. Hypothesis: Qwen is so sure
+    of the true class that the loss gradient underflows to zero in fp16. Test: measure the gradient,
+    then re-attack the failed images with the loss multiplied by LOSS_SCALE (the sign is unchanged)."""
+    set_seed()
+    wb = load(WB_FILE)
+    ok = wb["clean_pred"] == labels
+    adv_pred = clf.predict(wb["untargeted"][ok])
+    failed = np.where(ok)[0][adv_pred == labels[ok]]
+    saved = load(SCALED_FILE) or {"untargeted": wb["untargeted"].copy(), "targeted": wb["targeted"],
+                                  "failed": failed, "done": np.zeros(len(images), dtype=bool),
+                                  "nz1": np.zeros(len(images)), "nzs": np.zeros(len(images)),
+                                  "loss": np.zeros(len(images)), "won": np.zeros(len(images), dtype=bool),
+                                  "steps": np.zeros(len(images), dtype=int)}
+    print(f"{len(failed)} clean-correct images where the plain untargeted attack failed", flush=True)
+    for i in failed:
+        if saved["done"][i]:
+            continue
+        x, y = to_tensor(images[i:i + 1]), int(labels[i])
+        clf.loss_scale = 1.0
+        saved["nz1"][i], saved["loss"][i] = grad_nonzero(clf, x, y)
+        clf.loss_scale = LOSS_SCALE
+        saved["nzs"][i], _ = grad_nonzero(clf, x, y)
+        xa, n, won = pgd_one(clf, x, y, False)
+        saved["untargeted"][i], saved["steps"][i], saved["won"][i], saved["done"][i] = to_uint8(xa)[0], n, won, True
+        np.savez_compressed(SCALED_FILE, **saved)
+        print(f"{time.strftime('%H:%M')} image {i}: loss {saved['loss'][i]:.2e}, nonzero grad "
+              f"{saved['nz1'][i]:.3f} -> {saved['nzs'][i]:.3f} with scaling; re-attack "
+              f"{'success' if won else 'fail'} after {n} steps", flush=True)
+    f = saved["failed"]
+    summary = {"n_failed": int(len(f)), "loss_scale": LOSS_SCALE,
+               "mean_true_class_loss": float(saved["loss"][f].mean()),
+               "nonzero_grad_fraction_unscaled": float(saved["nz1"][f].mean()),
+               "nonzero_grad_fraction_scaled": float(saved["nzs"][f].mean()),
+               "images_all_zero_grad_unscaled": int((saved["nz1"][f] == 0).sum()),
+               "reattack_success": int(saved["won"][f].sum()),
+               "reattack_median_steps": float(np.median(saved["steps"][f][saved["won"][f]])) if saved["won"][f].any() else None}
+    (OUT_DIR / "qwen_fp16_check.json").write_text(json.dumps(summary, indent=2))
+    print(summary, flush=True)
+
+
+def run_eot_long(clf, images, labels, targets):
+    """Continue the EOT attack (loss-scaled) on every image that did not win under all 8 transforms."""
+    set_seed()
+    random.seed(1)
+    clf.loss_scale = LOSS_SCALE
+    eot = load(EOT_FILE)
+    saved = load(LONG_FILE) or {**eot, "untargeted_extra": np.zeros(len(images), dtype=int),
+                                "targeted_extra": np.zeros(len(images), dtype=int),
+                                "untargeted_long_done": ~eot["attacked"], "targeted_long_done": ~eot["attacked"],
+                                "untargeted_wins": np.zeros(len(images), dtype=bool),
+                                "targeted_wins": np.zeros(len(images), dtype=bool)}
+    for mode in ("untargeted", "targeted"):
+        done = saved[f"{mode}_long_done"]
+        for i in np.where(~done)[0]:
+            t0 = time.time()
+            y = int(targets[i] if mode == "targeted" else labels[i])
+            x, x0 = to_tensor(images[i:i + 1]), to_tensor(saved[mode][i:i + 1])
+            if wins_all(clf, x0, y, mode == "targeted"):
+                n, ok = 0, True
+            else:
+                xa, n, ok = eot_one(clf, x, y, mode == "targeted", x0=x0, steps=EXTRA_STEPS)
+                saved[mode][i] = to_uint8(xa)[0]
+            saved[f"{mode}_extra"][i], saved[f"{mode}_wins"][i], done[i] = n, ok, True
+            np.savez_compressed(LONG_FILE, **saved)
+            print(f"{time.strftime('%H:%M')} {mode} {int(done[saved['attacked']].sum())}/{int(saved['attacked'].sum())} "
+                  f"(image {i}): {'wins under all transforms' if ok else 'not all'} after {n} extra steps "
+                  f"({time.time() - t0:.0f}s)", flush=True)
+    a = saved["attacked"]
+    print({m: int(saved[f"{m}_wins"][a].sum()) for m in ("untargeted", "targeted")}, "of", int(a.sum()), flush=True)
 
 
 def main(stage):
@@ -199,6 +288,23 @@ def main(stage):
             write_table(held, OUT_DIR / "qwen_heldout_table.md")
         elif st == "free":
             run_free(clf, images, labels, targets)
+        elif st == "fp16-check":
+            fp16_check(clf, images, labels, targets)
+            sc = load(SCALED_FILE)
+            s = {"clean": images, "untargeted": sc["untargeted"], "targeted": sc["targeted"]}
+            clf.name = "Qwen2.5-VL-3B (white-box, loss-scaled re-attack)"
+            write_table(save_json(SURV, clf.name, evaluate(clf, s, labels, targets)), OUT_DIR / "qwen_table.md")
+        elif st == "eot-long":
+            run_eot_long(clf, images, labels, targets)
+        elif st == "eval-eot-long":
+            lg = load(LONG_FILE)
+            s = {"clean": images, "untargeted": lg["untargeted"], "targeted": lg["targeted"]}
+            clf.name = "Qwen2.5-VL-3B (EOT, +40 steps)"
+            write_table(save_json(SURV, clf.name, evaluate(clf, s, labels, targets, subset=lg["attacked"])),
+                        OUT_DIR / "qwen_table.md")
+            write_table(save_json(HELD, clf.name, evaluate(clf, s, labels, targets, subset=lg["attacked"],
+                                                           transforms=HELDOUT_TRANSFORMS)), OUT_DIR / "qwen_heldout_table.md")
+            run_free(clf, images, labels, targets, src=LONG_FILE, tag="_long")
         else:
             raise SystemExit(f"unknown stage {st}")
         print(f"===== {st} done in {(time.time() - t0) / 60:.1f} min =====", flush=True)

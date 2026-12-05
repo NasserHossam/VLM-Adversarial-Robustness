@@ -21,7 +21,7 @@ import torch.nn.functional as F
 from config import EPSILON, RESULTS_DIR, CLASSES, set_seed
 from data import load_test_set
 from attack import ADV_FILE
-from attack_vlm import VLM_ADV_FILE
+from attack_vlm import VLM_ADV_FILE, loss_grad
 from models import VlmClassifier, to_tensor, to_uint8
 from transforms import TRANSFORMS
 
@@ -85,22 +85,26 @@ def wins_all(vlm, x, y, targeted):
                    for tf in TORCH_TRANSFORMS.values())
 
 
-def eot_one(vlm, x, y, targeted):
-    delta = torch.empty_like(x).uniform_(-EPSILON, EPSILON)
+def eot_one(vlm, x, y, targeted, x0=None, steps=STEPS):
+    """x0: optional starting image (to continue an earlier run) instead of a random start."""
+    if x0 is None:
+        delta = torch.empty_like(x).uniform_(-EPSILON, EPSILON)
+    else:
+        delta = (x0 - x).clamp(-EPSILON, EPSILON)
     delta = ((x + delta).clamp(0, 1) - x).requires_grad_(True)
     names = list(TORCH_TRANSFORMS)
-    for step in range(1, STEPS + 1):
+    for step in range(1, steps + 1):
         loss = 0
         for name in random.sample(names, K):
             scores = vlm.diff_scores(TORCH_TRANSFORMS[name](x + delta).clamp(0, 1)).float()
             loss = loss + F.cross_entropy(scores.unsqueeze(0), torch.tensor([y])) / K
-        grad, = torch.autograd.grad(loss, delta)
+        grad = loss_grad(vlm, loss, delta)
         step_ = -ALPHA * grad.sign() if targeted else ALPHA * grad.sign()
         delta = (delta + step_).clamp(-EPSILON, EPSILON)
         delta = ((x + delta).clamp(0, 1) - x).detach().requires_grad_(True)
         if step % CHECK_EVERY == 0 and wins_all(vlm, x + delta, y, targeted):
             return (x + delta).detach(), step, True
-    return (x + delta).detach(), STEPS, wins_all(vlm, x + delta, y, targeted)
+    return (x + delta).detach(), steps, wins_all(vlm, x + delta, y, targeted)
 
 
 def main(modes):

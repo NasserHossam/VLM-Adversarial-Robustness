@@ -12,7 +12,9 @@ Attacks evaluated against it, on a 20-image subset (2 per class, from the EOT su
   EOT image above, same L-inf 8/255 budget. JPEG uses straight-through gradients (BPDA).
 Output: results/adv_adaptive.npz, results/attack_adaptive.log,
         results/step7_defence.json, results/step7_defence_table.md
-Usage: python defence.py [attack|eval|both]
+With `qwen` as the second argument the same experiment runs on Qwen2.5-VL-3B (GPU), on the first
+2 images per class of Qwen's own EOT subset; output goes to results/qwen/ (qwen_defence*.json/md).
+Usage: python defence.py [attack|eval|both] [smolvlm|qwen]
 """
 import io
 import json
@@ -29,12 +31,15 @@ from PIL import Image
 from config import EPSILON, RESULTS_DIR, CLASSES, SEED, set_seed
 from data import load_test_set
 from attack import ADV_FILE
-from attack_vlm import VLM_ADV_FILE
+from attack_vlm import VLM_ADV_FILE, loss_grad
 from attack_eot import EOT_FILE, margin_ok
 from models import VlmClassifier, to_tensor, to_uint8
 
 ADAPTIVE_FILE = RESULTS_DIR / "adv_adaptive.npz"
 OUT = RESULTS_DIR / "step7_defence.json"
+TABLE = RESULTS_DIR / "step7_defence_table.md"
+WB_FILE = VLM_ADV_FILE
+SUBSET_FROM = EOT_FILE          # the attacked images come from this EOT run
 N_PER_CLASS = 2
 R = 5                       # random draws per defended prediction
 SCALE = (0.70, 1.0)
@@ -42,9 +47,17 @@ QUALITY = (40, 85)
 STEPS, ALPHA, K, CHECK_EVERY = 20, 1 / 255, 4, 5
 
 
+def use_qwen():
+    """Point every path at the Qwen2.5-VL-3B results (results/qwen/)."""
+    global ADAPTIVE_FILE, OUT, TABLE, WB_FILE, SUBSET_FROM
+    q = RESULTS_DIR / "qwen"
+    ADAPTIVE_FILE, OUT, TABLE = q / "adv_qwen_adaptive.npz", q / "qwen_defence.json", q / "qwen_defence_table.md"
+    WB_FILE, SUBSET_FROM = q / "adv_qwen.npz", q / "adv_qwen_eot.npz"
+
+
 def subset_indices():
     """First N_PER_CLASS images of each class within the EOT subset."""
-    eot = np.load(EOT_FILE)
+    eot = np.load(SUBSET_FROM)
     _, labels = load_test_set()
     idx = np.where(eot["attacked"])[0]
     return np.array([i for c in range(len(CLASSES)) for i in idx[labels[idx] == c][:N_PER_CLASS]])
@@ -108,7 +121,7 @@ def adaptive_one(vlm, x, x0, y, targeted, rng):
         for _ in range(K):
             s = vlm.diff_scores(defend_torch(x + delta, sample_params(rng)).clamp(0, 1)).float()
             loss = loss + F.cross_entropy(s.unsqueeze(0), torch.tensor([y])) / K
-        grad, = torch.autograd.grad(loss, delta)
+        grad = loss_grad(vlm, loss, delta)
         delta = (delta + (-ALPHA if targeted else ALPHA) * grad.sign()).clamp(-EPSILON, EPSILON)
         delta = ((x + delta).clamp(0, 1) - x).detach().requires_grad_(True)
         if step % CHECK_EVERY == 0 and wins(x + delta):
@@ -122,7 +135,7 @@ def attack(vlm):
     rng = np.random.default_rng(SEED + 7)
     images, labels = load_test_set()
     targets = np.load(ADV_FILE)["targets"]
-    eot = np.load(EOT_FILE)
+    eot = np.load(SUBSET_FROM)
     idx = subset_indices()
     saved = dict(np.load(ADAPTIVE_FILE)) if ADAPTIVE_FILE.exists() else {}
     saved["subset"] = idx
@@ -149,7 +162,7 @@ def evaluate(vlm):
     images, labels = load_test_set()
     targets = np.load(ADV_FILE)["targets"]
     idx = subset_indices()
-    sources = {"Plain white-box PGD": np.load(VLM_ADV_FILE), "EOT (8 fixed transforms)": np.load(EOT_FILE),
+    sources = {"Plain white-box PGD": np.load(WB_FILE), "EOT (8 fixed transforms)": np.load(SUBSET_FROM),
                "Adaptive EOT (defence's own randomness)": np.load(ADAPTIVE_FILE)}
     t0 = time.time()
     clean = np.array([defended_predict(vlm, images[i]) for i in idx])
@@ -171,12 +184,22 @@ def evaluate(vlm):
              "| Attack | Untargeted success | Targeted success |", "|---|---|---|"]
     for name, r in res["attacks"].items():
         lines.append(f"| {name} | {100 * r['untargeted_success']:.0f}% | {100 * r['targeted_success']:.0f}% |")
-    (RESULTS_DIR / "step7_defence_table.md").write_text("\n".join(lines) + "\n")
+    TABLE.write_text("\n".join(lines) + "\n")
     print(f"Saved {OUT}", flush=True)
 
 
-def main(what):
-    vlm = VlmClassifier()
+def load_model(model):
+    if model == "qwen":
+        from qwen_vlm import QwenClassifier
+        use_qwen()
+        vlm = QwenClassifier()
+        vlm.loss_scale = 1024.0       # fp16: keep small gradients from underflowing (see run_qwen.py fp16-check)
+        return vlm
+    return VlmClassifier()
+
+
+def main(what, model="smolvlm"):
+    vlm = load_model(model)
     for p in vlm.model.parameters():
         p.requires_grad_(False)
     if what in ("attack", "both"):
@@ -186,4 +209,4 @@ def main(what):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "both")
+    main(sys.argv[1] if len(sys.argv) > 1 else "both", sys.argv[2] if len(sys.argv) > 2 else "smolvlm")
