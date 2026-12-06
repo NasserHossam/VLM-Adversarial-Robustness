@@ -198,3 +198,19 @@ Datasets download to `~/datasets` (override with `VLM_DATA_DIR`); model weights 
 - `results/` - JSON metrics and tables
 - `figures/` - all plots
 - `models/` - fine-tuned weights (not committed)
+
+## Citation
+If you use this code or these results, please cite the repository (GitHub's "Cite this repository"
+button reads [CITATION.cff](CITATION.cff)):
+
+```bibtex
+@software{hossam2026vlmrobustness,
+  author = {Hossam, Nasser},
+  title  = {Do Adversarial Images Survive Everyday Handling? Attacking CLIP and Two Vision-Language Models},
+  year   = {2026},
+  url    = {https://github.com/NasserHossam/VLM-Adversarial-Robustness}
+}
+```
+
+## License
+MIT - see [LICENSE](LICENSE).
