@@ -46,7 +46,14 @@ from transforms import TRANSFORMS, HELDOUT_TRANSFORMS
 from models import to_tensor, to_uint8
 from qwen_vlm import QwenClassifier
 
-OUT_DIR = RESULTS_DIR / "qwen"
+from qwen_vlm import QWEN
+import os
+TAG = QWEN.split("/")[-1].replace("-Instruct", "")                    # "Qwen2.5-VL-3B" / "Qwen2.5-VL-7B"
+OUT_DIR = RESULTS_DIR / ("qwen" if TAG == "Qwen2.5-VL-3B" else TAG.lower().replace(".", "").replace("-", "_"))
+# Larger models: attack fewer images (per class), and scale the loss from the start (fp16 underflow)
+WB_PER_CLASS = int(os.environ.get("QWEN_WB_PER_CLASS", 0)) or None   # None = all 100 images
+EOT_PER_CLASS = int(os.environ.get("QWEN_EOT_PER_CLASS", N_PER_CLASS))
+START_SCALE = float(os.environ.get("QWEN_LOSS_SCALE", 1.0))
 OUT_DIR.mkdir(exist_ok=True)
 WB_FILE, EOT_FILE = OUT_DIR / "adv_qwen.npz", OUT_DIR / "adv_qwen_eot.npz"
 SCALED_FILE, LONG_FILE = OUT_DIR / "adv_qwen_scaled.npz", OUT_DIR / "adv_qwen_eot_long.npz"
@@ -70,9 +77,9 @@ def done_already(stage):
     surv = json.loads(SURV.read_text()) if SURV.exists() else {}
     held = json.loads(HELD.read_text()) if HELD.exists() else {}
     return {"clean": "clean_pred" in load(WB_FILE),
-            "transfer": "Qwen2.5-VL-3B (CLIP attack transferred)" in surv,
-            "eval-wb": "Qwen2.5-VL-3B (white-box)" in surv,
-            "eval-eot": "Qwen2.5-VL-3B (EOT)" in held,
+            "transfer": f"{TAG} (CLIP attack transferred)" in surv,
+            "eval-wb": f"{TAG} (white-box)" in surv,
+            "eval-eot": f"{TAG} (EOT)" in held,
             "free": (OUT_DIR / "qwen_free_answer.json").exists()}.get(stage, False)
 
 
@@ -96,9 +103,16 @@ def run_pgd(clf, images, labels, targets):
     saved = load(WB_FILE)
     if "clean_pred" not in saved:
         raise SystemExit("run the 'clean' stage first")
+    clf.loss_scale = START_SCALE
+    sub = np.ones(len(images), dtype=bool)
+    if WB_PER_CLASS:
+        sub[:] = False
+        for c in range(len(CLASSES)):
+            sub[np.where((labels == c) & (saved["clean_pred"] == labels))[0][:WB_PER_CLASS]] = True
+    saved["wb_subset"] = sub
     for mode in ("untargeted", "targeted"):
         adv = saved.get(mode, images.copy())
-        done = saved.get(f"{mode}_done", np.zeros(len(images), dtype=bool))
+        done = saved.get(f"{mode}_done", ~sub)
         steps = saved.get(f"{mode}_steps", np.zeros(len(images), dtype=int))
         for i in np.where(~done)[0]:
             t0, msg = time.time(), "skipped (wrong when clean)"
@@ -116,10 +130,11 @@ def run_pgd(clf, images, labels, targets):
 def run_eot(clf, images, labels, targets):
     set_seed()
     random.seed(0)
+    clf.loss_scale = START_SCALE
     clean_pred = load(WB_FILE)["clean_pred"]
     attacked = np.zeros(len(images), dtype=bool)
     for c in range(len(CLASSES)):
-        attacked[np.where((labels == c) & (clean_pred == labels))[0][:N_PER_CLASS]] = True
+        attacked[np.where((labels == c) & (clean_pred == labels))[0][:EOT_PER_CLASS]] = True
     saved = load(EOT_FILE)
     saved["attacked"] = attacked
     for mode in ("untargeted", "targeted"):
@@ -263,24 +278,25 @@ def main(stage):
             print(f"clean accuracy: {(saved['clean_pred'] == labels).mean():.0%}", flush=True)
         elif st == "transfer":
             s = {"clean": images, "untargeted": clip_adv["untargeted"], "targeted": clip_adv["targeted"]}
-            clf.name = "Qwen2.5-VL-3B (CLIP attack transferred)"
+            clf.name = f"{TAG} (CLIP attack transferred)"
             write_table(save_json(SURV, clf.name, evaluate(clf, s, labels, targets)), OUT_DIR / "qwen_table.md")
         elif st == "whitebox":
             run_pgd(clf, images, labels, targets)
         elif st == "eval-wb":
             wb = load(WB_FILE)
             s = {"clean": images, "untargeted": wb["untargeted"], "targeted": wb["targeted"]}
-            clf.name = "Qwen2.5-VL-3B (white-box)"
-            write_table(save_json(SURV, clf.name, evaluate(clf, s, labels, targets)), OUT_DIR / "qwen_table.md")
+            clf.name = f"{TAG} (white-box)"
+            write_table(save_json(SURV, clf.name, evaluate(clf, s, labels, targets, subset=wb.get("wb_subset"))),
+                        OUT_DIR / "qwen_table.md")
         elif st == "eot":
             run_eot(clf, images, labels, targets)
         elif st == "eval-eot":
             eot, wb = load(EOT_FILE), load(WB_FILE)
             s = {"clean": images, "untargeted": eot["untargeted"], "targeted": eot["targeted"]}
-            clf.name = "Qwen2.5-VL-3B (EOT)"
+            clf.name = f"{TAG} (EOT)"
             write_table(save_json(SURV, clf.name, evaluate(clf, s, labels, targets, subset=eot["attacked"])),
                         OUT_DIR / "qwen_table.md")
-            for name, src in (("Qwen2.5-VL-3B (white-box, EOT subset)", wb), ("Qwen2.5-VL-3B (EOT)", eot)):
+            for name, src in ((f"{TAG} (white-box, EOT subset)", wb), (f"{TAG} (EOT)", eot)):
                 clf.name = name
                 s = {"clean": images, "untargeted": src["untargeted"], "targeted": src["targeted"]}
                 held = save_json(HELD, name, evaluate(clf, s, labels, targets, subset=eot["attacked"],
@@ -292,14 +308,14 @@ def main(stage):
             fp16_check(clf, images, labels, targets)
             sc = load(SCALED_FILE)
             s = {"clean": images, "untargeted": sc["untargeted"], "targeted": sc["targeted"]}
-            clf.name = "Qwen2.5-VL-3B (white-box, loss-scaled re-attack)"
+            clf.name = f"{TAG} (white-box, loss-scaled re-attack)"
             write_table(save_json(SURV, clf.name, evaluate(clf, s, labels, targets)), OUT_DIR / "qwen_table.md")
         elif st == "eot-long":
             run_eot_long(clf, images, labels, targets)
         elif st == "eval-eot-long":
             lg = load(LONG_FILE)
             s = {"clean": images, "untargeted": lg["untargeted"], "targeted": lg["targeted"]}
-            clf.name = "Qwen2.5-VL-3B (EOT, +40 steps)"
+            clf.name = f"{TAG} (EOT, +40 steps)"
             write_table(save_json(SURV, clf.name, evaluate(clf, s, labels, targets, subset=lg["attacked"])),
                         OUT_DIR / "qwen_table.md")
             write_table(save_json(HELD, clf.name, evaluate(clf, s, labels, targets, subset=lg["attacked"],

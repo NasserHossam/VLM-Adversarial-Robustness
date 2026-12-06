@@ -19,19 +19,22 @@ from transformers import AutoProcessor, AutoModelForImageTextToText
 
 from config import GPU_VLMS, CLASSES, DEVICE
 
-QWEN = GPU_VLMS[0]
+QWEN = os.environ.get("QWEN_MODEL", GPU_VLMS[0])     # e.g. Qwen/Qwen2.5-VL-7B-Instruct
 QWEN_DTYPE = {"fp16": torch.float16, "bf16": torch.bfloat16,
               "fp32": torch.float32}[os.environ.get("QWEN_DTYPE", "fp16")]
 
 
 class QwenClassifier:
-    name = "Qwen2.5-VL-3B"
+    name = QWEN.split("/")[-1].replace("-Instruct", "")
     QUESTION = "What is the main object in this image? Answer with just its name."
 
     def __init__(self, model_id: str = QWEN):
         self.processor = AutoProcessor.from_pretrained(model_id)
-        self.model = AutoModelForImageTextToText.from_pretrained(model_id, dtype=QWEN_DTYPE)
-        self.model.to(DEVICE)
+        if torch.cuda.device_count() > 1 and "7B" in model_id:     # split a 7B model over two T4s
+            self.model = AutoModelForImageTextToText.from_pretrained(model_id, dtype=QWEN_DTYPE, device_map="auto")
+        else:
+            self.model = AutoModelForImageTextToText.from_pretrained(model_id, dtype=QWEN_DTYPE)
+            self.model.to(DEVICE)
         for p in self.model.parameters():
             p.requires_grad_(False)
         # Gradients for 10 answers x 3B parameters do not fit a 15 GB T4: recompute each layer in

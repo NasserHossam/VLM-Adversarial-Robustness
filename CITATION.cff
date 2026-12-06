@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+title: "Do Adversarial Images Survive Everyday Handling? Attacking CLIP and Two Vision-Language Models"
+authors:
+  - family-names: Hossam
+    given-names: Nasser
+date-released: 2026-12-06
+url: "https://github.com/NasserHossam/VLM-Adversarial-Robustness"
+repository-code: "https://github.com/NasserHossam/VLM-Adversarial-Robustness"
+license: MIT
+type: software
