@@ -1,0 +1,302 @@
+{
+  "CLIP ViT-B/32 (LAION-2B), eps 4/255": {
+    "none": {
+      "clean_acc": 0.99,
+      "n_clean_correct": 99,
+      "untargeted_success": 1.0,
+      "targeted_success": 1.0
+    },
+    "jpeg_q95": {
+      "clean_acc": 0.99,
+      "n_clean_correct": 99,
+      "untargeted_success": 1.0,
+      "targeted_success": 0.98989898989899
+    },
+    "jpeg_q75": {
+      "clean_acc": 0.98,
+      "n_clean_correct": 98,
+      "untargeted_success": 0.8367346938775511,
+      "targeted_success": 0.45918367346938777
+    },
+    "jpeg_q50": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 100,
+      "untargeted_success": 0.42,
+      "targeted_success": 0.1
+    },
+    "downscale_50": {
+      "clean_acc": 0.98,
+      "n_clean_correct": 98,
+      "untargeted_success": 0.15306122448979592,
+      "targeted_success": 0.0
+    },
+    "screenshot_125": {
+      "clean_acc": 0.98,
+      "n_clean_correct": 98,
+      "untargeted_success": 1.0,
+      "targeted_success": 1.0
+    },
+    "crop_90": {
+      "clean_acc": 0.98,
+      "n_clean_correct": 98,
+      "untargeted_success": 0.16326530612244897,
+      "targeted_success": 0.030612244897959183
+    },
+    "blur_r1": {
+      "clean_acc": 0.98,
+      "n_clean_correct": 98,
+      "untargeted_success": 0.5102040816326531,
+      "targeted_success": 0.09183673469387756
+    }
+  },
+  "CLIP ViT-B/32 (LAION-2B), eps 8/255": {
+    "none": {
+      "clean_acc": 0.99,
+      "n_clean_correct": 99,
+      "untargeted_success": 1.0,
+      "targeted_success": 1.0
+    },
+    "jpeg_q95": {
+      "clean_acc": 0.99,
+      "n_clean_correct": 99,
+      "untargeted_success": 1.0,
+      "targeted_success": 1.0
+    },
+    "jpeg_q75": {
+      "clean_acc": 0.98,
+      "n_clean_correct": 98,
+      "untargeted_success": 1.0,
+      "targeted_success": 0.9693877551020408
+    },
+    "jpeg_q50": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 100,
+      "untargeted_success": 0.93,
+      "targeted_success": 0.45
+    },
+    "downscale_50": {
+      "clean_acc": 0.98,
+      "n_clean_correct": 98,
+      "untargeted_success": 0.3163265306122449,
+      "targeted_success": 0.01020408163265306
+    },
+    "screenshot_125": {
+      "clean_acc": 0.98,
+      "n_clean_correct": 98,
+      "untargeted_success": 1.0,
+      "targeted_success": 1.0
+    },
+    "crop_90": {
+      "clean_acc": 0.98,
+      "n_clean_correct": 98,
+      "untargeted_success": 0.3877551020408163,
+      "targeted_success": 0.061224489795918366
+    },
+    "blur_r1": {
+      "clean_acc": 0.98,
+      "n_clean_correct": 98,
+      "untargeted_success": 0.6530612244897959,
+      "targeted_success": 0.19387755102040816
+    }
+  },
+  "FARE4 ViT-B/32, eps 4/255": {
+    "none": {
+      "clean_acc": 0.96,
+      "n_clean_correct": 96,
+      "untargeted_success": 0.20833333333333334,
+      "targeted_success": 0.041666666666666664
+    },
+    "jpeg_q95": {
+      "clean_acc": 0.96,
+      "n_clean_correct": 96,
+      "untargeted_success": 0.19791666666666666,
+      "targeted_success": 0.041666666666666664
+    },
+    "jpeg_q75": {
+      "clean_acc": 0.96,
+      "n_clean_correct": 96,
+      "untargeted_success": 0.1875,
+      "targeted_success": 0.041666666666666664
+    },
+    "jpeg_q50": {
+      "clean_acc": 0.96,
+      "n_clean_correct": 96,
+      "untargeted_success": 0.1875,
+      "targeted_success": 0.03125
+    },
+    "downscale_50": {
+      "clean_acc": 0.93,
+      "n_clean_correct": 93,
+      "untargeted_success": 0.12903225806451613,
+      "targeted_success": 0.021505376344086023
+    },
+    "screenshot_125": {
+      "clean_acc": 0.96,
+      "n_clean_correct": 96,
+      "untargeted_success": 0.19791666666666666,
+      "targeted_success": 0.03125
+    },
+    "crop_90": {
+      "clean_acc": 0.96,
+      "n_clean_correct": 96,
+      "untargeted_success": 0.09375,
+      "targeted_success": 0.010416666666666666
+    },
+    "blur_r1": {
+      "clean_acc": 0.96,
+      "n_clean_correct": 96,
+      "untargeted_success": 0.20833333333333334,
+      "targeted_success": 0.020833333333333332
+    }
+  },
+  "FARE4 ViT-B/32, eps 8/255": {
+    "none": {
+      "clean_acc": 0.96,
+      "n_clean_correct": 96,
+      "untargeted_success": 0.6875,
+      "targeted_success": 0.375
+    },
+    "jpeg_q95": {
+      "clean_acc": 0.96,
+      "n_clean_correct": 96,
+      "untargeted_success": 0.6875,
+      "targeted_success": 0.3645833333333333
+    },
+    "jpeg_q75": {
+      "clean_acc": 0.96,
+      "n_clean_correct": 96,
+      "untargeted_success": 0.6666666666666666,
+      "targeted_success": 0.3333333333333333
+    },
+    "jpeg_q50": {
+      "clean_acc": 0.96,
+      "n_clean_correct": 96,
+      "untargeted_success": 0.6354166666666666,
+      "targeted_success": 0.2916666666666667
+    },
+    "downscale_50": {
+      "clean_acc": 0.93,
+      "n_clean_correct": 93,
+      "untargeted_success": 0.3333333333333333,
+      "targeted_success": 0.06451612903225806
+    },
+    "screenshot_125": {
+      "clean_acc": 0.96,
+      "n_clean_correct": 96,
+      "untargeted_success": 0.6458333333333334,
+      "targeted_success": 0.3229166666666667
+    },
+    "crop_90": {
+      "clean_acc": 0.96,
+      "n_clean_correct": 96,
+      "untargeted_success": 0.40625,
+      "targeted_success": 0.07291666666666667
+    },
+    "blur_r1": {
+      "clean_acc": 0.96,
+      "n_clean_correct": 96,
+      "untargeted_success": 0.375,
+      "targeted_success": 0.11458333333333333
+    }
+  },
+  "TeCoA4 ViT-B/32, eps 4/255": {
+    "none": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 100,
+      "untargeted_success": 0.14,
+      "targeted_success": 0.02
+    },
+    "jpeg_q95": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 100,
+      "untargeted_success": 0.14,
+      "targeted_success": 0.02
+    },
+    "jpeg_q75": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 100,
+      "untargeted_success": 0.14,
+      "targeted_success": 0.02
+    },
+    "jpeg_q50": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 100,
+      "untargeted_success": 0.13,
+      "targeted_success": 0.02
+    },
+    "downscale_50": {
+      "clean_acc": 0.96,
+      "n_clean_correct": 96,
+      "untargeted_success": 0.13541666666666666,
+      "targeted_success": 0.020833333333333332
+    },
+    "screenshot_125": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 100,
+      "untargeted_success": 0.14,
+      "targeted_success": 0.02
+    },
+    "crop_90": {
+      "clean_acc": 0.97,
+      "n_clean_correct": 97,
+      "untargeted_success": 0.05154639175257732,
+      "targeted_success": 0.010309278350515464
+    },
+    "blur_r1": {
+      "clean_acc": 0.97,
+      "n_clean_correct": 97,
+      "untargeted_success": 0.14432989690721648,
+      "targeted_success": 0.020618556701030927
+    }
+  },
+  "TeCoA4 ViT-B/32, eps 8/255": {
+    "none": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 100,
+      "untargeted_success": 0.55,
+      "targeted_success": 0.22
+    },
+    "jpeg_q95": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 100,
+      "untargeted_success": 0.55,
+      "targeted_success": 0.2
+    },
+    "jpeg_q75": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 100,
+      "untargeted_success": 0.51,
+      "targeted_success": 0.17
+    },
+    "jpeg_q50": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 100,
+      "untargeted_success": 0.5,
+      "targeted_success": 0.17
+    },
+    "downscale_50": {
+      "clean_acc": 0.96,
+      "n_clean_correct": 96,
+      "untargeted_success": 0.3125,
+      "targeted_success": 0.0625
+    },
+    "screenshot_125": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 100,
+      "untargeted_success": 0.52,
+      "targeted_success": 0.16
+    },
+    "crop_90": {
+      "clean_acc": 0.97,
+      "n_clean_correct": 97,
+      "untargeted_success": 0.28865979381443296,
+      "targeted_success": 0.05154639175257732
+    },
+    "blur_r1": {
+      "clean_acc": 0.97,
+      "n_clean_correct": 97,
+      "untargeted_success": 0.38144329896907214,
+      "targeted_success": 0.08247422680412371
+    }
+  }
+}
