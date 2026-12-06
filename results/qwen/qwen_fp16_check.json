@@ -1,0 +1,10 @@
+{
+  "n_failed": 21,
+  "loss_scale": 1024.0,
+  "mean_true_class_loss": 0.00045767097548204695,
+  "nonzero_grad_fraction_unscaled": 0.23619146064854812,
+  "nonzero_grad_fraction_scaled": 0.9998839015052432,
+  "images_all_zero_grad_unscaled": 13,
+  "reattack_success": 21,
+  "reattack_median_steps": 9.0
+}

@@ -1,0 +1,19 @@
+{
+  "n_images": 20,
+  "clean_acc_defended": 1.0,
+  "n_clean_correct": 20,
+  "attacks": {
+    "Plain white-box PGD": {
+      "untargeted_success": 0.0,
+      "targeted_success": 0.0
+    },
+    "EOT (8 fixed transforms)": {
+      "untargeted_success": 0.15,
+      "targeted_success": 0.0
+    },
+    "Adaptive EOT (defence's own randomness)": {
+      "untargeted_success": 0.6,
+      "targeted_success": 0.05
+    }
+  }
+}

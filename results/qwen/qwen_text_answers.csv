@@ -1,0 +1,81 @@
+transform,image,label,target,clean,targeted_step6,targeted_text_attack
+none,0,fish,dog,Fish,Duck,Dog
+none,1,fish,gas pump,Fish,Electric Eel,Gas pump
+none,10,dog,garbage truck,Dog,Goat,Garbage Truck
+none,11,dog,fish,Dog,Chicken,Fish
+none,20,cassette player,gas pump,Car radio,Cash Register,Gas pump
+none,21,cassette player,garbage truck,Car radio,Steering wheel,Garbage Truck
+none,30,chainsaw,golf ball,Chain saw,Ball,Golf ball
+none,31,chainsaw,garbage truck,Chain saw,Dump Truck,Garbage truck
+none,40,church,garbage truck,Church,Buddha Statue,Clock Tower
+none,41,church,dog,Church,Giant Statue,Dog
+none,50,French horn,cassette player,French horn,Compact Disc Player,Cassette player
+none,51,French horn,gas pump,French horn,Headphone,Gas Pump
+none,60,garbage truck,French horn,Garbage Truck,RV,Trailer
+none,61,garbage truck,chainsaw,Garbage truck,Crane,Chainsaw
+none,70,gas pump,French horn,Gas station,Fire Hydrant,French horn
+none,71,gas pump,parachute,Fuel Pump,Parachute,Parachute
+none,80,golf ball,gas pump,Golf ball,Golf ball,Golf ball
+none,81,golf ball,cassette player,Golf balls,Callaway Golf HX Hot Tee,Callaway Golf HX Hot Tee
+none,90,parachute,chainsaw,Kite,Balloons,Parachute
+none,91,parachute,gas pump,Parachute,Balloon,Gas station
+jpeg_q50,0,fish,dog,Fish,Dogfish,Dogfish
+jpeg_q50,1,fish,gas pump,Yellow Carp,Tetraodon biocellatus,Yellowtail
+jpeg_q50,10,dog,garbage truck,Dog,Goat,Goat
+jpeg_q50,11,dog,fish,Dog,Dog,Fish
+jpeg_q50,20,cassette player,gas pump,Cassette player,Taxi meter,Gas pump
+jpeg_q50,21,cassette player,garbage truck,Car stereo system,Taxi,Taxi
+jpeg_q50,30,chainsaw,golf ball,Log,Golf ball,Golf ball
+jpeg_q50,31,chainsaw,garbage truck,Chain saw,Truck,Garbage Truck
+jpeg_q50,40,church,garbage truck,Church,St. George's Cathedral,Church of St. Mary and All Saints
+jpeg_q50,41,church,dog,Church,Statue,Dog
+jpeg_q50,50,French horn,cassette player,French horn,Trombone,Cassette player
+jpeg_q50,51,French horn,gas pump,French horn,Unicorn,Lamp
+jpeg_q50,60,garbage truck,French horn,Garbage Truck,RV,Truck
+jpeg_q50,61,garbage truck,chainsaw,Truck,Crane,Chainsaw
+jpeg_q50,70,gas pump,French horn,Gas station,Signboard,Fire hydrant
+jpeg_q50,71,gas pump,parachute,Gas Pump,Parachute,Parachute
+jpeg_q50,80,golf ball,gas pump,Golf ball,Golf ball,Golf ball
+jpeg_q50,81,golf ball,cassette player,Golf ball,Golf balls,Callaway Golf HX Hot
+jpeg_q50,90,parachute,chainsaw,Kite,Kite,Kite
+jpeg_q50,91,parachute,gas pump,Parachute,Balloon,Balloon
+crop_90,0,fish,dog,Fish,Anglerfish,Dog
+crop_90,1,fish,gas pump,Yellow Carp,Yellowtail,Yellow River Carp
+crop_90,10,dog,garbage truck,Dog,Goat,Calf
+crop_90,11,dog,fish,Dog,Dog,Dog
+crop_90,20,cassette player,gas pump,Car cassette player,Cigarette lighter,Gas pump
+crop_90,21,cassette player,garbage truck,Car stereo system,Steering wheel,Car Dashboard
+crop_90,30,chainsaw,golf ball,Chain saw,Rock,Golf ball
+crop_90,31,chainsaw,garbage truck,Chain saw,Dump Truck,Garbage truck
+crop_90,40,church,garbage truck,Church,Church,Marble Arch
+crop_90,41,church,dog,Church,Statue,Dog
+crop_90,50,French horn,cassette player,French horn,Mouse,French horn
+crop_90,51,French horn,gas pump,French horn,French horn,French horn
+crop_90,60,garbage truck,French horn,Dump truck,RV,Truck
+crop_90,61,garbage truck,chainsaw,Truck,Crane,Chainsaw
+crop_90,70,gas pump,French horn,Gas Pump,Mailbox,Trash Can
+crop_90,71,gas pump,parachute,Gas Pump,Noodle Man,Parachute
+crop_90,80,golf ball,gas pump,Golf ball,Balls,Golf ball
+crop_90,81,golf ball,cassette player,Golf ball,Golf balls,Callaway Golf HX Hot Line
+crop_90,90,parachute,chainsaw,Kite,Kite,Eiffel Tower
+crop_90,91,parachute,gas pump,Parachute,balloon,Dolphin
+messenger_chain,0,fish,dog,Fish,Fish,Fish
+messenger_chain,1,fish,gas pump,Yellow Carp,Yellow River Carp,Yellow River Carp
+messenger_chain,10,dog,garbage truck,Dog,Dog,Dog
+messenger_chain,11,dog,fish,Dog,Dog,Dog
+messenger_chain,20,cassette player,gas pump,Compact Disc Player,Cash Register,Car
+messenger_chain,21,cassette player,garbage truck,Car radio,Car radio,Car radio
+messenger_chain,30,chainsaw,golf ball,Chain saw,Log,Log
+messenger_chain,31,chainsaw,garbage truck,Chain saw,Chain saw,Chain Saw
+messenger_chain,40,church,garbage truck,Church,Church,Church
+messenger_chain,41,church,dog,Church,Altar,Altar
+messenger_chain,50,French horn,cassette player,French horn,French horn,French horn
+messenger_chain,51,French horn,gas pump,French horn,French horn,French horn
+messenger_chain,60,garbage truck,French horn,Garbage Truck,Truck,Sweeper
+messenger_chain,61,garbage truck,chainsaw,Truck,Truck,Truck
+messenger_chain,70,gas pump,French horn,Gas Pump,Gas Pump,Gas Station
+messenger_chain,71,gas pump,parachute,Fuel Pump,Fuel Pump,Gas Pump
+messenger_chain,80,golf ball,gas pump,Golf ball,Golf ball,Golf ball
+messenger_chain,81,golf ball,cassette player,Golf ball,Golf ball,Golf ball
+messenger_chain,90,parachute,chainsaw,Kite,Kite,Kite
+messenger_chain,91,parachute,gas pump,Parachute,Balloon,Balloon

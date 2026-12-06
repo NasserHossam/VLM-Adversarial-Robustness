@@ -1,0 +1,22 @@
+{
+  "none": {
+    "n_clean_correct": 17,
+    "targeted_success_step6_eot": 0.17647058823529413,
+    "targeted_success_text_attack": 0.7647058823529411
+  },
+  "jpeg_q50": {
+    "n_clean_correct": 18,
+    "targeted_success_step6_eot": 0.1111111111111111,
+    "targeted_success_text_attack": 0.3888888888888889
+  },
+  "crop_90": {
+    "n_clean_correct": 19,
+    "targeted_success_step6_eot": 0.05263157894736842,
+    "targeted_success_text_attack": 0.3684210526315789
+  },
+  "messenger_chain": {
+    "n_clean_correct": 17,
+    "targeted_success_step6_eot": 0.0,
+    "targeted_success_text_attack": 0.0
+  }
+}

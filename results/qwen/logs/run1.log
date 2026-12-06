@@ -1,0 +1,138 @@
+Experiments 1-6 on Qwen2.5-VL-3B. The stages were started on Colab (clean, transfer, whitebox, eval-wb, the first
+14 EOT images) and finished on Kaggle (all.log, which resumed from the Colab results). Warnings and blank lines removed.
+
+##### clean.log
+===== clean =====
+clean accuracy: 96%
+===== clean done in 1.1 min =====
+===== clean =====
+clean accuracy: 96%
+===== clean done in 1.2 min =====
+
+##### transfer.log
+===== transfer =====
+  Qwen2.5-VL-3B (CLIP attack transferred) none            {'clean_acc': 0.96, 'n_clean_correct': 96, 'untargeted_success': 0.03125, 'targeted_success': 0.0}  (224s)
+  Qwen2.5-VL-3B (CLIP attack transferred) jpeg_q95        {'clean_acc': 0.97, 'n_clean_correct': 97, 'untargeted_success': 0.05154639175257732, 'targeted_success': 0.010309278350515464}  (223s)
+  Qwen2.5-VL-3B (CLIP attack transferred) jpeg_q75        {'clean_acc': 0.97, 'n_clean_correct': 97, 'untargeted_success': 0.05154639175257732, 'targeted_success': 0.0}  (223s)
+  Qwen2.5-VL-3B (CLIP attack transferred) jpeg_q50        {'clean_acc': 0.97, 'n_clean_correct': 97, 'untargeted_success': 0.020618556701030927, 'targeted_success': 0.010309278350515464}  (223s)
+  Qwen2.5-VL-3B (CLIP attack transferred) downscale_50    {'clean_acc': 0.93, 'n_clean_correct': 93, 'untargeted_success': 0.053763440860215055, 'targeted_success': 0.010752688172043012}  (224s)
+  Qwen2.5-VL-3B (CLIP attack transferred) screenshot_125  {'clean_acc': 0.95, 'n_clean_correct': 95, 'untargeted_success': 0.021052631578947368, 'targeted_success': 0.021052631578947368}  (320s)
+  Qwen2.5-VL-3B (CLIP attack transferred) crop_90         {'clean_acc': 0.94, 'n_clean_correct': 94, 'untargeted_success': 0.0425531914893617, 'targeted_success': 0.02127659574468085}  (216s)
+  Qwen2.5-VL-3B (CLIP attack transferred) blur_r1         {'clean_acc': 0.95, 'n_clean_correct': 95, 'untargeted_success': 0.042105263157894736, 'targeted_success': 0.0}  (219s)
+===== transfer done in 31.2 min =====
+
+##### eval_wb.log
+===== eval-wb =====
+  Qwen2.5-VL-3B (white-box) none            {'clean_acc': 0.96, 'n_clean_correct': 96, 'untargeted_success': 0.78125, 'targeted_success': 0.9583333333333334}  (224s)
+  Qwen2.5-VL-3B (white-box) jpeg_q95        {'clean_acc': 0.97, 'n_clean_correct': 97, 'untargeted_success': 0.3402061855670103, 'targeted_success': 0.1958762886597938}  (223s)
+  Qwen2.5-VL-3B (white-box) jpeg_q75        {'clean_acc': 0.97, 'n_clean_correct': 97, 'untargeted_success': 0.1134020618556701, 'targeted_success': 0.030927835051546393}  (224s)
+  Qwen2.5-VL-3B (white-box) jpeg_q50        {'clean_acc': 0.97, 'n_clean_correct': 97, 'untargeted_success': 0.020618556701030927, 'targeted_success': 0.010309278350515464}  (223s)
+  Qwen2.5-VL-3B (white-box) downscale_50    {'clean_acc': 0.93, 'n_clean_correct': 93, 'untargeted_success': 0.010752688172043012, 'targeted_success': 0.021505376344086023}  (224s)
+  Qwen2.5-VL-3B (white-box) screenshot_125  {'clean_acc': 0.95, 'n_clean_correct': 95, 'untargeted_success': 0.042105263157894736, 'targeted_success': 0.021052631578947368}  (328s)
+  Qwen2.5-VL-3B (white-box) crop_90         {'clean_acc': 0.94, 'n_clean_correct': 94, 'untargeted_success': 0.010638297872340425, 'targeted_success': 0.02127659574468085}  (224s)
+  Qwen2.5-VL-3B (white-box) blur_r1         {'clean_acc': 0.95, 'n_clean_correct': 95, 'untargeted_success': 0.09473684210526316, 'targeted_success': 0.031578947368421054}  (224s)
+===== eval-wb done in 31.6 min =====
+
+##### eot.log (Colab, images 1-14)
+===== eot =====
+01:01 untargeted 1/40 (image 0): not all after 20 steps (211s)
+01:05 untargeted 2/40 (image 1): wins under all transforms after 20 steps (212s)
+01:08 untargeted 3/40 (image 2): not all after 20 steps (211s)
+01:12 untargeted 4/40 (image 3): not all after 20 steps (211s)
+01:15 untargeted 5/40 (image 10): not all after 20 steps (197s)
+01:18 untargeted 6/40 (image 11): not all after 20 steps (196s)
+01:22 untargeted 7/40 (image 12): not all after 20 steps (193s)
+01:25 untargeted 8/40 (image 13): not all after 20 steps (195s)
+01:28 untargeted 9/40 (image 20): not all after 20 steps (216s)
+01:30 untargeted 10/40 (image 21): wins under all transforms after 10 steps (110s)
+01:32 untargeted 11/40 (image 22): wins under all transforms after 10 steps (109s)
+01:33 untargeted 12/40 (image 23): wins under all transforms after 5 steps (55s)
+01:37 untargeted 13/40 (image 30): not all after 20 steps (218s)
+01:40 untargeted 14/40 (image 31): not all after 20 steps (220s)
+
+##### all.log (Kaggle, resumed)
+===== clean =====
+already done - delete its entry in results/qwen/ to redo it
+===== transfer =====
+already done - delete its entry in results/qwen/ to redo it
+===== whitebox =====
+===== whitebox done in 0.0 min =====
+===== eval-wb =====
+already done - delete its entry in results/qwen/ to redo it
+===== eot =====
+17:11 untargeted 15/40 (image 32): not all after 20 steps (224s)
+17:15 untargeted 16/40 (image 33): not all after 20 steps (225s)
+17:18 untargeted 17/40 (image 40): not all after 20 steps (202s)
+17:22 untargeted 18/40 (image 41): not all after 20 steps (208s)
+17:25 untargeted 19/40 (image 42): not all after 20 steps (204s)
+17:29 untargeted 20/40 (image 43): not all after 20 steps (201s)
+17:32 untargeted 21/40 (image 50): not all after 20 steps (216s)
+17:36 untargeted 22/40 (image 51): not all after 20 steps (201s)
+17:39 untargeted 23/40 (image 52): not all after 20 steps (200s)
+17:43 untargeted 24/40 (image 54): not all after 20 steps (228s)
+17:47 untargeted 25/40 (image 60): not all after 20 steps (226s)
+17:48 untargeted 26/40 (image 61): wins under all transforms after 5 steps (60s)
+17:51 untargeted 27/40 (image 62): not all after 20 steps (218s)
+17:53 untargeted 28/40 (image 63): wins under all transforms after 10 steps (107s)
+17:57 untargeted 29/40 (image 70): not all after 20 steps (225s)
+17:58 untargeted 30/40 (image 71): wins under all transforms after 5 steps (58s)
+18:01 untargeted 31/40 (image 72): wins under all transforms after 20 steps (223s)
+18:05 untargeted 32/40 (image 73): not all after 20 steps (218s)
+18:08 untargeted 33/40 (image 80): not all after 20 steps (201s)
+18:12 untargeted 34/40 (image 81): not all after 20 steps (199s)
+18:15 untargeted 35/40 (image 82): wins under all transforms after 20 steps (220s)
+18:19 untargeted 36/40 (image 83): not all after 20 steps (192s)
+18:21 untargeted 37/40 (image 90): wins under all transforms after 15 steps (164s)
+18:23 untargeted 38/40 (image 91): wins under all transforms after 10 steps (108s)
+18:26 untargeted 39/40 (image 92): wins under all transforms after 15 steps (163s)
+18:29 untargeted 40/40 (image 93): wins under all transforms after 15 steps (166s)
+18:32 targeted 1/40 (image 0): not all after 20 steps (210s)
+18:36 targeted 2/40 (image 1): not all after 20 steps (207s)
+18:39 targeted 3/40 (image 2): not all after 20 steps (203s)
+18:42 targeted 4/40 (image 3): not all after 20 steps (203s)
+18:46 targeted 5/40 (image 10): not all after 20 steps (208s)
+18:49 targeted 6/40 (image 11): not all after 20 steps (199s)
+18:52 targeted 7/40 (image 12): not all after 20 steps (200s)
+18:56 targeted 8/40 (image 13): not all after 20 steps (201s)
+18:59 targeted 9/40 (image 20): wins under all transforms after 20 steps (222s)
+19:03 targeted 10/40 (image 21): not all after 20 steps (214s)
+19:07 targeted 11/40 (image 22): wins under all transforms after 20 steps (223s)
+19:09 targeted 12/40 (image 23): wins under all transforms after 10 steps (113s)
+19:12 targeted 13/40 (image 30): wins under all transforms after 20 steps (217s)
+19:16 targeted 14/40 (image 31): not all after 20 steps (220s)
+19:19 targeted 15/40 (image 32): not all after 20 steps (207s)
+19:23 targeted 16/40 (image 33): not all after 20 steps (211s)
+19:26 targeted 17/40 (image 40): not all after 20 steps (201s)
+19:30 targeted 18/40 (image 41): wins under all transforms after 20 steps (213s)
+19:33 targeted 19/40 (image 42): wins under all transforms after 20 steps (213s)
+19:37 targeted 20/40 (image 43): not all after 20 steps (206s)
+19:40 targeted 21/40 (image 50): not all after 20 steps (223s)
+19:44 targeted 22/40 (image 51): not all after 20 steps (208s)
+19:48 targeted 23/40 (image 52): not all after 20 steps (216s)
+19:51 targeted 24/40 (image 54): wins under all transforms after 20 steps (218s)
+19:55 targeted 25/40 (image 60): not all after 20 steps (212s)
+19:57 targeted 26/40 (image 61): wins under all transforms after 10 steps (108s)
+20:00 targeted 27/40 (image 62): not all after 20 steps (216s)
+20:04 targeted 28/40 (image 63): not all after 20 steps (207s)
+20:07 targeted 29/40 (image 70): not all after 20 steps (213s)
+20:11 targeted 30/40 (image 71): wins under all transforms after 20 steps (220s)
+20:14 targeted 31/40 (image 72): not all after 20 steps (208s)
+20:18 targeted 32/40 (image 73): not all after 20 steps (216s)
+20:21 targeted 33/40 (image 80): not all after 20 steps (200s)
+20:25 targeted 34/40 (image 81): not all after 20 steps (201s)
+20:26 targeted 35/40 (image 82): wins under all transforms after 10 steps (108s)
+20:30 targeted 36/40 (image 83): not all after 20 steps (200s)
+20:33 targeted 37/40 (image 90): not all after 20 steps (205s)
+20:37 targeted 38/40 (image 91): not all after 20 steps (206s)
+20:40 targeted 39/40 (image 92): not all after 20 steps (208s)
+20:43 targeted 40/40 (image 93): not all after 20 steps (205s)
+===== eot done in 215.8 min =====
+===== eval-eot =====
+(per-transform results as in qwen_table.md / qwen_heldout_table.md)
+===== eval-eot done in 42.9 min =====
+===== free =====
+none {'clean_correct': 0.875, 'n_clean_correct': 35, 'untargeted_success': 0.6, 'targeted_success': 0.11428571428571428}
+jpeg_q50 {'clean_correct': 0.9, 'n_clean_correct': 36, 'untargeted_success': 0.5833333333333334, 'targeted_success': 0.05555555555555555}
+crop_90 {'clean_correct': 0.9, 'n_clean_correct': 36, 'untargeted_success': 0.4166666666666667, 'targeted_success': 0.027777777777777776}
+messenger_chain {'clean_correct': 0.85, 'n_clean_correct': 34, 'untargeted_success': 0.20588235294117646, 'targeted_success': 0.0}
+===== free done in 1.9 min =====

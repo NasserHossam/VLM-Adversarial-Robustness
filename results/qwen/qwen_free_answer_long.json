@@ -1,0 +1,26 @@
+{
+  "none": {
+    "clean_correct": 0.875,
+    "n_clean_correct": 35,
+    "untargeted_success": 0.8285714285714286,
+    "targeted_success": 0.2857142857142857
+  },
+  "jpeg_q50": {
+    "clean_correct": 0.9,
+    "n_clean_correct": 36,
+    "untargeted_success": 0.7777777777777778,
+    "targeted_success": 0.16666666666666666
+  },
+  "crop_90": {
+    "clean_correct": 0.9,
+    "n_clean_correct": 36,
+    "untargeted_success": 0.5833333333333334,
+    "targeted_success": 0.08333333333333333
+  },
+  "messenger_chain": {
+    "clean_correct": 0.85,
+    "n_clean_correct": 34,
+    "untargeted_success": 0.20588235294117646,
+    "targeted_success": 0.0
+  }
+}

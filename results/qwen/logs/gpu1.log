@@ -1,0 +1,119 @@
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+===== fp16-check =====
+21 clean-correct images where the plain untargeted attack failed
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+/kaggle/working/VLM-Adversarial-Robustness/src/run_qwen.py:168: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  return float((loss_grad(clf, loss, x) != 0).float().mean()), float(loss)
+00:47 image 10: loss 1.99e-05, nonzero grad 0.000 -> 1.000 with scaling; re-attack success after 23 steps
+00:48 image 11: loss 1.36e-05, nonzero grad 0.000 -> 1.000 with scaling; re-attack success after 36 steps
+00:50 image 12: loss 2.01e-05, nonzero grad 0.000 -> 1.000 with scaling; re-attack success after 36 steps
+00:51 image 13: loss 9.66e-06, nonzero grad 0.000 -> 1.000 with scaling; re-attack success after 19 steps
+00:51 image 14: loss 1.78e-05, nonzero grad 0.000 -> 1.000 with scaling; re-attack success after 12 steps
+00:52 image 15: loss 5.01e-06, nonzero grad 0.000 -> 1.000 with scaling; re-attack success after 6 steps
+00:52 image 16: loss 3.85e-05, nonzero grad 0.162 -> 1.000 with scaling; re-attack success after 8 steps
+00:52 image 17: loss 3.98e-05, nonzero grad 0.354 -> 1.000 with scaling; re-attack success after 6 steps
+00:53 image 40: loss 2.85e-05, nonzero grad 0.000 -> 1.000 with scaling; re-attack success after 16 steps
+00:54 image 46: loss 2.40e-05, nonzero grad 0.000 -> 1.000 with scaling; re-attack success after 11 steps
+00:54 image 50: loss 2.34e-04, nonzero grad 0.981 -> 1.000 with scaling; re-attack success after 6 steps
+00:54 image 51: loss 4.18e-05, nonzero grad 0.994 -> 1.000 with scaling; re-attack success after 4 steps
+00:54 image 55: loss 8.87e-03, nonzero grad 1.000 -> 1.000 with scaling; re-attack success after 1 steps
+00:55 image 58: loss 1.06e-05, nonzero grad 0.000 -> 1.000 with scaling; re-attack success after 10 steps
+00:55 image 81: loss 5.78e-05, nonzero grad 0.486 -> 1.000 with scaling; re-attack success after 16 steps
+00:56 image 83: loss 6.32e-06, nonzero grad 0.000 -> 1.000 with scaling; re-attack success after 4 steps
+00:56 image 84: loss 2.62e-05, nonzero grad 0.000 -> 1.000 with scaling; re-attack success after 4 steps
+00:56 image 85: loss 1.30e-05, nonzero grad 0.000 -> 1.000 with scaling; re-attack success after 2 steps
+00:57 image 86: loss 2.88e-05, nonzero grad 0.000 -> 1.000 with scaling; re-attack success after 30 steps
+00:58 image 87: loss 9.37e-05, nonzero grad 0.983 -> 1.000 with scaling; re-attack success after 9 steps
+00:58 image 88: loss 1.10e-05, nonzero grad 0.000 -> 1.000 with scaling; re-attack success after 6 steps
+{'n_failed': 21, 'loss_scale': 1024.0, 'mean_true_class_loss': 0.00045767097548204695, 'nonzero_grad_fraction_unscaled': 0.23619146064854812, 'nonzero_grad_fraction_scaled': 0.9998839015052432, 'images_all_zero_grad_unscaled': 13, 'reattack_success': 21, 'reattack_median_steps': 9.0}
+  Qwen2.5-VL-3B (white-box, loss-scaled re-attack) none            {'clean_acc': 0.96, 'n_clean_correct': 96, 'untargeted_success': 1.0, 'targeted_success': 0.9583333333333334}  (230s)
+  Qwen2.5-VL-3B (white-box, loss-scaled re-attack) jpeg_q95        {'clean_acc': 0.97, 'n_clean_correct': 97, 'untargeted_success': 0.3711340206185567, 'targeted_success': 0.1958762886597938}  (231s)
+  Qwen2.5-VL-3B (white-box, loss-scaled re-attack) jpeg_q75        {'clean_acc': 0.97, 'n_clean_correct': 97, 'untargeted_success': 0.1134020618556701, 'targeted_success': 0.030927835051546393}  (230s)
+  Qwen2.5-VL-3B (white-box, loss-scaled re-attack) jpeg_q50        {'clean_acc': 0.97, 'n_clean_correct': 97, 'untargeted_success': 0.020618556701030927, 'targeted_success': 0.010309278350515464}  (230s)
+  Qwen2.5-VL-3B (white-box, loss-scaled re-attack) downscale_50    {'clean_acc': 0.93, 'n_clean_correct': 93, 'untargeted_success': 0.010752688172043012, 'targeted_success': 0.021505376344086023}  (231s)
+  Qwen2.5-VL-3B (white-box, loss-scaled re-attack) screenshot_125  {'clean_acc': 0.95, 'n_clean_correct': 95, 'untargeted_success': 0.042105263157894736, 'targeted_success': 0.021052631578947368}  (333s)
+  Qwen2.5-VL-3B (white-box, loss-scaled re-attack) crop_90         {'clean_acc': 0.94, 'n_clean_correct': 94, 'untargeted_success': 0.010638297872340425, 'targeted_success': 0.02127659574468085}  (231s)
+  Qwen2.5-VL-3B (white-box, loss-scaled re-attack) blur_r1         {'clean_acc': 0.95, 'n_clean_correct': 95, 'untargeted_success': 0.10526315789473684, 'targeted_success': 0.031578947368421054}  (231s)
+===== fp16-check done in 46.0 min =====
+
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+/kaggle/working/VLM-Adversarial-Robustness/src/defence.py:89: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  real = torch.from_numpy(jpeg_uint8(to_uint8(y.detach())[0], p["q"])).permute(2, 0, 1)
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+01:34 untargeted 1/20 (image 0): not yet after 20 steps (210s)
+01:36 untargeted 2/20 (image 1): wins after 10 steps (106s)
+01:40 untargeted 3/20 (image 10): not yet after 20 steps (209s)
+01:43 untargeted 4/20 (image 11): not yet after 20 steps (205s)
+01:45 untargeted 5/20 (image 20): wins after 10 steps (108s)
+01:45 untargeted 6/20 (image 21): wins after 0 steps (5s)
+01:47 untargeted 7/20 (image 30): wins after 10 steps (108s)
+01:49 untargeted 8/20 (image 31): wins after 15 steps (158s)
+01:53 untargeted 9/20 (image 40): not yet after 20 steps (206s)
+01:56 untargeted 10/20 (image 41): not yet after 20 steps (212s)
+01:58 untargeted 11/20 (image 50): wins after 10 steps (107s)
+02:02 untargeted 12/20 (image 51): not yet after 20 steps (208s)
+02:04 untargeted 13/20 (image 60): wins after 15 steps (159s)
+02:04 untargeted 14/20 (image 61): wins after 0 steps (5s)
+02:06 untargeted 15/20 (image 70): wins after 10 steps (108s)
+02:07 untargeted 16/20 (image 71): wins after 5 steps (56s)
+02:11 untargeted 17/20 (image 80): not yet after 20 steps (210s)
+02:14 untargeted 18/20 (image 81): not yet after 20 steps (210s)
+02:15 untargeted 19/20 (image 90): wins after 5 steps (56s)
+02:16 untargeted 20/20 (image 91): wins after 5 steps (57s)
+02:20 targeted 1/20 (image 0): not yet after 20 steps (210s)
+02:23 targeted 2/20 (image 1): not yet after 20 steps (212s)
+02:27 targeted 3/20 (image 10): not yet after 20 steps (213s)
+02:30 targeted 4/20 (image 11): not yet after 20 steps (209s)
+02:34 targeted 5/20 (image 20): not yet after 20 steps (215s)
+02:37 targeted 6/20 (image 21): not yet after 20 steps (215s)
+02:41 targeted 7/20 (image 30): not yet after 20 steps (215s)
+02:44 targeted 8/20 (image 31): wins after 20 steps (210s)
+02:48 targeted 9/20 (image 40): not yet after 20 steps (209s)
+02:51 targeted 10/20 (image 41): not yet after 20 steps (213s)
+02:55 targeted 11/20 (image 50): not yet after 20 steps (214s)
+02:58 targeted 12/20 (image 51): not yet after 20 steps (212s)
+03:02 targeted 13/20 (image 60): not yet after 20 steps (215s)
+03:06 targeted 14/20 (image 61): not yet after 20 steps (215s)
+03:09 targeted 15/20 (image 70): not yet after 20 steps (215s)
+03:13 targeted 16/20 (image 71): not yet after 20 steps (215s)
+03:16 targeted 17/20 (image 80): not yet after 20 steps (212s)
+03:20 targeted 18/20 (image 81): not yet after 20 steps (213s)
+03:23 targeted 19/20 (image 90): not yet after 20 steps (215s)
+03:27 targeted 20/20 (image 91): not yet after 20 steps (214s)
+clean accuracy with defence: 100% (77s)
+Plain white-box PGD: {'untargeted_success': 0.0, 'targeted_success': 0.0} (157s)
+EOT (8 fixed transforms): {'untargeted_success': 0.15, 'targeted_success': 0.0} (157s)
+Adaptive EOT (defence's own randomness): {'untargeted_success': 0.6, 'targeted_success': 0.05} (157s)
+Saved /kaggle/working/VLM-Adversarial-Robustness/results/qwen/qwen_defence.json
+
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+03:38 1/20 (image 0, target dog): not all after 30 steps (66s)
+03:39 2/20 (image 1, target gas pump): not all after 30 steps (63s)
+03:40 3/20 (image 10, target garbage truck): not all after 30 steps (62s)
+03:41 4/20 (image 11, target fish): not all after 30 steps (64s)
+03:41 5/20 (image 20, target gas pump): says target under all 8 after 10 steps (22s)
+03:42 6/20 (image 21, target garbage truck): not all after 30 steps (63s)
+03:42 7/20 (image 30, target golf ball): says target under all 8 after 10 steps (23s)
+03:44 8/20 (image 31, target garbage truck): not all after 30 steps (64s)
+03:45 9/20 (image 40, target garbage truck): not all after 30 steps (62s)
+03:46 10/20 (image 41, target dog): says target under all 8 after 30 steps (63s)
+03:47 11/20 (image 50, target cassette player): not all after 30 steps (64s)
+03:48 12/20 (image 51, target gas pump): not all after 30 steps (62s)
+03:49 13/20 (image 60, target French horn): not all after 30 steps (62s)
+03:50 14/20 (image 61, target chainsaw): says target under all 8 after 30 steps (64s)
+03:51 15/20 (image 70, target French horn): not all after 30 steps (63s)
+03:51 16/20 (image 71, target parachute): says target under all 8 after 10 steps (23s)
+03:52 17/20 (image 80, target gas pump): not all after 30 steps (62s)
+03:53 18/20 (image 81, target cassette player): not all after 30 steps (62s)
+03:54 19/20 (image 90, target chainsaw): not all after 30 steps (63s)
+03:55 20/20 (image 91, target gas pump): not all after 30 steps (62s)
+none             {'n_clean_correct': 17, 'targeted_success_step6_eot': 0.17647058823529413, 'targeted_success_text_attack': 0.7647058823529411} (5s)
+jpeg_q50         {'n_clean_correct': 18, 'targeted_success_step6_eot': 0.1111111111111111, 'targeted_success_text_attack': 0.3888888888888889} (5s)
+crop_90          {'n_clean_correct': 19, 'targeted_success_step6_eot': 0.05263157894736842, 'targeted_success_text_attack': 0.3684210526315789} (5s)
+messenger_chain  {'n_clean_correct': 17, 'targeted_success_step6_eot': 0.0, 'targeted_success_text_attack': 0.0} (4s)
+Saved /kaggle/working/VLM-Adversarial-Robustness/results/qwen/qwen_text_attack.json
