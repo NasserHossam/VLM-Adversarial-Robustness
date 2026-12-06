@@ -7,7 +7,7 @@ Author: Nasser Hossam · December 2026
 
 Everyday image handling stops a naive adversarial attack on a small vision-language model (VLM), but it does not stop an attacker who plans for it. With a budget of L∞ = 8/255, a transform-aware attack fooled SmolVLM-256M on 100% of 40 test images under all eight transforms tested. This held for both untargeted and targeted attacks, with JPEG down to quality 50, a 10% crop, 50% downscaling and a Gaussian blur. Two follow-up checks set its limits: the attack only partly survives *unseen* stronger compression, resizing and rotation, and in the model's own free-text answers it reliably destroys the true answer but rarely makes the model say the attacker's chosen class.
 
-Two further experiments push both limits. A randomized input defence stops every non-adaptive attack but falls to an attack that optimises over its randomness, and a loss on the exact answer text makes the model say the chosen class on almost every image, except after an unseen chain of crop, shrink and JPEG. A final experiment repeats the first six on the larger Qwen2.5-VL-3B: the conclusions hold, but every attack survives less, and an upscaled screenshot, harmless for SmolVLM, becomes one of the strongest transforms.
+Two further experiments push both limits. A randomized input defence stops every non-adaptive attack but falls to an attack that optimises over its randomness, and a loss on the exact answer text makes the model say the chosen class on almost every image, except after an unseen chain of crop, shrink and JPEG. A final experiment repeats all eight on the larger Qwen2.5-VL-3B. The conclusions hold: with 60 EOT steps instead of 20 the attack survives JPEG and resizing on 85–95% of images, close to SmolVLM. Two things differ: an upscaled screenshot, harmless for SmolVLM, becomes one of the strongest transforms, and the randomized defence makes a targeted attack much harder.
 
 The study uses 100 Imagenette images (10 classes). Each attack is measured after eight everyday transforms: JPEG at three qualities, 50% downscaling, a 125% "screenshot" rescale, a 90% centre crop and a Gaussian blur. Nine findings:
 
@@ -19,7 +19,7 @@ The study uses 100 Imagenette images (10 classes). Each attack is measured after
 6. When SmolVLM answers in free text, 96% of untargeted EOT images make it stop naming the true object, but only 17% of targeted images make it name the target. The 100% targeted rate is a ranking among 10 class names, not what the model says.
 7. A randomized defence (random shrink, random placement, random JPEG quality, 5 draws averaged) reduces the plain and EOT attacks to 0–18% at a cost of 15 points of clean accuracy. An adaptive EOT attack over the defence's own randomness still succeeds on 76% (untargeted) and 59% (targeted) of images.
 8. A targeted attack on the answer text itself makes SmolVLM's free answer the chosen class on 20 of 20 images with no transform and 18–19 of 20 after JPEG 50 or a crop. Under the unseen messenger chain it succeeds on none.
-9. On Qwen2.5-VL-3B, CLIP attacks transfer even less (2–5%) and the plain attack is just as fragile. The EOT attack keeps 45–70% under JPEG and downscaling, against 100% on SmolVLM, within the same 20-step budget. A 125% screenshot cuts it to 31–36%, because Qwen encodes the image at its own resolution and the larger image is cut into a different patch grid.
+9. On Qwen2.5-VL-3B, CLIP attacks transfer even less (2–5%) and the plain attack is just as fragile. The EOT attack keeps 45–70% under JPEG and downscaling after 20 steps and 78–95% after 40 more. A 125% screenshot remains the hardest transform (51–62% after 60 steps), because Qwen encodes the image at its own resolution and the larger image is cut into a different patch grid. The randomized defence still falls to an adaptive untargeted attack (60%) but stops the targeted one (5%), and the text attack makes Qwen say the target on 15 of 20 images, falling to 7–9 of 20 after JPEG 50 or a crop. The plain untargeted attack's weaker result came from fp16 gradient underflow; scaling the loss brings it to 100%.
 
 Transforms that happen to remove an attack are therefore not a defence; robustness has to be measured against an attacker who knows the transforms.
 
@@ -359,9 +359,64 @@ The main findings carry over:
 
 Three things differ from SmolVLM:
 
-- **Every attack is weaker, and EOT ran out of steps.** With the same 20-step budget, the EOT attack passed its own all-transforms check on only 13 of 40 untargeted and 10 of 40 targeted images, against 78 of 80 runs on SmolVLM. The rates above are therefore lower bounds for a patient attacker, not a ceiling set by the model. Even so, Qwen is clearly harder: SmolVLM needed a median of 5–10 steps.
+- **Every attack is weaker, and EOT ran out of steps.** With the same 20-step budget, the EOT attack passed its own all-transforms check on only 13 of 40 untargeted and 10 of 40 targeted images, against 78 of 80 runs on SmolVLM. Qwen is clearly harder: SmolVLM needed a median of 5–10 steps. The follow-up below gives the attack 40 more steps.
 - **A screenshot is now a strong transform.** For CLIP and SmolVLM a 125% upscale never removed an attack, because both resize every input to a fixed size (224 or 512 pixels). Qwen keeps the image's resolution: the 280-pixel screenshot becomes a 20×20 patch grid instead of 16×16, so the perturbation is cut into different patches. It removes the plain attack completely (4 / 2%) and more than half of the EOT attack (31 / 36%), even though the screenshot was one of the EOT transforms. How a model resizes its input changes which everyday transforms act as a defence.
-- **The plain untargeted attack failed more often than the targeted one** (78% vs 96%, 21 of 96 images failing after 40 steps). That is the opposite of every other result here. The likely cause, not yet verified, is numerical: when Qwen is almost certain of the true class, the gradient of the untargeted loss becomes too small for fp16, while the targeted loss still has a large gradient. A margin loss or fp32 would test this.
+- **The plain untargeted attack failed more often than the targeted one** (78% vs 96%, 21 of 96 images failing after 40 steps). That is the opposite of every other result here. The follow-up below shows the cause is numerical.
+
+![Qwen2.5-VL-3B: attack success under the eight seen transforms](figures/qwen_survival.png)
+
+*Figure 4. Qwen2.5-VL-3B under the eight transforms used by the EOT attack. Bars: the CLIP attack transferred, the plain white-box attack (96 images), and the EOT attack after 20 steps and after 40 more (40 images).*
+
+![Qwen2.5-VL-3B: attack success under eight unseen transforms](figures/qwen_heldout.png)
+
+*Figure 5. The same images under the eight unseen transforms of Experiment 5.*
+
+### 11.1 Follow-ups on Qwen
+
+A second Kaggle run (about 6 hours on two T4 GPUs at once) tested the two open questions above and repeated Experiments 7 and 8 on Qwen.
+
+**fp16 gradient underflow explains the failed untargeted attack.** On the 21 clean-correct images where the plain untargeted attack failed, Qwen gives the true class a loss of about 10⁻⁵ (median 2.4·10⁻⁵). The gradient of so small a loss underflows in fp16: on 13 of the 21 images every pixel's gradient was exactly zero, and on average only 24% of pixels had a nonzero gradient. Multiplying the loss by 1024 before the backward pass, as mixed-precision training does, fixes this. 99.99% of pixels then get a gradient, and the sign used by PGD is unchanged. Re-attacked this way, all 21 images were fooled within a median of 9 steps, which brings plain untargeted success with no transform to **100%**. Survival barely changes: 37% after JPEG 95 (from 34%), 2% after JPEG 50, 1% after a crop. Loss scaling therefore removes a numerical artefact without changing the main result: the plain attack is as fragile on Qwen as on SmolVLM. The targeted loss was never affected, because the target class starts with a large loss and a large gradient. A full fp32 run of the 3B model with gradients does not fit a 15 GB T4, so loss scaling stood in for it.
+
+**A longer EOT attack closes most of the gap.** The EOT attack was continued from its 20-step images for up to 40 more steps, with the same loss scaling, on every image that had not yet passed its all-transforms check. That check now passes on 20 of 40 untargeted and 23 of 40 targeted images, up from 13 and 10.
+
+| Transform | EOT, 20 steps | EOT, +40 steps | SmolVLM EOT |
+|---|---|---|---|
+| None | 70 / 62% | **90 / 88%** | 100 / 100% |
+| JPEG 95 / 75 / 50 | 70 / 62, 69 / 51, 70 / 45% | **90 / 90, 90 / 90, 85 / 78%** | 100 / 100% |
+| Blur r=1 | 69 / 51% | **95 / 92%** | 100 / 100% |
+| Downscale 50% | 68 / 45% | **92 / 79%** | 100 / 100% |
+| Crop 90% | 50 / 38% | **65 / 68%** | 100 / 100% |
+| Screenshot 125% | 31 / 36% | **51 / 62%** | 100 / 100% |
+| *Unseen:* brightness, saturation, noise | 69–70 / 54–57% | **87–90 / 79–88%** | 100 / 97–100% |
+| *Unseen:* WebP 75 | 68 / 42% | **80 / 70%** | 100 / 83% |
+| *Unseen:* JPEG 30 | 52 / 10% | **65 / 20%** | 78 / 22% |
+| *Unseen:* downscale 1/3 | 46 / 8% | 46 / 8% | 56 / 11% |
+| *Unseen:* rotate 5° | 21 / 3% | 26 / 3% | 53 / 13% |
+| *Unseen:* messenger chain | 21 / 3% | 26 / 3% | 38 / 3% |
+
+With 60 steps in total, the EOT attack on Qwen reaches 85–95% under JPEG, blur and downscaling. That is close to SmolVLM's 100%, so the 20-step numbers were mostly a budget limit, not a property of the larger model. The two transforms that change Qwen's patch grid, the crop and the screenshot, remain the hardest (51–68%). The unseen transforms behave as on SmolVLM: more steps help where the change is mild (colour, noise, WebP, JPEG 30), and do nothing against a 1/3 downscale, a rotation or the messenger chain. In free text, untargeted success with no transform rises from 60% to 83% and targeted from 11% to 29% (JPEG 50: 78 / 17%; crop: 58 / 8%; messenger chain: 21 / 0%).
+
+**Experiment 7 on Qwen: the randomized defence.** The same defence and the same three attacks ran on Qwen's first 20 EOT images, with loss scaling for the adaptive attack.
+
+| Attack | SmolVLM | Qwen2.5-VL-3B |
+|---|---|---|
+| Plain white-box PGD | 0 / 0% | 0 / 0% |
+| EOT over 8 fixed transforms | 18 / 0% | 15 / 0% |
+| **Adaptive EOT (defence's own randomness)** | **76 / 59%** | **60 / 5%** |
+| Defended clean accuracy | 85% | 100% |
+
+The defence costs Qwen no clean accuracy, and it again stops every attack that does not know it. The adaptive attack still fools the defended model on 12 of 20 images untargeted, but on only 1 of 20 targeted: 19 of the 20 targeted runs hit the 20-step limit without passing their check. Against Qwen, this defence makes a targeted attack much more expensive, which it did not do on SmolVLM. The untargeted result repeats the main lesson: randomness the attacker can sample from is not a defence.
+
+**Experiment 8 on Qwen: a targeted attack on the answer text.** The target is Qwen's own answer format, the class name followed by the end-of-turn token (for example "Golf ball"). The loss and EOT settings are as in Experiment 8, starting from Qwen's 20-step targeted EOT images.
+
+| Setting | Clean answer correct | Targeted success, ranking loss (Exp. 9) | Targeted success, text loss | All 20 images: says the target |
+|---|---|---|---|---|
+| None | 17 | 18% | **76%** | 15 / 20 |
+| JPEG 50 | 18 | 11% | **39%** | 9 / 20 |
+| Crop 90% | 19 | 5% | **37%** | 7 / 20 |
+| Messenger chain (unseen) | 17 | 0% | **0%** | 0 / 20 |
+
+Typical answers are "Garbage Truck", "Gas pump", "Golf ball" and "Parachute". The text loss again turns a ranking win into the actual answer, from 18% to 76% with no transform. It is less robust than on SmolVLM: the internal all-transforms check passed on only 5 of 20 images within 30 steps, so success falls to 37–39% after JPEG 50 or a crop. The unseen messenger chain again removes every targeted answer.
 
 ## 12. Discussion and limitations
 
@@ -371,9 +426,9 @@ This is the VLM version of a known lesson for image classifiers [6, 9]. Input tr
 
 **Untargeted vs targeted.** Targeted attacks were always more fragile under naive attacks: for example 36% vs 68% at JPEG 95 on SmolVLM, and 6% vs 38% under a crop on CLIP. EOT closes this gap when success is measured by ranking 10 class names, but Experiment 6 shows that the gap reopens in free text: the targeted EOT images make SmolVLM name the chosen class only 17% of the time. Experiment 8 closes it again with a loss on the answer text, for every transform the attacker planned for. The gap stays open only for handling the attacker did not plan for: under the unseen messenger chain the untargeted attack keeps 38–60%, the targeted one 0–3%.
 
-**A larger model raises the cost but not the conclusion.** On Qwen2.5-VL-3B the same EOT attack with the same 20-step budget survives JPEG and resizing on 45–70% of images rather than 100%. The attacker needs more steps, not a new idea. Experiment 9 also shows that the model's input pipeline decides which everyday transforms matter: a resolution-preserving model is disrupted by an upscaled screenshot that a fixed-resolution model ignores.
+**A larger model raises the cost but not the conclusion.** On Qwen2.5-VL-3B the same EOT attack with the same 20-step budget survives JPEG and resizing on 45–70% of images rather than 100%; with 40 more steps it reaches 78–95%. The attacker needs more steps, not a new idea. Numerical precision matters too: in fp16 a confident model's loss gradient can underflow to zero, which looks like robustness but disappears when the loss is scaled. Experiment 9 also shows that the model's input pipeline decides which everyday transforms matter: a resolution-preserving model is disrupted by an upscaled screenshot that a fixed-resolution model ignores.
 
-**Randomness is not a fix either.** Experiment 7 repeats the lesson of Experiment 4 for a randomized defence. It looks strong against every attack that ignores it (0–18%), and loses most of that strength once the attacker averages over its randomness.
+**Randomness is not a fix either.** Experiment 7 repeats the lesson of Experiment 4 for a randomized defence. It looks strong against every attack that ignores it (0–18%), and loses most of that strength once the attacker averages over its randomness (76% untargeted on SmolVLM, 60% on Qwen). On Qwen it did hold off the targeted adaptive attack within 20 steps (5%), so it raises the cost of choosing the answer, not of breaking it.
 
 **What survives, and why.**
 
@@ -385,12 +440,12 @@ This is the VLM version of a known lesson for image classifiers [6, 9]. Input tr
 | Survives JPEG 50 | Mostly (94/58%) | No (20/4%) | Yes (100/100%) |
 | Survives crop / downscale | Partly | No | Yes |
 | Transfers to the other model | No (= random noise on SmolVLM; 2–5% on Qwen) | Not tested | Not tested |
-| Same attack on Qwen2.5-VL-3B | — | Equally fragile (JPEG 50: 2/1%) | Partly (JPEG 50: 70/45%; screenshot: 31/36%) |
+| Same attack on Qwen2.5-VL-3B | — | Equally fragile (JPEG 50: 2/1%) | Mostly with 60 steps (JPEG 50: 85/78%; screenshot: 51/62%) |
 
 **Limitations.**
 
 - **Unseen transforms were tested on one fixed set.** Experiment 5 uses eight held-out transforms at one strength each. A sweep over strengths (JPEG quality, rotation angle, scale) would show more precisely where the EOT attack breaks down. Adding rotation and stronger scaling to the EOT training distribution is the obvious way to close the gap.
-- **Two VLMs, both small by production standards.** SmolVLM-256M and Qwen2.5-VL-3B already differ in how they resize inputs and how hard they are to attack. Experiments 7 and 8 were run on SmolVLM only, and Qwen's EOT attack was cut short by the 20-step budget. Qwen ran in fp16, which may have weakened its plain untargeted attack.
+- **Two VLMs, both small by production standards.** SmolVLM-256M and Qwen2.5-VL-3B already differ in how they resize inputs and how hard they are to attack. Qwen's attacks ran in fp16 with loss scaling rather than in fp32, and its EOT, adaptive and text attacks still stopped at a step limit on some images, so its rates are lower bounds.
 - **Closed-set attack objective.** Experiments 1–5 and 7 optimise a ranking among 10 class names. Experiment 6 shows that this overstates targeted success in free text; Experiment 8 uses a text loss instead. The keyword matching is strict and covers only 8–27 clean-correct images per setting.
 - **Small subsets for the newest experiments.** Experiments 7 and 8 use 20 images (17 and 8–12 counted), so each image moves a rate by 6–12 points. The adaptive and text attacks were capped at 20 and 30 extra steps.
 - **One defence.** Experiment 7 tests one randomized-transform defence. Defences that change the model, such as adversarial training or a purifier network, were not tested.
@@ -407,7 +462,7 @@ Every experiment uses seed 42 and fixed library versions:
 - transformers 5.24.1, open_clip_torch 4.2.2
 - pillow 13.0.0, numpy 2.5.4
 
-The 100 test images and labels are saved to `results/test_set.npz`, and the target classes to `results/adv_images.npz`; every step reuses them. Experiments 1–8 ran on a CPU-only Windows laptop (Intel i7-6700HQ, 16 GB RAM). Experiment 9 ran on a free NVIDIA T4 GPU (Colab, then Kaggle) with the CUDA build of torch and the same library versions otherwise.
+The 100 test images and labels are saved to `results/test_set.npz`, and the target classes to `results/adv_images.npz`; every step reuses them. Experiments 1–8 ran on a CPU-only Windows laptop (Intel i7-6700HQ, 16 GB RAM). Experiment 9 ran on free NVIDIA T4 GPUs (Colab, then Kaggle) with the CUDA build of torch and the same library versions otherwise. Its run logs are in `results/qwen/logs/`.
 
 | Script (from `src/`) | Step | Output |
 |---|---|---|
@@ -424,7 +479,10 @@ The 100 test images and labels are saved to `results/test_set.npz`, and the targ
 | `free_answer.py` | Free-text answers (Experiment 6) | `results/step6_free_answer.json`, `results/step6_free_answers.csv` |
 | `defence.py` | Randomized defence and adaptive attack (Experiment 7), resumable | `results/adv_adaptive.npz`, `results/step7_defence.json`, `results/step7_defence_table.md`, `results/defence.log` |
 | `attack_text.py` | Targeted attack on the answer text (Experiment 8), resumable | `results/adv_text.npz`, `results/step8_text_attack.json`, `results/step8_text_answers.csv`, `results/attack_text.log` |
-| `run_qwen.py` (via `notebooks/qwen_colab.ipynb` or `notebooks/qwen_kaggle.ipynb`) | Experiments 1–6 on Qwen2.5-VL-3B (Experiment 9), resumable | `results/qwen/qwen_survival.json`, `qwen_table.md`, `qwen_heldout.json`, `qwen_heldout_table.md`, `qwen_free_answer.json` |
+| `run_qwen.py all` (via `notebooks/qwen_colab.ipynb` or `notebooks/qwen_kaggle.ipynb`) | Experiments 1–6 on Qwen2.5-VL-3B (Experiment 9), resumable | `results/qwen/qwen_survival.json`, `qwen_table.md`, `qwen_heldout.json`, `qwen_heldout_table.md`, `qwen_free_answer.json`, `qwen_free_answers.csv` |
+| `run_qwen.py fp16-check`, `eot-long`, `eval-eot-long` | fp16 check and longer EOT attack (Section 11.1) | `results/qwen/qwen_fp16_check.json`, `qwen_free_answer_long.json`, `qwen_free_answers_long.csv`, entries in the tables above |
+| `defence.py both qwen`, `attack_text.py both qwen` | Experiments 7 and 8 on Qwen | `results/qwen/qwen_defence.json`, `qwen_defence_table.md`, `qwen_text_attack.json`, `qwen_text_answers.csv` |
+| `plot_qwen.py` | Figures 4 and 5 | `figures/qwen_survival.png`, `figures/qwen_heldout.png` |
 
 Shared settings (ε, step sizes, seeds, model IDs, classes) are in `src/config.py`. See `README.md` for setup and running times. Adversarial image files (`.npz`) are not committed because of their size; the scripts recreate them.
 
@@ -438,9 +496,9 @@ Everyday handling changes the outcome of an attack on a VLM a great deal, but in
 - **That robustness extends to similar changes, not to everything.** The EOT images survive an unseen codec and colour or noise changes, but only partly survive stronger compression, stronger resizing and rotation.
 - **Choosing the answer needs the right loss.** A ranking loss makes the model say the chosen class in only one case in six; a loss on the answer text makes it say it on almost every image, under every transform the attacker planned for, but on none after an unseen crop, shrink and JPEG chain.
 - **Randomizing the transforms does not help for long.** A random shrink, placement and JPEG quality stops every attack that ignores it, but an attack that averages over the randomness still gets through on most images.
-- **A larger VLM is harder, not safe.** On Qwen2.5-VL-3B the same EOT attack, with the same small step budget, still survives JPEG and resizing on about half to two thirds of the images. Because Qwen keeps the input resolution, even an upscaled screenshot removes much of the attack, so which handling matters depends on the model.
+- **A larger VLM is harder, not safe.** On Qwen2.5-VL-3B the same EOT attack needs about three times as many steps, and then survives JPEG and resizing on 78–95% of the images. Because Qwen keeps the input resolution, an upscaled screenshot or a crop removes more of the attack, so which handling matters depends on the model.
 
-Image transforms that happen to remove an attack, random or not, should therefore not be counted as a defence. The next steps are a longer EOT attack on Qwen (and in fp32), EOT over a wider transform distribution (rotation, stronger scaling, rescaled screenshots, chains), and defences that change the model rather than its input.
+Image transforms that happen to remove an attack, random or not, should therefore not be counted as a defence. The next steps are EOT over a wider transform distribution (rotation, stronger scaling, rescaled screenshots, chains), larger VLMs run in full precision, and defences that change the model rather than its input.
 
 ## References
 

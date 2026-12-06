@@ -15,13 +15,14 @@ SmolVLM-256M VLM with L-inf PGD and measures how much of each attack is left aft
 > Both can be pushed further: a loss on the exact answer text makes SmolVLM *say* the chosen class
 > on 100% of images (but not after a crop + shrink + JPEG chain it never saw), and a randomized
 > input defence that stops every non-adaptive attack still falls to an adaptive one (76% / 59%).
-> The larger **Qwen2.5-VL-3B** is harder: the same EOT attack keeps 45-70% under JPEG and resizing
-> rather than 100%, and a 125% screenshot - harmless for SmolVLM - removes most attacks on it.
+> The larger **Qwen2.5-VL-3B** is harder but not safe: the EOT attack needs about 3x the steps, then
+> keeps 78-95% under JPEG and resizing; a 125% screenshot - harmless for SmolVLM - stays its hardest
+> transform, and the randomized defence holds off the targeted (5%) but not the untargeted (60%) attack.
 >
 > ![Attack survival](figures/survival.png)
 
-Full write-up: [REPORT.md](REPORT.md) · Status: eight experiments on CLIP and SmolVLM-256M, and
-the first six repeated on Qwen2.5-VL-3B (free Colab and Kaggle GPUs).
+Full write-up: [REPORT.md](REPORT.md) · Status: eight experiments on CLIP and SmolVLM-256M, all
+repeated on Qwen2.5-VL-3B (free Colab and Kaggle GPUs).
 
 ## Results
 
@@ -89,23 +90,38 @@ Findings:
 9. **A larger VLM, Qwen2.5-VL-3B, is clearly harder to attack in a way that survives**
    ([results/qwen/](results/qwen/), same images, targets, budget and code). Untargeted / targeted success:
 
-   | | Qwen: CLIP attack | Qwen: own attack | Qwen: own EOT* | SmolVLM: own EOT* |
-   |---|---|---|---|---|
-   | None | 3 / 0% | 78 / 96% | 70 / 62% | 100 / 100% |
-   | JPEG 50 | 2 / 1% | 2 / 1% | 70 / 45% | 100 / 100% |
-   | Downscale 50% | 5 / 1% | 1 / 2% | 68 / 45% | 100 / 100% |
-   | Crop 90% | 4 / 2% | 1 / 2% | 50 / 38% | 100 / 100% |
-   | Screenshot 125% | 2 / 2% | 4 / 2% | 31 / 36% | 100 / 100% |
-   | Unseen messenger chain | - | 0 / 0% | 21 / 3% | 38 / 3% |
-   | Free text, no transform | - | - | 60 / 11% | 96 / 17% |
+   | | Qwen: CLIP attack | Qwen: own attack | Qwen: EOT, 20 steps* | Qwen: EOT, +40 steps* | SmolVLM: own EOT* |
+   |---|---|---|---|---|---|
+   | None | 3 / 0% | 100** / 96% | 70 / 62% | 90 / 88% | 100 / 100% |
+   | JPEG 50 | 2 / 1% | 2 / 1% | 70 / 45% | 85 / 78% | 100 / 100% |
+   | Downscale 50% | 5 / 1% | 1 / 2% | 68 / 45% | 92 / 79% | 100 / 100% |
+   | Crop 90% | 4 / 2% | 1 / 2% | 50 / 38% | 65 / 68% | 100 / 100% |
+   | Screenshot 125% | 2 / 2% | 4 / 2% | 31 / 36% | 51 / 62% | 100 / 100% |
+   | Unseen messenger chain | - | 0 / 0% | 21 / 3% | 26 / 3% | 38 / 3% |
+   | Free text, no transform | - | - | 60 / 11% | 83 / 29% | 96 / 17% |
+
+   \*\*With the loss scaled by 1024 (see below); 78% without.
+
+   ![Qwen: seen transforms](figures/qwen_survival.png)
 
    Qwen answers better (96% clean, 88% in free text vs 81% / 60%), CLIP attacks transfer to it even
-   less, and its own plain attack is as fragile as SmolVLM's. EOT still helps a lot (JPEG 50: 2% to
-   70%), but with the same 20-step budget it passed its own all-transforms check on only 13/40
-   untargeted and 10/40 targeted images (SmolVLM: 78/80), so these rates are lower bounds. The
-   screenshot result is new: Qwen keeps the input resolution, so a 224 px image becomes a 16x16 patch
-   grid and a 280 px screenshot a 20x20 one - the perturbation lands on different patches. SmolVLM
-   resizes every input to 512 px, so a screenshot changes almost nothing for it.
+   less, and its own plain attack is as fragile as SmolVLM's. With the same 20-step budget EOT passed
+   its own all-transforms check on only 13/40 untargeted and 10/40 targeted images (SmolVLM: 78/80);
+   40 more steps bring JPEG and resizing to 78-95%, close to SmolVLM. The screenshot result is new:
+   Qwen keeps the input resolution, so a 224 px image becomes a 16x16 patch grid and a 280 px
+   screenshot a 20x20 one - the perturbation lands on different patches. SmolVLM resizes every input
+   to 512 px, so a screenshot changes almost nothing for it. Follow-ups on Qwen
+   ([results/qwen/logs/](results/qwen/logs/)):
+   - **fp16 underflow** ([qwen_fp16_check.json](results/qwen/qwen_fp16_check.json)). On the 21 images
+     where the plain untargeted attack failed, Qwen's loss for the true class is ~1e-5 and its
+     gradient underflows in fp16 (all zero on 13 of 21). Scaling the loss by 1024 gives 99.99% nonzero
+     gradients, and the re-attack fools all 21 in a median of 9 steps - it is just as fragile after JPEG.
+   - **Randomized defence (experiment 7)** ([qwen_defence_table.md](results/qwen/qwen_defence_table.md),
+     20 images, no clean-accuracy cost): plain 0 / 0%, EOT 15 / 0%, adaptive 60 / 5% - 19 of 20
+     targeted runs hit the 20-step limit.
+   - **Text attack (experiment 8)** ([qwen_text_answers.csv](results/qwen/qwen_text_answers.csv)):
+     Qwen says the target on 15/20 images with no transform (ranking loss: 18%), 9/20 after JPEG 50,
+     7/20 after a crop, 0/20 after the messenger chain.
 10. SmolVLM's clean accuracy is 81% with the open question "What is the main object?";
    listing the 10 options in the prompt made it worse (30%), so the open question is used.
 
@@ -118,10 +134,9 @@ was checked during optimisation on differentiable copies of the transforms; 2 of
 that check after 20 steps, but all 80 images succeed under the real PIL transforms and SmolVLM's real
 preprocessing ([results/eval_vlm_eot.log](results/eval_vlm_eot.log)). Free-text answers are matched
 to classes by keywords, which misses some reasonable answers ("clock tower" for church), so free-text
-clean accuracy is only 60% and the free-text rates rest on 20-27 images. On Qwen (fp16 on a T4), the
-plain untargeted attack failed on 21 of 96 images after 40 steps while the targeted one failed on 4;
-a likely but unverified cause is that the untargeted loss gradient vanishes in fp16 when Qwen is very
-sure of the true class. Results are for two VLMs and 10 classes.
+clean accuracy is only 60% and the free-text rates rest on 20-27 images. Qwen ran in fp16 with loss
+scaling (fp32 with gradients does not fit a 15 GB T4), and its EOT, adaptive and text attacks still
+hit a step limit on some images, so its rates are lower bounds. Results are for two VLMs and 10 classes.
 
 ## Setup
 Python 3.12. Local runs are CPU only; larger VLMs run on a Colab or Kaggle GPU.
@@ -162,6 +177,8 @@ Datasets download to `~/datasets` (override with `VLM_DATA_DIR`); model weights 
 | `python defence.py` | Randomized defence vs plain, EOT and adaptive attacks (resumable) | 3-4 h |
 | `python attack_text.py` | Targeted attack on the answer text, and its free answers (resumable) | 1.5-2 h |
 | `run_qwen.py` via [notebooks/qwen_colab.ipynb](notebooks/qwen_colab.ipynb) or [notebooks/qwen_kaggle.ipynb](notebooks/qwen_kaggle.ipynb) | Steps 1-6 on Qwen2.5-VL-3B (resumable) | about 8 h on a T4 GPU |
+| `run_qwen.py fp16-check / eot-long / eval-eot-long`, `defence.py both qwen`, `attack_text.py both qwen` (second Kaggle run) | Qwen follow-ups and steps 7-8 on Qwen | about 6 h on two T4 GPUs |
+| `plot_qwen.py` | Qwen figures | seconds |
 
 ## Layout
 - `src/config.py` - shared settings (seed, epsilon, PGD steps, model ids, classes, paths)
