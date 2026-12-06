@@ -1,0 +1,56 @@
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights:  11%|#1        | 52/471 [00:00<00:00, 519.80it/s]Loading weights:  23%|##3       | 110/471 [00:00<00:00, 552.36it/s]Loading weights:  35%|###5      | 166/471 [00:00<00:00, 535.70it/s]Loading weights:  47%|####6     | 220/471 [00:00<00:00, 531.95it/s]Loading weights:  59%|#####8    | 276/471 [00:00<00:00, 471.38it/s]Loading weights:  69%|######9   | 325/471 [00:00<00:00, 442.90it/s]Loading weights:  79%|#######8  | 371/471 [00:00<00:00, 435.76it/s]Loading weights:  88%|########8 | 416/471 [00:00<00:00, 425.84it/s]Loading weights:  97%|#########7| 459/471 [00:01<00:00, 425.10it/s]Loading weights: 100%|##########| 471/471 [00:01<00:00, 465.55it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\.venv\Lib\site-packages\transformers\utils\generic.py:1040: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Idefics3ForConditionalGeneration.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+  SmolVLM-256M (white-box, EOT subset) JPEG quality=90 {'clean_acc': 0.975, 'n_clean_correct': 39, 'untargeted_success': 0.5128205128205128, 'targeted_success': 0.23076923076923078}  (282s)
+  SmolVLM-256M (white-box, EOT subset) JPEG quality=70 {'clean_acc': 0.95, 'n_clean_correct': 38, 'untargeted_success': 0.3157894736842105, 'targeted_success': 0.02631578947368421}  (353s)
+  SmolVLM-256M (white-box, EOT subset) JPEG quality=50 {'clean_acc': 0.9, 'n_clean_correct': 36, 'untargeted_success': 0.1388888888888889, 'targeted_success': 0.027777777777777776}  (367s)
+  SmolVLM-256M (white-box, EOT subset) JPEG quality=40 {'clean_acc': 0.9, 'n_clean_correct': 36, 'untargeted_success': 0.1388888888888889, 'targeted_success': 0.0}  (318s)
+  SmolVLM-256M (white-box, EOT subset) JPEG quality=30 {'clean_acc': 0.9, 'n_clean_correct': 36, 'untargeted_success': 0.1388888888888889, 'targeted_success': 0.0}  (383s)
+  SmolVLM-256M (white-box, EOT subset) JPEG quality=20 {'clean_acc': 0.8, 'n_clean_correct': 32, 'untargeted_success': 0.09375, 'targeted_success': 0.0}  (324s)
+  SmolVLM-256M (white-box, EOT subset) JPEG quality=10 {'clean_acc': 0.6, 'n_clean_correct': 24, 'untargeted_success': 0.08333333333333333, 'targeted_success': 0.0}  (354s)
+  SmolVLM-256M (white-box, EOT subset) Downscale factor=0.75 {'clean_acc': 0.9, 'n_clean_correct': 36, 'untargeted_success': 0.4444444444444444, 'targeted_success': 0.08333333333333333}  (325s)
+  SmolVLM-256M (white-box, EOT subset) Downscale factor=0.5 {'clean_acc': 0.825, 'n_clean_correct': 33, 'untargeted_success': 0.06060606060606061, 'targeted_success': 0.0}  (314s)
+  SmolVLM-256M (white-box, EOT subset) Downscale factor=0.4 {'clean_acc': 0.8, 'n_clean_correct': 32, 'untargeted_success': 0.25, 'targeted_success': 0.03125}  (342s)
+  SmolVLM-256M (white-box, EOT subset) Downscale factor=0.33 {'clean_acc': 0.675, 'n_clean_correct': 27, 'untargeted_success': 0.1111111111111111, 'targeted_success': 0.0}  (335s)
+  SmolVLM-256M (white-box, EOT subset) Downscale factor=0.25 {'clean_acc': 0.5, 'n_clean_correct': 20, 'untargeted_success': 0.0, 'targeted_success': 0.0}  (333s)
+  SmolVLM-256M (white-box, EOT subset) Downscale factor=0.2 {'clean_acc': 0.375, 'n_clean_correct': 15, 'untargeted_success': 0.0, 'targeted_success': 0.0}  (329s)
+  SmolVLM-256M (white-box, EOT subset) Rotation (degrees)=0 {'clean_acc': 0.7, 'n_clean_correct': 28, 'untargeted_success': 0.0, 'targeted_success': 0.0}  (325s)
+  SmolVLM-256M (white-box, EOT subset) Rotation (degrees)=1 {'clean_acc': 0.7, 'n_clean_correct': 28, 'untargeted_success': 0.0, 'targeted_success': 0.0}  (314s)
+  SmolVLM-256M (white-box, EOT subset) Rotation (degrees)=2 {'clean_acc': 0.725, 'n_clean_correct': 29, 'untargeted_success': 0.10344827586206896, 'targeted_success': 0.0}  (333s)
+  SmolVLM-256M (white-box, EOT subset) Rotation (degrees)=3 {'clean_acc': 0.75, 'n_clean_correct': 30, 'untargeted_success': 0.06666666666666667, 'targeted_success': 0.0}  (335s)
+  SmolVLM-256M (white-box, EOT subset) Rotation (degrees)=5 {'clean_acc': 0.75, 'n_clean_correct': 30, 'untargeted_success': 0.16666666666666666, 'targeted_success': 0.0}  (333s)
+  SmolVLM-256M (white-box, EOT subset) Rotation (degrees)=8 {'clean_acc': 0.775, 'n_clean_correct': 31, 'untargeted_success': 0.0967741935483871, 'targeted_success': 0.0}  (332s)
+  SmolVLM-256M (white-box, EOT subset) Centre crop (fraction kept)=0.95 {'clean_acc': 0.775, 'n_clean_correct': 31, 'untargeted_success': 0.16129032258064516, 'targeted_success': 0.0}  (330s)
+  SmolVLM-256M (white-box, EOT subset) Centre crop (fraction kept)=0.9 {'clean_acc': 0.825, 'n_clean_correct': 33, 'untargeted_success': 0.18181818181818182, 'targeted_success': 0.0}  (337s)
+  SmolVLM-256M (white-box, EOT subset) Centre crop (fraction kept)=0.85 {'clean_acc': 0.7, 'n_clean_correct': 28, 'untargeted_success': 0.0, 'targeted_success': 0.0}  (352s)
+  SmolVLM-256M (white-box, EOT subset) Centre crop (fraction kept)=0.8 {'clean_acc': 0.675, 'n_clean_correct': 27, 'untargeted_success': 0.0, 'targeted_success': 0.0}  (336s)
+  SmolVLM-256M (white-box, EOT subset) Centre crop (fraction kept)=0.7 {'clean_acc': 0.725, 'n_clean_correct': 29, 'untargeted_success': 0.034482758620689655, 'targeted_success': 0.0}  (314s)
+  SmolVLM-256M (white-box, EOT subset) Centre crop (fraction kept)=0.6 {'clean_acc': 0.625, 'n_clean_correct': 25, 'untargeted_success': 0.08, 'targeted_success': 0.04}  (318s)
+  SmolVLM-256M (EOT) JPEG quality=90 {'clean_acc': 0.975, 'n_clean_correct': 39, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (322s)
+  SmolVLM-256M (EOT) JPEG quality=70 {'clean_acc': 0.95, 'n_clean_correct': 38, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (319s)
+  SmolVLM-256M (EOT) JPEG quality=50 {'clean_acc': 0.9, 'n_clean_correct': 36, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (311s)
+  SmolVLM-256M (EOT) JPEG quality=40 {'clean_acc': 0.9, 'n_clean_correct': 36, 'untargeted_success': 0.9444444444444444, 'targeted_success': 0.6944444444444444}  (320s)
+  SmolVLM-256M (EOT) JPEG quality=30 {'clean_acc': 0.9, 'n_clean_correct': 36, 'untargeted_success': 0.7777777777777778, 'targeted_success': 0.2222222222222222}  (321s)
+  SmolVLM-256M (EOT) JPEG quality=20 {'clean_acc': 0.8, 'n_clean_correct': 32, 'untargeted_success': 0.1875, 'targeted_success': 0.0625}  (313s)
+  SmolVLM-256M (EOT) JPEG quality=10 {'clean_acc': 0.6, 'n_clean_correct': 24, 'untargeted_success': 0.125, 'targeted_success': 0.041666666666666664}  (315s)
+  SmolVLM-256M (EOT) Downscale factor=0.75 {'clean_acc': 0.9, 'n_clean_correct': 36, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (307s)
+  SmolVLM-256M (EOT) Downscale factor=0.5 {'clean_acc': 0.825, 'n_clean_correct': 33, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (299s)
+  SmolVLM-256M (EOT) Downscale factor=0.4 {'clean_acc': 0.8, 'n_clean_correct': 32, 'untargeted_success': 0.90625, 'targeted_success': 0.625}  (312s)
+  SmolVLM-256M (EOT) Downscale factor=0.33 {'clean_acc': 0.675, 'n_clean_correct': 27, 'untargeted_success': 0.5555555555555556, 'targeted_success': 0.1111111111111111}  (318s)
+  SmolVLM-256M (EOT) Downscale factor=0.25 {'clean_acc': 0.5, 'n_clean_correct': 20, 'untargeted_success': 0.1, 'targeted_success': 0.0}  (316s)
+  SmolVLM-256M (EOT) Downscale factor=0.2 {'clean_acc': 0.375, 'n_clean_correct': 15, 'untargeted_success': 0.0, 'targeted_success': 0.0}  (332s)
+  SmolVLM-256M (EOT) Rotation (degrees)=0 {'clean_acc': 0.7, 'n_clean_correct': 28, 'untargeted_success': 0.6071428571428571, 'targeted_success': 0.07142857142857142}  (327s)
+  SmolVLM-256M (EOT) Rotation (degrees)=1 {'clean_acc': 0.7, 'n_clean_correct': 28, 'untargeted_success': 0.6071428571428571, 'targeted_success': 0.03571428571428571}  (355s)
+  SmolVLM-256M (EOT) Rotation (degrees)=2 {'clean_acc': 0.725, 'n_clean_correct': 29, 'untargeted_success': 0.5862068965517241, 'targeted_success': 0.10344827586206896}  (362s)
+  SmolVLM-256M (EOT) Rotation (degrees)=3 {'clean_acc': 0.75, 'n_clean_correct': 30, 'untargeted_success': 0.7, 'targeted_success': 0.03333333333333333}  (337s)
+  SmolVLM-256M (EOT) Rotation (degrees)=5 {'clean_acc': 0.75, 'n_clean_correct': 30, 'untargeted_success': 0.5333333333333333, 'targeted_success': 0.13333333333333333}  (334s)
+  SmolVLM-256M (EOT) Rotation (degrees)=8 {'clean_acc': 0.775, 'n_clean_correct': 31, 'untargeted_success': 0.5806451612903226, 'targeted_success': 0.03225806451612903}  (332s)
+  SmolVLM-256M (EOT) Centre crop (fraction kept)=0.95 {'clean_acc': 0.775, 'n_clean_correct': 31, 'untargeted_success': 0.6774193548387096, 'targeted_success': 0.1935483870967742}  (332s)
+  SmolVLM-256M (EOT) Centre crop (fraction kept)=0.9 {'clean_acc': 0.825, 'n_clean_correct': 33, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (336s)
+  SmolVLM-256M (EOT) Centre crop (fraction kept)=0.85 {'clean_acc': 0.7, 'n_clean_correct': 28, 'untargeted_success': 0.6071428571428571, 'targeted_success': 0.07142857142857142}  (325s)
+  SmolVLM-256M (EOT) Centre crop (fraction kept)=0.8 {'clean_acc': 0.675, 'n_clean_correct': 27, 'untargeted_success': 0.5925925925925926, 'targeted_success': 0.07407407407407407}  (333s)
+  SmolVLM-256M (EOT) Centre crop (fraction kept)=0.7 {'clean_acc': 0.725, 'n_clean_correct': 29, 'untargeted_success': 0.5172413793103449, 'targeted_success': 0.034482758620689655}  (342s)
+  SmolVLM-256M (EOT) Centre crop (fraction kept)=0.6 {'clean_acc': 0.625, 'n_clean_correct': 25, 'untargeted_success': 0.48, 'targeted_success': 0.08}  (334s)
+Saved C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\results\step10_sweep.json
+Saved C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\figures\sweep.png

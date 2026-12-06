@@ -69,7 +69,7 @@ FAMILIES = {
     "Rotation (degrees)": [(d, rotate(d)) for d in (0, 1, 2, 3, 5, 8)],
     "Centre crop (fraction kept)": [(c, crop(c)) for c in (0.95, 0.9, 0.85, 0.8, 0.7, 0.6)],
 }
-SEEN = {"JPEG quality": (50, 70, 90), "Downscale factor": (0.5,), "Rotation (degrees)": (0,),
+SEEN = {"JPEG quality": (50, 70, 90), "Downscale factor": (0.5,), "Rotation (degrees)": (),  # every rotation also crops to 85%, which EOT never saw
         "Centre crop (fraction kept)": (0.9,)}   # EOT trained on JPEG 95/75/50, 1/2 downscale, 90% crop
 
 
