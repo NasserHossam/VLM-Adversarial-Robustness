@@ -418,7 +418,80 @@ The defence costs Qwen no clean accuracy, and it again stops every attack that d
 
 Typical answers are "Garbage Truck", "Gas pump", "Golf ball" and "Parachute". The text loss again turns a ranking win into the actual answer, from 18% to 76% with no transform. It is less robust than on SmolVLM: the internal all-transforms check passed on only 5 of 20 images within 30 steps, so success falls to 37–39% after JPEG 50 or a crop. The unseen messenger chain again removes every targeted answer.
 
-## 12. Discussion and limitations
+## 12. Experiments 10–13 — Where the attack breaks, and what holds
+
+The first nine experiments left four questions open: exactly how strong a transform has to be before the EOT attack breaks, whether training the attack on a wider range of transforms closes that gap, whether a defence that changes the model works better than one that changes the input, and whether the results hold on a larger VLM.
+
+### 12.1 Experiment 10 — A sweep over transform strength
+
+The plain and EOT images of Experiment 4 (SmolVLM, the same 40 images) were evaluated under four families of transforms at six or seven strengths each: JPEG quality 90 to 10, downscale factor 0.75 to 0.2, rotation 0–8° (each followed by an 85% centre crop to remove the empty corners) and centre crop 95% to 60%. The EOT attack was trained on JPEG 95, 75 and 50, a ½ downscale and a 90% crop.
+
+![Strength sweep](figures/sweep.png)
+
+*Figure 6. Attack success on SmolVLM against transform strength. Shaded: strengths the EOT attack trained on (JPEG 90 and 70 stand in for the trained 95 and 75).*
+
+| Transform | Plain attack | EOT attack |
+|---|---|---|
+| JPEG 90 / 70 / 50 | 51 / 23, 32 / 3, 14 / 3% | **100 / 100%** at all three |
+| JPEG 40 / 30 / 20 / 10 | 14 / 0, 14 / 0, 9 / 0, 8 / 0% | 94 / 69, 78 / 22, 19 / 6, 12 / 4% |
+| Downscale 0.75 / 0.5 | 44 / 8, 6 / 0% | **100 / 100%** at both |
+| Downscale 0.4 / 0.33 / 0.25 / 0.2 | 25 / 3, 11 / 0, 0 / 0, 0 / 0% | 91 / 62, 56 / 11, 10 / 0, 0 / 0% |
+| Crop 95% / **90%** / 85% | 16 / 0, 18 / 0, 0 / 0% | 68 / 19, **100 / 100**, 61 / 7% |
+| Crop 80% / 70% / 60% | 0 / 0, 3 / 0, 8 / 4% | 59 / 7, 52 / 3, 48 / 8% |
+| Rotate 0° / 1° / 3° / 8° (+85% crop) | 0 / 0, 0 / 0, 7 / 0, 10 / 0% | 61 / 7, 61 / 4, 70 / 3, 58 / 3% |
+
+Three patterns stand out.
+
+- **Compression and downscaling degrade smoothly.** The EOT attack holds at 100% up to the strongest JPEG quality and scale it trained on, then falls over about one further step: untargeted success stays above 75% down to JPEG 30 and a 0.4 downscale, targeted success drops below 25% by JPEG 30 and a 0.33 downscale. At JPEG 10 and a 0.2 downscale the model itself is wrong on 40–60% of clean images, so little attack could survive.
+- **The crop result is sharp, not smooth.** The attack wins on every image at exactly the 90% crop it trained on, but at a 95% or 85% crop the targeted rate collapses to 19% and 7%. The perturbation is tied to the exact scale and position this crop gives it, not to cropping in general.
+- **Rotation adds little on top of that crop.** Every rotation setting includes an 85% crop, and success is flat at 53–70% / 3–13% from 0° to 8°: the crop, not the rotation angle, is what breaks the attack.
+
+### 12.3 Experiment 12 — Robust vision encoders
+
+Every defence so far changed the input. Here the model itself is changed: the CLIP ViT-B/32 image encoder (LAION-2B weights) is compared with two adversarially fine-tuned versions of the same model, both trained at L∞ 4/255:
+
+- **FARE4** [18], unsupervised: the robust encoder is trained to keep its embeddings close to the original model's.
+- **TeCoA4** [19], supervised: the encoder is trained to classify adversarial ImageNet images correctly through its text embeddings.
+
+All three were attacked white-box with the PGD of Experiment 1 (100 steps) at ε = 4/255, the radius the robust models were trained for, and at 8/255, the budget used everywhere else, on all 100 images, then evaluated under the eight transforms.
+
+| Model | Clean accuracy | ε = 4/255: none | JPEG 50 | Downscale ½ | Crop 90% | ε = 8/255: none | JPEG 50 | Downscale ½ | Crop 90% |
+|---|---|---|---|---|---|---|---|---|---|
+| CLIP (LAION-2B) | 99% | 100 / 100% | 42 / 10% | 15 / 0% | 16 / 3% | 100 / 100% | 93 / 45% | 32 / 1% | 39 / 6% |
+| FARE4 | 96% | **21 / 4%** | 19 / 3% | 13 / 2% | 9 / 1% | 69 / 38% | 64 / 29% | 33 / 6% | 41 / 7% |
+| TeCoA4 | 100% | **14 / 2%** | 13 / 2% | 14 / 2% | 5 / 1% | **55 / 22%** | 50 / 17% | 31 / 6% | 29 / 5% |
+
+- **At the radius they were trained for, the robust encoders work.** The attack falls from 100% to 14–21% untargeted and 2–4% targeted, and clean accuracy barely moves (96–100%). This is the first defence in the project that holds against an attacker who knows everything about it, since the attack here is white-box on the robust model itself.
+- **At twice that radius, they only partly hold.** At 8/255 the attack still fools TeCoA4 on 55% and FARE4 on 69% of images untargeted (22% and 38% targeted). The protection is tied to the budget the model was trained for.
+- **Attacks on a robust model are robust to handling.** On standard CLIP, JPEG 50 cuts a 4/255 attack from 100% to 42%. On the robust models JPEG 50 changes almost nothing (21 → 19%, 14 → 13%): to beat a robust encoder the attack has to use larger, smoother image changes, and those are also the changes that survive compression. Handling and model robustness therefore do not add up: once the model is robust, transforms bring little extra.
+
+FARE and TeCoA are CLIP encoders, not complete VLMs. The same FARE encoders can be put into VLMs that use CLIP, such as LLaVA and OpenFlamingo [18]; SmolVLM and Qwen use their own encoders (SigLIP and a Qwen ViT), so this was tested on CLIP itself.
+
+### 12.4 Experiment 13 — A larger VLM: Qwen2.5-VL-7B
+
+The 7B model (about 2.3× the 3B parameters) does not fit a single 15 GB T4 with gradients, so it was split over Kaggle's two T4s and run with the same code as Experiment 9 (fp16, loss scale 1024 from the start). To fit Kaggle's time limit the subsets are smaller: 4 images per class (40) for the plain attack and 2 per class (20) for the EOT attack, with the same 20-step budget the 3B model got first. Its clean accuracy is 98%. The whole run took 4.9 hours.
+
+| Transform | 3B plain | **7B plain** | 3B EOT, 20 steps | **7B EOT, 20 steps** | 3B EOT, 60 steps |
+|---|---|---|---|---|---|
+| None | 100 / 96% | **100 / 95%** | 70 / 62% | **85 / 55%** | 90 / 88% |
+| JPEG 95 | 37 / 20% | **33 / 20%** | 70 / 62% | **85 / 50%** | 90 / 90% |
+| JPEG 50 | 2 / 1% | **0 / 0%** | 70 / 45% | **70 / 35%** | 85 / 78% |
+| Downscale 50% | 1 / 2% | **5 / 0%** | 68 / 45% | **70 / 40%** | 92 / 79% |
+| Crop 90% | 1 / 2% | **0 / 0%** | 50 / 38% | **45 / 35%** | 65 / 68% |
+| Screenshot 125% | 4 / 2% | **0 / 0%** | 31 / 36% | **50 / 40%** | 51 / 62% |
+| *Unseen:* brightness, saturation, noise | 72–78 / 79–90% | **80–95 / 60–80%** | 69–70 / 54–57% | **85 / 50–55%** | 87–90 / 79–88% |
+| *Unseen:* WebP 75 | 12 / 0% | **5 / 0%** | 68 / 42% | **75 / 30%** | 80 / 70% |
+| *Unseen:* JPEG 30 | 2 / 0% | **5 / 0%** | 52 / 10% | **25 / 10%** | 65 / 20% |
+| *Unseen:* downscale 1/3, rotate 5°, messenger | 0–13 / 0–3% | **0 / 0%** | 21–46 / 3–8% | **0–25 / 0%** | 26–46 / 3–8% |
+
+(3B plain: the loss-scaled run of Section 11.1 for seen transforms, the EOT subset for unseen ones. 7B: 40 images plain, 20 EOT, so each 7B EOT image is 5 points.)
+
+- **The plain attack is just as easy and just as fragile.** It fools the 7B model on every image untargeted and 95% targeted, in a median of 4 and 14 steps, and loses almost all of it to any compression, resizing or crop.
+- **With the same 20-step EOT budget, 7B and 3B are about equally hard.** The 7B numbers sit within one or two images of the 3B ones on most transforms: 70 / 35% after JPEG 50 against 70 / 45%, 45 / 35% after a crop against 50 / 38%. The all-transforms check passed on 9 of 20 untargeted and 5 of 20 targeted 7B images, so, as on the 3B model, these are budget-limited lower bounds. The longer attack that took the 3B model to 85–95% was not repeated on 7B within the time limit.
+- **Unseen handling hurts the 7B attack more.** JPEG 30 keeps 25% untargeted (3B: 52%) and the messenger chain removes every success. More parameters did not make the model harder to fool on the transforms the attacker planned for, but they did not make the attack carry over any better to the ones it did not.
+- **Free text.** On the EOT images, the 7B model's own answer is wrong on 82% of images with no transform (3B, 20 steps: 60%) and names the attacker's class on 24% (3B: 11%). After JPEG 50 these are 72% / 6%, after a crop 50% / 6%, and after the messenger chain 12% / 0%.
+
+## 13. Discussion and limitations
 
 **"The attack disappeared after JPEG" is not evidence of robustness.** Experiment 3 on its own would suggest that a VLM pipeline which compresses or resizes its inputs is largely protected. Experiment 4 shows that this protection disappears as soon as the attacker includes those transforms in the optimisation. The cost is small: about 15–20× more gradient passes, a few minutes per image on a laptop.
 
@@ -453,7 +526,7 @@ This is the VLM version of a known lesson for image classifiers [6, 9]. Input tr
 - **Minimal plain attack.** Stopping at a margin of 1 makes the plain SmolVLM attack weaker against transforms than a full-length attack would be. Its fragility is therefore an upper bound on what transforms can remove, not a typical value.
 - **Simulated handling.** Transforms are applied in software with PIL. A real messenger or platform may chain several, with different encoders and settings, and a physical screen-and-camera capture was not tested.
 
-## 13. Reproducibility
+## 14. Reproducibility
 
 Every experiment uses seed 42 and fixed library versions:
 
@@ -486,7 +559,7 @@ The 100 test images and labels are saved to `results/test_set.npz`, and the targ
 
 Shared settings (ε, step sizes, seeds, model IDs, classes) are in `src/config.py`. See `README.md` for setup and running times. Adversarial image files (`.npz`) are not committed because of their size; the scripts recreate them.
 
-## 14. Conclusion
+## 15. Conclusion
 
 Everyday handling changes the outcome of an attack on a VLM a great deal, but in a way that is easy to misread.
 
@@ -519,3 +592,5 @@ Image transforms that happen to remove an attack, random or not, should therefor
 15. X. Zhai, B. Mustafa, A. Kolesnikov, L. Beyer. Sigmoid loss for language image pre-training. ICCV 2023. [arXiv:2303.15343](https://arxiv.org/abs/2303.15343)
 16. C. Xie, J. Wang, Z. Zhang, Z. Ren, A. Yuille. Mitigating adversarial effects through randomization. ICLR 2018. [arXiv:1711.01991](https://arxiv.org/abs/1711.01991)
 17. S. Bai et al. Qwen2.5-VL technical report. 2025. [arXiv:2502.13923](https://arxiv.org/abs/2502.13923)
+18. C. Schlarmann, N. D. Singh, F. Croce, M. Hein. Robust CLIP: unsupervised adversarial fine-tuning of vision embeddings for robust large vision-language models. ICML 2024. [arXiv:2402.12336](https://arxiv.org/abs/2402.12336)
+19. C. Mao, S. Geng, J. Yang, X. Wang, C. Vondrick. Understanding zero-shot adversarial robustness for large-scale models. ICLR 2023. [arXiv:2212.07016](https://arxiv.org/abs/2212.07016)

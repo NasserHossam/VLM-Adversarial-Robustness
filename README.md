@@ -21,8 +21,8 @@ SmolVLM-256M VLM with L-inf PGD and measures how much of each attack is left aft
 >
 > ![Attack survival](figures/survival.png)
 
-Full write-up: [REPORT.md](REPORT.md) · Status: eight experiments on CLIP and SmolVLM-256M, all
-repeated on Qwen2.5-VL-3B (free Colab and Kaggle GPUs).
+Full write-up: [REPORT.md](REPORT.md) · Status: thirteen experiments on CLIP, SmolVLM-256M,
+Qwen2.5-VL-3B and Qwen2.5-VL-7B (free Colab and Kaggle GPUs), plus robust CLIP encoders.
 
 ## Results
 
@@ -122,7 +122,34 @@ Findings:
    - **Text attack (experiment 8)** ([qwen_text_answers.csv](results/qwen/qwen_text_answers.csv)):
      Qwen says the target on 15/20 images with no transform (ranking loss: 18%), 9/20 after JPEG 50,
      7/20 after a crop, 0/20 after the messenger chain.
-10. SmolVLM's clean accuracy is 81% with the open question "What is the main object?";
+10. **Where exactly the EOT attack breaks** ([results/step10_sweep_table.md](results/step10_sweep_table.md),
+   40 images). Swept over strength, the EOT attack keeps 100% up to the strongest JPEG quality and
+   downscale it trained on, then falls over about one more step (JPEG 30: 78 / 22%; downscale 0.33:
+   56 / 11%). Crop is sharper: 100% at the exact 90% crop it trained on, but 61-68% untargeted and
+   7-19% targeted at a 95% or 85% crop. Rotation adds nothing on top of the 85% crop it needs.
+
+   ![Strength sweep](figures/sweep.png)
+12. **A defence that changes the model: robust CLIP encoders**
+   ([results/step12_robust_clip_table.md](results/step12_robust_clip_table.md), 100 images, white-box
+   PGD on each model). FARE4 [Schlarmann et al. 2024] and TeCoA4 [Mao et al. 2023] are CLIP ViT-B/32
+   adversarially fine-tuned at 4/255:
+
+   | Model | Clean | 4/255: none | 4/255: JPEG 50 | 8/255: none | 8/255: JPEG 50 |
+   |---|---|---|---|---|---|
+   | CLIP (LAION-2B) | 99% | 100 / 100% | 42 / 10% | 100 / 100% | 93 / 45% |
+   | FARE4 | 96% | 21 / 4% | 19 / 3% | 69 / 38% | 64 / 29% |
+   | TeCoA4 | 100% | 14 / 2% | 13 / 2% | 55 / 22% | 50 / 17% |
+
+   At the radius they were trained for they hold against a full white-box attack at almost no
+   clean cost; at twice that radius they only partly hold. Attacks on them barely notice JPEG: once
+   the model is robust, transforms add little.
+13. **Qwen2.5-VL-7B** ([results/qwen2_5_vl_7b/](results/qwen2_5_vl_7b/), split over two Kaggle T4s; 40
+   images plain, 20 EOT). The plain attack fools it on 100 / 95% of images and loses it to any
+   compression or resizing (JPEG 50: 0 / 0%). With the same 20-step EOT budget it is about as hard as
+   the 3B model: JPEG 50 70 / 35% (3B: 70 / 45%), crop 45 / 35% (50 / 38%), screenshot 50 / 40%
+   (31 / 36%). Unseen handling hurts more: JPEG 30 25 / 10% (3B: 52 / 10%), messenger chain 0 / 0%.
+   In free text the EOT images make it wrong on 82% and say the target on 24% (3B: 60 / 11%).
+14. SmolVLM's clean accuracy is 81% with the open question "What is the main object?";
    listing the 10 options in the prompt made it worse (30%), so the open question is used.
 
 **Control: random noise.** Random +/-8/255 sign noise ([src/control_noise.py](src/control_noise.py))
@@ -156,6 +183,8 @@ Datasets download to `~/datasets` (override with `VLM_DATA_DIR`); model weights 
 | Attack surrogate | CLIP ViT-B/32 (OpenAI) | Laptop CPU |
 | Small target VLM | SmolVLM-256M-Instruct | Laptop CPU |
 | Larger target VLM | Qwen2.5-VL-3B-Instruct (fp16) | Colab / Kaggle T4 GPU |
+| Largest target VLM | Qwen2.5-VL-7B-Instruct (fp16) | Two Kaggle T4 GPUs |
+| Robust encoders | FARE4 and TeCoA4 CLIP ViT-B/32 (and the LAION-2B CLIP they start from) | Laptop CPU |
 
 ## Run (from the `src` folder, in order)
 | Command | Step | Approx. CPU time |
@@ -179,6 +208,10 @@ Datasets download to `~/datasets` (override with `VLM_DATA_DIR`); model weights 
 | `run_qwen.py` via [notebooks/qwen_colab.ipynb](notebooks/qwen_colab.ipynb) or [notebooks/qwen_kaggle.ipynb](notebooks/qwen_kaggle.ipynb) | Steps 1-6 on Qwen2.5-VL-3B (resumable) | about 8 h on a T4 GPU |
 | `run_qwen.py fp16-check / eot-long / eval-eot-long`, `defence.py both qwen`, `attack_text.py both qwen` (second Kaggle run) | Qwen follow-ups and steps 7-8 on Qwen | about 6 h on two T4 GPUs |
 | `plot_qwen.py` | Qwen figures | seconds |
+| `python sweep.py` | Plain and EOT attacks over transform strength, and its figure (resumable) | 4 h |
+| `python attack_eot_wide.py both` | EOT over a wider random transform distribution, then 46 transforms (resumable) | 3 h + 4 h |
+| `python robust_clip.py all` | Standard, FARE4 and TeCoA4 CLIP at 4/255 and 8/255 (resumable) | 6 h |
+| `run_qwen.py` via [notebooks/qwen7b_kaggle.ipynb](notebooks/qwen7b_kaggle.ipynb) | Qwen2.5-VL-7B (smaller subsets) | about 5 h on two T4 GPUs |
 
 ## Layout
 - `src/config.py` - shared settings (seed, epsilon, PGD steps, model ids, classes, paths)
@@ -194,6 +227,10 @@ Datasets download to `~/datasets` (override with `VLM_DATA_DIR`); model weights 
 - `src/defence.py` - randomized resize + pad + JPEG defence and the adaptive attack on it
 - `src/attack_text.py` - targeted attack on the exact answer text (teacher-forced cross-entropy)
 - `src/qwen_vlm.py`, `src/run_qwen.py`, `notebooks/qwen_colab.ipynb`, `notebooks/qwen_kaggle.ipynb` - the same experiments on Qwen2.5-VL-3B (GPU); results in `results/qwen/`
+- `src/sweep.py` - transform-strength sweep (experiment 10)
+- `src/attack_eot_wide.py` - EOT over a wider random transform distribution (experiment 11)
+- `src/robust_clip.py` - robust CLIP encoders, FARE4 and TeCoA4 (experiment 12)
+- `notebooks/qwen7b_kaggle.ipynb` - Qwen2.5-VL-7B on two Kaggle T4s (experiment 13); results in `results/qwen2_5_vl_7b/`
 - `src/check_env.py` - loads CLIP and the small VLM and runs one image through each
 - `results/` - JSON metrics and tables
 - `figures/` - all plots
