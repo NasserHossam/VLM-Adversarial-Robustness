@@ -1,0 +1,114 @@
+{
+  "Qwen2.5-VL-7B (white-box, EOT subset)": {
+    "none": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 20,
+      "untargeted_success": 1.0,
+      "targeted_success": 0.9
+    },
+    "jpeg_q30": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 20,
+      "untargeted_success": 0.05,
+      "targeted_success": 0.0
+    },
+    "webp_q75": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 20,
+      "untargeted_success": 0.05,
+      "targeted_success": 0.0
+    },
+    "downscale_33": {
+      "clean_acc": 0.9,
+      "n_clean_correct": 18,
+      "untargeted_success": 0.0,
+      "targeted_success": 0.0
+    },
+    "rotate_5": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 20,
+      "untargeted_success": 0.0,
+      "targeted_success": 0.0
+    },
+    "brightness_0.8": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 20,
+      "untargeted_success": 0.95,
+      "targeted_success": 0.8
+    },
+    "saturation_1.3": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 20,
+      "untargeted_success": 0.95,
+      "targeted_success": 0.8
+    },
+    "sensor_noise_4": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 20,
+      "untargeted_success": 0.8,
+      "targeted_success": 0.6
+    },
+    "messenger_chain": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 20,
+      "untargeted_success": 0.0,
+      "targeted_success": 0.0
+    }
+  },
+  "Qwen2.5-VL-7B (EOT)": {
+    "none": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 20,
+      "untargeted_success": 0.85,
+      "targeted_success": 0.55
+    },
+    "jpeg_q30": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 20,
+      "untargeted_success": 0.25,
+      "targeted_success": 0.1
+    },
+    "webp_q75": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 20,
+      "untargeted_success": 0.75,
+      "targeted_success": 0.3
+    },
+    "downscale_33": {
+      "clean_acc": 0.9,
+      "n_clean_correct": 18,
+      "untargeted_success": 0.2222222222222222,
+      "targeted_success": 0.0
+    },
+    "rotate_5": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 20,
+      "untargeted_success": 0.25,
+      "targeted_success": 0.0
+    },
+    "brightness_0.8": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 20,
+      "untargeted_success": 0.85,
+      "targeted_success": 0.55
+    },
+    "saturation_1.3": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 20,
+      "untargeted_success": 0.85,
+      "targeted_success": 0.5
+    },
+    "sensor_noise_4": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 20,
+      "untargeted_success": 0.85,
+      "targeted_success": 0.5
+    },
+    "messenger_chain": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 20,
+      "untargeted_success": 0.0,
+      "targeted_success": 0.0
+    }
+  }
+}

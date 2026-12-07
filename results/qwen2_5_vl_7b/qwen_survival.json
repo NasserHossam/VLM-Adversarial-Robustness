@@ -1,0 +1,102 @@
+{
+  "Qwen2.5-VL-7B (white-box)": {
+    "none": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 40,
+      "untargeted_success": 1.0,
+      "targeted_success": 0.95
+    },
+    "jpeg_q95": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 40,
+      "untargeted_success": 0.325,
+      "targeted_success": 0.2
+    },
+    "jpeg_q75": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 40,
+      "untargeted_success": 0.025,
+      "targeted_success": 0.0
+    },
+    "jpeg_q50": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 40,
+      "untargeted_success": 0.0,
+      "targeted_success": 0.0
+    },
+    "downscale_50": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 40,
+      "untargeted_success": 0.05,
+      "targeted_success": 0.0
+    },
+    "screenshot_125": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 40,
+      "untargeted_success": 0.0,
+      "targeted_success": 0.0
+    },
+    "crop_90": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 40,
+      "untargeted_success": 0.0,
+      "targeted_success": 0.0
+    },
+    "blur_r1": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 40,
+      "untargeted_success": 0.075,
+      "targeted_success": 0.0
+    }
+  },
+  "Qwen2.5-VL-7B (EOT)": {
+    "none": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 20,
+      "untargeted_success": 0.85,
+      "targeted_success": 0.55
+    },
+    "jpeg_q95": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 20,
+      "untargeted_success": 0.85,
+      "targeted_success": 0.5
+    },
+    "jpeg_q75": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 20,
+      "untargeted_success": 0.8,
+      "targeted_success": 0.5
+    },
+    "jpeg_q50": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 20,
+      "untargeted_success": 0.7,
+      "targeted_success": 0.35
+    },
+    "downscale_50": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 20,
+      "untargeted_success": 0.7,
+      "targeted_success": 0.4
+    },
+    "screenshot_125": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 20,
+      "untargeted_success": 0.5,
+      "targeted_success": 0.4
+    },
+    "crop_90": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 20,
+      "untargeted_success": 0.45,
+      "targeted_success": 0.35
+    },
+    "blur_r1": {
+      "clean_acc": 1.0,
+      "n_clean_correct": 20,
+      "untargeted_success": 0.7,
+      "targeted_success": 0.5
+    }
+  }
+}

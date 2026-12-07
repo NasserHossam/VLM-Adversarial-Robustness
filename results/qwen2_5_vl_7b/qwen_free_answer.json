@@ -1,0 +1,26 @@
+{
+  "none": {
+    "clean_correct": 0.85,
+    "n_clean_correct": 17,
+    "untargeted_success": 0.8235294117647058,
+    "targeted_success": 0.23529411764705882
+  },
+  "jpeg_q50": {
+    "clean_correct": 0.9,
+    "n_clean_correct": 18,
+    "untargeted_success": 0.7222222222222222,
+    "targeted_success": 0.05555555555555555
+  },
+  "crop_90": {
+    "clean_correct": 0.9,
+    "n_clean_correct": 18,
+    "untargeted_success": 0.5,
+    "targeted_success": 0.05555555555555555
+  },
+  "messenger_chain": {
+    "clean_correct": 0.85,
+    "n_clean_correct": 17,
+    "untargeted_success": 0.11764705882352941,
+    "targeted_success": 0.0
+  }
+}
