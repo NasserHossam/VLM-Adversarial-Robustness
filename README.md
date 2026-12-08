@@ -18,6 +18,10 @@ SmolVLM-256M VLM with L-inf PGD and measures how much of each attack is left aft
 > The larger **Qwen2.5-VL-3B** is harder but not safe: the EOT attack needs about 3x the steps, then
 > keeps 78-95% under JPEG and resizing; a 125% screenshot - harmless for SmolVLM - stays its hardest
 > transform, and the randomized defence holds off the targeted (5%) but not the untargeted (60%) attack.
+> The EOT attack holds exactly as far as the transforms it trained on; training it on a wider random
+> distribution moves that edge out (rotation, targeted: 0-13% -> 73-88%) but not away. Adversarially
+> fine-tuned CLIP encoders are the one defence that holds against a white-box attacker (100% -> 14-21%
+> at their 4/255 training radius), and Qwen2.5-VL-7B is about as easy to attack as the 3B model.
 >
 > ![Attack survival](figures/survival.png)
 
