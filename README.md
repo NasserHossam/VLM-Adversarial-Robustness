@@ -25,7 +25,7 @@ SmolVLM-256M VLM with L-inf PGD and measures how much of each attack is left aft
 >
 > ![Attack survival](figures/survival.png)
 
-Full write-up: [REPORT.md](REPORT.md) · Status: thirteen experiments on CLIP, SmolVLM-256M,
+Full write-up: [REPORT.md](REPORT.md) ([PDF](REPORT.pdf)) · Status: thirteen experiments on CLIP, SmolVLM-256M,
 Qwen2.5-VL-3B and Qwen2.5-VL-7B (free Colab and Kaggle GPUs), plus robust CLIP encoders.
 
 ## Results
