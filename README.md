@@ -129,6 +129,14 @@ Findings:
    7-19% targeted at a 95% or 85% crop. Rotation adds nothing on top of the 85% crop it needs.
 
    ![Strength sweep](figures/sweep.png)
+11. **Training EOT on a wider distribution moves the edge**
+   ([results/step11_eot_wide_table.md](results/step11_eot_wide_table.md), 20 images). Continuing the
+   EOT attack with random JPEG 20-95, downscale 0.25-0.75, rotation, crops 60-95%, screenshots, colour,
+   noise and a messenger chain (at most 30 more steps, same 8/255) raises targeted success under rotation
+   from 0-13% to 73-88%, under a 95% / 85% crop from 0 / 7% to 71 / 87%, JPEG 30 from 16% to 79% and the
+   messenger chain from 0% to 31%, while the 8 original transforms stay at 89-100%. Just outside the new
+   range (rotate 12°, WebP 30, messenger chain twice) about half or less survives, and nothing survives
+   JPEG 10 or a 0.15 downscale.
 12. **A defence that changes the model: robust CLIP encoders**
    ([results/step12_robust_clip_table.md](results/step12_robust_clip_table.md), 100 images, white-box
    PGD on each model). FARE4 [Schlarmann et al. 2024] and TeCoA4 [Mao et al. 2023] are CLIP ViT-B/32

@@ -446,6 +446,28 @@ Three patterns stand out.
 - **The crop result is sharp, not smooth.** The attack wins on every image at exactly the 90% crop it trained on, but at a 95% or 85% crop the targeted rate collapses to 19% and 7%. The perturbation is tied to the exact scale and position this crop gives it, not to cropping in general.
 - **Rotation adds little on top of that crop.** Every rotation setting includes an 85% crop, and success is flat at 53–70% / 3–13% from 0° to 8°: the crop, not the rotation angle, is what breaks the attack.
 
+### 12.2 Experiment 11 — EOT over a wider transform distribution
+
+Experiment 10 suggests the EOT attack breaks where its training distribution ends. To test this, the Experiment 4 images on the 20-image subset of Experiments 7–8 were attacked further (at most 30 more steps, same 8/255 budget), with each of the 4 EOT samples per step drawn from a continuous distribution instead of the 8 fixed transforms: JPEG quality 20–95 (straight-through), downscale 0.25–0.75, rotation ±8° with an 85% crop, centre crop 60–95%, screenshot upscale 1.0–1.5, blur, brightness and saturation ±25%, sensor noise and a crop → shrink → JPEG chain. Every 5 steps the attack checks a fixed panel of 10 draws and stops if it wins on all of them; it did so on 14 of 20 untargeted and 6 of 20 targeted images, so the other rates are lower bounds. Both image sets were then evaluated with the real PIL transforms: the 8 seen, the 8 held-out, the Experiment 10 sweep and 5 harder transforms outside even the wide distribution.
+
+| Transform | EOT, 8 transforms | **EOT, wide distribution** |
+|---|---|---|
+| The 8 seen transforms | 100 / 100% | **94–100 / 89–100%** |
+| JPEG 30 / 20 | 79 / 16%, 22 / 0% | **95 / 79%, 44 / 11%** |
+| Downscale 0.4 / 0.33 / 0.25 | 81 / 56%, 57 / 7%, 10 / 0% | **94 / 100%, 71 / 50%, 20 / 20%** |
+| Rotate 0–8° (+85% crop) | 44–69 / 0–13% | **71–81 / 73–88%** |
+| Crop 95% / 85% / 70% / 60% | 59 / 0%, 53 / 7%, 47 / 0%, 43 / 7% | **88 / 71%, 73 / 87%, 67 / 47%, 57 / 21%** |
+| Messenger chain | 44 / 0% | **56 / 31%** |
+| *Outside:* rotate 12°, WebP 30 | 50 / 11%, 50 / 17% | **61 / 50%, 56 / 44%** |
+| *Outside:* messenger chain twice | 6 / 0% | **25 / 12%** |
+| *Outside:* JPEG 10, downscale 0.15 | 0 / 0% | **0 / 0%** |
+
+(20 images; rates are over clean-correct images, 7–20 per transform, so one image is 5–14 points. Brightness, saturation, noise and WebP 75 stay at 83–100% for both.)
+
+- **Widening the distribution closes most of the gap, above all for targeted attacks.** Rotation goes from 0–13% to 73–88% targeted, a 95% or 85% crop from 0–7% to 71–87%, JPEG 30 from 16% to 79%. The sharp crop result of Experiment 10 disappears once crops of many sizes are in training.
+- **The cost on seen transforms is small.** The 8 original transforms drop by at most one or two images (crop 90%: 94 / 89%), the price of spreading the same budget over more transforms.
+- **Generalisation still ends somewhere.** Transforms just outside the new range (rotate 12°, WebP 30) keep about half the attack, the messenger chain applied twice keeps 25 / 12%, and at JPEG 10 or a 0.15 downscale nothing survives — but there the model is also wrong on 40–65% of clean images. Each extension of the distribution moves the edge rather than removing it.
+
 ### 12.3 Experiment 12 — Robust vision encoders
 
 Every defence so far changed the input. Here the model itself is changed: the CLIP ViT-B/32 image encoder (LAION-2B weights) is compared with two adversarially fine-tuned versions of the same model, both trained at L∞ 4/255:
