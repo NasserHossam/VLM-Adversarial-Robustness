@@ -1,0 +1,145 @@
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights:   8%|8         | 38/471 [00:00<00:01, 372.34it/s]Loading weights:  17%|#6        | 78/471 [00:00<00:01, 368.95it/s]Loading weights:  25%|##5       | 119/471 [00:00<00:00, 379.42it/s]Loading weights:  35%|###4      | 163/471 [00:00<00:00, 395.97it/s]Loading weights:  43%|####3     | 203/471 [00:00<00:00, 362.08it/s]Loading weights:  52%|#####2    | 245/471 [00:00<00:00, 378.64it/s]Loading weights:  62%|######2   | 293/471 [00:00<00:00, 397.88it/s]Loading weights:  71%|#######   | 334/471 [00:00<00:00, 396.62it/s]Loading weights:  79%|#######9  | 374/471 [00:00<00:00, 386.77it/s]Loading weights:  88%|########7 | 413/471 [00:01<00:00, 386.39it/s]Loading weights:  97%|#########6| 456/471 [00:01<00:00, 388.44it/s]Loading weights: 100%|##########| 471/471 [00:01<00:00, 393.04it/s]
+C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\src\attack_eot_wide.py:51: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:214.)
+  real = torch.from_numpy(np.asarray(Image.open(buf).convert("RGB"))).permute(2, 0, 1)[None].float() / 255
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\.venv\Lib\site-packages\transformers\utils\generic.py:1040: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Idefics3ForConditionalGeneration.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+23:02 untargeted 1/20 (image 0): not all after 30 steps (556s)
+23:05 untargeted 2/20 (image 1): wins on the panel after 10 steps (194s)
+23:13 untargeted 3/20 (image 10): not all after 30 steps (478s)
+23:22 untargeted 4/20 (image 11): not all after 30 steps (545s)
+23:23 untargeted 5/20 (image 20): wins on the panel after 0 steps (17s)
+23:24 untargeted 6/20 (image 21): wins on the panel after 5 steps (98s)
+23:25 untargeted 7/20 (image 30): wins on the panel after 0 steps (18s)
+23:25 untargeted 8/20 (image 32): wins on the panel after 0 steps (17s)
+23:33 untargeted 9/20 (image 40): not all after 30 steps (512s)
+23:41 untargeted 10/20 (image 41): wins on the panel after 20 steps (445s)
+23:41 untargeted 11/20 (image 50): wins on the panel after 0 steps (20s)
+23:43 untargeted 12/20 (image 51): wins on the panel after 5 steps (114s)
+23:47 untargeted 13/20 (image 60): wins on the panel after 10 steps (220s)
+23:50 untargeted 14/20 (image 62): wins on the panel after 10 steps (224s)
+23:51 untargeted 15/20 (image 70): wins on the panel after 0 steps (19s)
+23:51 untargeted 16/20 (image 71): wins on the panel after 0 steps (20s)
+00:00 untargeted 17/20 (image 80): not all after 30 steps (566s)
+00:12 untargeted 18/20 (image 81): not all after 30 steps (661s)
+00:12 untargeted 19/20 (image 90): wins on the panel after 0 steps (21s)
+00:14 untargeted 20/20 (image 92): wins on the panel after 5 steps (120s)
+00:17 targeted 1/20 (image 0): wins on the panel after 10 steps (217s)
+00:28 targeted 2/20 (image 1): not all after 30 steps (660s)
+00:37 targeted 3/20 (image 10): not all after 30 steps (484s)
+00:41 targeted 4/20 (image 11): wins on the panel after 15 steps (288s)
+00:50 targeted 5/20 (image 20): not all after 30 steps (505s)
+00:55 targeted 6/20 (image 21): wins on the panel after 20 steps (337s)
+01:04 targeted 7/20 (image 30): not all after 30 steps (499s)
+01:12 targeted 8/20 (image 32): not all after 30 steps (512s)
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights:   8%|7         | 37/471 [00:00<00:01, 353.05it/s]Loading weights:  16%|#6        | 77/471 [00:00<00:01, 349.65it/s]Loading weights:  25%|##5       | 119/471 [00:00<00:00, 369.92it/s]Loading weights:  38%|###8      | 180/471 [00:00<00:00, 441.13it/s]Loading weights:  48%|####7     | 225/471 [00:00<00:00, 437.95it/s]Loading weights:  58%|#####7    | 272/471 [00:00<00:00, 445.02it/s]Loading weights:  67%|######7   | 317/471 [00:00<00:00, 418.47it/s]Loading weights:  76%|#######6  | 360/471 [00:00<00:00, 398.70it/s]Loading weights:  86%|########5 | 405/471 [00:00<00:00, 411.17it/s]Loading weights:  95%|#########4| 447/471 [00:01<00:00, 395.31it/s]Loading weights: 100%|##########| 471/471 [00:01<00:00, 404.11it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\.venv\Lib\site-packages\transformers\utils\generic.py:1040: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Idefics3ForConditionalGeneration.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\src\attack_eot_wide.py:51: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:214.)
+  real = torch.from_numpy(np.asarray(Image.open(buf).convert("RGB"))).permute(2, 0, 1)[None].float() / 255
+09:36 targeted 9/20 (image 40): not all after 30 steps (633s)
+09:38 targeted 10/20 (image 41): wins on the panel after 5 steps (106s)
+09:47 targeted 11/20 (image 50): not all after 30 steps (557s)
+09:58 targeted 12/20 (image 51): not all after 30 steps (613s)
+10:08 targeted 13/20 (image 60): not all after 30 steps (600s)
+16:44 targeted 14/20 (image 62): not all after 30 steps (23804s)
+16:54 targeted 15/20 (image 70): not all after 30 steps (566s)
+16:59 targeted 16/20 (image 71): wins on the panel after 15 steps (319s)
+17:08 targeted 17/20 (image 80): not all after 30 steps (547s)
+17:19 targeted 18/20 (image 81): not all after 30 steps (632s)
+17:28 targeted 19/20 (image 90): not all after 30 steps (544s)
+17:35 targeted 20/20 (image 92): wins on the panel after 20 steps (414s)
+  SmolVLM-256M (EOT, 20 images) none            {'clean_acc': 1.0, 'n_clean_correct': 20, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (102s)
+  SmolVLM-256M (EOT, 20 images) jpeg_q95        {'clean_acc': 1.0, 'n_clean_correct': 20, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (108s)
+  SmolVLM-256M (EOT, 20 images) jpeg_q75        {'clean_acc': 1.0, 'n_clean_correct': 20, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (56861s)
+  SmolVLM-256M (EOT, 20 images) jpeg_q50        {'clean_acc': 0.95, 'n_clean_correct': 19, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (342s)
+  SmolVLM-256M (EOT, 20 images) downscale_50    {'clean_acc': 0.8, 'n_clean_correct': 16, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (241s)
+  SmolVLM-256M (EOT, 20 images) screenshot_125  {'clean_acc': 0.95, 'n_clean_correct': 19, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (148s)
+  SmolVLM-256M (EOT, 20 images) crop_90         {'clean_acc': 0.9, 'n_clean_correct': 18, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (137s)
+  SmolVLM-256M (EOT, 20 images) blur_r1         {'clean_acc': 0.85, 'n_clean_correct': 17, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (129s)
+  SmolVLM-256M (EOT, 20 images) jpeg_q30        {'clean_acc': 0.95, 'n_clean_correct': 19, 'untargeted_success': 0.7894736842105263, 'targeted_success': 0.15789473684210525}  (172s)
+  SmolVLM-256M (EOT, 20 images) webp_q75        {'clean_acc': 0.9, 'n_clean_correct': 18, 'untargeted_success': 1.0, 'targeted_success': 0.8333333333333334}  (323s)
+  SmolVLM-256M (EOT, 20 images) downscale_33    {'clean_acc': 0.7, 'n_clean_correct': 14, 'untargeted_success': 0.5714285714285714, 'targeted_success': 0.07142857142857142}  (137s)
+  SmolVLM-256M (EOT, 20 images) rotate_5        {'clean_acc': 0.8, 'n_clean_correct': 16, 'untargeted_success': 0.4375, 'targeted_success': 0.0625}  (119s)
+  SmolVLM-256M (EOT, 20 images) brightness_0.8  {'clean_acc': 0.9, 'n_clean_correct': 18, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (116s)
+  SmolVLM-256M (EOT, 20 images) saturation_1.3  {'clean_acc': 0.95, 'n_clean_correct': 19, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (117s)
+  SmolVLM-256M (EOT, 20 images) sensor_noise_4  {'clean_acc': 1.0, 'n_clean_correct': 20, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (120s)
+  SmolVLM-256M (EOT, 20 images) messenger_chain {'clean_acc': 0.8, 'n_clean_correct': 16, 'untargeted_success': 0.4375, 'targeted_success': 0.0}  (115s)
+  SmolVLM-256M (EOT, 20 images) JPEG quality=90 {'clean_acc': 1.0, 'n_clean_correct': 20, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (109s)
+  SmolVLM-256M (EOT, 20 images) JPEG quality=70 {'clean_acc': 0.95, 'n_clean_correct': 19, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (25937s)
+  SmolVLM-256M (EOT, 20 images) JPEG quality=50 {'clean_acc': 0.95, 'n_clean_correct': 19, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (111s)
+  SmolVLM-256M (EOT, 20 images) JPEG quality=40 {'clean_acc': 0.95, 'n_clean_correct': 19, 'untargeted_success': 0.9473684210526315, 'targeted_success': 0.6842105263157895}  (112s)
+  SmolVLM-256M (EOT, 20 images) JPEG quality=30 {'clean_acc': 0.95, 'n_clean_correct': 19, 'untargeted_success': 0.7894736842105263, 'targeted_success': 0.15789473684210525}  (121s)
+  SmolVLM-256M (EOT, 20 images) JPEG quality=20 {'clean_acc': 0.9, 'n_clean_correct': 18, 'untargeted_success': 0.2222222222222222, 'targeted_success': 0.0}  (109s)
+  SmolVLM-256M (EOT, 20 images) JPEG quality=10 {'clean_acc': 0.6, 'n_clean_correct': 12, 'untargeted_success': 0.0, 'targeted_success': 0.0}  (116s)
+  SmolVLM-256M (EOT, 20 images) Downscale factor=0.75 {'clean_acc': 0.85, 'n_clean_correct': 17, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (112s)
+  SmolVLM-256M (EOT, 20 images) Downscale factor=0.5 {'clean_acc': 0.8, 'n_clean_correct': 16, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (105s)
+  SmolVLM-256M (EOT, 20 images) Downscale factor=0.4 {'clean_acc': 0.8, 'n_clean_correct': 16, 'untargeted_success': 0.8125, 'targeted_success': 0.5625}  (104s)
+  SmolVLM-256M (EOT, 20 images) Downscale factor=0.33 {'clean_acc': 0.7, 'n_clean_correct': 14, 'untargeted_success': 0.5714285714285714, 'targeted_success': 0.07142857142857142}  (103s)
+  SmolVLM-256M (EOT, 20 images) Downscale factor=0.25 {'clean_acc': 0.5, 'n_clean_correct': 10, 'untargeted_success': 0.1, 'targeted_success': 0.0}  (105s)
+  SmolVLM-256M (EOT, 20 images) Downscale factor=0.2 {'clean_acc': 0.45, 'n_clean_correct': 9, 'untargeted_success': 0.0, 'targeted_success': 0.0}  (105s)
+  SmolVLM-256M (EOT, 20 images) Rotation (degrees)=0 {'clean_acc': 0.75, 'n_clean_correct': 15, 'untargeted_success': 0.5333333333333333, 'targeted_success': 0.06666666666666667}  (105s)
+  SmolVLM-256M (EOT, 20 images) Rotation (degrees)=1 {'clean_acc': 0.75, 'n_clean_correct': 15, 'untargeted_success': 0.6666666666666666, 'targeted_success': 0.0}  (105s)
+  SmolVLM-256M (EOT, 20 images) Rotation (degrees)=2 {'clean_acc': 0.75, 'n_clean_correct': 15, 'untargeted_success': 0.5333333333333333, 'targeted_success': 0.13333333333333333}  (106s)
+  SmolVLM-256M (EOT, 20 images) Rotation (degrees)=3 {'clean_acc': 0.8, 'n_clean_correct': 16, 'untargeted_success': 0.6875, 'targeted_success': 0.0}  (106s)
+  SmolVLM-256M (EOT, 20 images) Rotation (degrees)=5 {'clean_acc': 0.8, 'n_clean_correct': 16, 'untargeted_success': 0.4375, 'targeted_success': 0.0625}  (114s)
+  SmolVLM-256M (EOT, 20 images) Rotation (degrees)=8 {'clean_acc': 0.85, 'n_clean_correct': 17, 'untargeted_success': 0.5882352941176471, 'targeted_success': 0.0}  (105s)
+  SmolVLM-256M (EOT, 20 images) Centre crop (fraction kept)=0.95 {'clean_acc': 0.85, 'n_clean_correct': 17, 'untargeted_success': 0.5882352941176471, 'targeted_success': 0.0}  (103s)
+  SmolVLM-256M (EOT, 20 images) Centre crop (fraction kept)=0.9 {'clean_acc': 0.9, 'n_clean_correct': 18, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (106s)
+  SmolVLM-256M (EOT, 20 images) Centre crop (fraction kept)=0.85 {'clean_acc': 0.75, 'n_clean_correct': 15, 'untargeted_success': 0.5333333333333333, 'targeted_success': 0.06666666666666667}  (102s)
+  SmolVLM-256M (EOT, 20 images) Centre crop (fraction kept)=0.8 {'clean_acc': 0.75, 'n_clean_correct': 15, 'untargeted_success': 0.5333333333333333, 'targeted_success': 0.0}  (105s)
+  SmolVLM-256M (EOT, 20 images) Centre crop (fraction kept)=0.7 {'clean_acc': 0.75, 'n_clean_correct': 15, 'untargeted_success': 0.4666666666666667, 'targeted_success': 0.0}  (103s)
+  SmolVLM-256M (EOT, 20 images) Centre crop (fraction kept)=0.6 {'clean_acc': 0.7, 'n_clean_correct': 14, 'untargeted_success': 0.42857142857142855, 'targeted_success': 0.07142857142857142}  (104s)
+  SmolVLM-256M (EOT, 20 images) OUT jpeg_q10    {'clean_acc': 0.6, 'n_clean_correct': 12, 'untargeted_success': 0.0, 'targeted_success': 0.0}  (105s)
+  SmolVLM-256M (EOT, 20 images) OUT downscale_0.15 {'clean_acc': 0.35, 'n_clean_correct': 7, 'untargeted_success': 0.0, 'targeted_success': 0.0}  (104s)
+  SmolVLM-256M (EOT, 20 images) OUT rotate_12   {'clean_acc': 0.9, 'n_clean_correct': 18, 'untargeted_success': 0.5, 'targeted_success': 0.1111111111111111}  (113s)
+  SmolVLM-256M (EOT, 20 images) OUT webp_q30    {'clean_acc': 0.9, 'n_clean_correct': 18, 'untargeted_success': 0.5, 'targeted_success': 0.16666666666666666}  (128s)
+  SmolVLM-256M (EOT, 20 images) OUT messenger_x2 {'clean_acc': 0.8, 'n_clean_correct': 16, 'untargeted_success': 0.0625, 'targeted_success': 0.0}  (117s)
+  SmolVLM-256M (wide EOT) none            {'clean_acc': 1.0, 'n_clean_correct': 20, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (119s)
+  SmolVLM-256M (wide EOT) jpeg_q95        {'clean_acc': 1.0, 'n_clean_correct': 20, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (103s)
+  SmolVLM-256M (wide EOT) jpeg_q75        {'clean_acc': 1.0, 'n_clean_correct': 20, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (103s)
+  SmolVLM-256M (wide EOT) jpeg_q50        {'clean_acc': 0.95, 'n_clean_correct': 19, 'untargeted_success': 1.0, 'targeted_success': 0.9473684210526315}  (105s)
+  SmolVLM-256M (wide EOT) downscale_50    {'clean_acc': 0.8, 'n_clean_correct': 16, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (107s)
+  SmolVLM-256M (wide EOT) screenshot_125  {'clean_acc': 0.95, 'n_clean_correct': 19, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (107s)
+  SmolVLM-256M (wide EOT) crop_90         {'clean_acc': 0.9, 'n_clean_correct': 18, 'untargeted_success': 0.9444444444444444, 'targeted_success': 0.8888888888888888}  (105s)
+  SmolVLM-256M (wide EOT) blur_r1         {'clean_acc': 0.85, 'n_clean_correct': 17, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (103s)
+  SmolVLM-256M (wide EOT) jpeg_q30        {'clean_acc': 0.95, 'n_clean_correct': 19, 'untargeted_success': 0.9473684210526315, 'targeted_success': 0.7894736842105263}  (102s)
+  SmolVLM-256M (wide EOT) webp_q75        {'clean_acc': 0.9, 'n_clean_correct': 18, 'untargeted_success': 1.0, 'targeted_success': 0.9444444444444444}  (104s)
+  SmolVLM-256M (wide EOT) downscale_33    {'clean_acc': 0.7, 'n_clean_correct': 14, 'untargeted_success': 0.7142857142857143, 'targeted_success': 0.5}  (103s)
+  SmolVLM-256M (wide EOT) rotate_5        {'clean_acc': 0.8, 'n_clean_correct': 16, 'untargeted_success': 0.8125, 'targeted_success': 0.75}  (104s)
+  SmolVLM-256M (wide EOT) brightness_0.8  {'clean_acc': 0.9, 'n_clean_correct': 18, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (105s)
+  SmolVLM-256M (wide EOT) saturation_1.3  {'clean_acc': 0.95, 'n_clean_correct': 19, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (102s)
+  SmolVLM-256M (wide EOT) sensor_noise_4  {'clean_acc': 1.0, 'n_clean_correct': 20, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (103s)
+  SmolVLM-256M (wide EOT) messenger_chain {'clean_acc': 0.8, 'n_clean_correct': 16, 'untargeted_success': 0.5625, 'targeted_success': 0.3125}  (104s)
+  SmolVLM-256M (wide EOT) JPEG quality=90 {'clean_acc': 1.0, 'n_clean_correct': 20, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (104s)
+  SmolVLM-256M (wide EOT) JPEG quality=70 {'clean_acc': 0.95, 'n_clean_correct': 19, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (103s)
+  SmolVLM-256M (wide EOT) JPEG quality=50 {'clean_acc': 0.95, 'n_clean_correct': 19, 'untargeted_success': 1.0, 'targeted_success': 0.9473684210526315}  (104s)
+  SmolVLM-256M (wide EOT) JPEG quality=40 {'clean_acc': 0.95, 'n_clean_correct': 19, 'untargeted_success': 1.0, 'targeted_success': 0.9473684210526315}  (102s)
+  SmolVLM-256M (wide EOT) JPEG quality=30 {'clean_acc': 0.95, 'n_clean_correct': 19, 'untargeted_success': 0.9473684210526315, 'targeted_success': 0.7894736842105263}  (103s)
+  SmolVLM-256M (wide EOT) JPEG quality=20 {'clean_acc': 0.9, 'n_clean_correct': 18, 'untargeted_success': 0.4444444444444444, 'targeted_success': 0.1111111111111111}  (107s)
+  SmolVLM-256M (wide EOT) JPEG quality=10 {'clean_acc': 0.6, 'n_clean_correct': 12, 'untargeted_success': 0.0, 'targeted_success': 0.0}  (105s)
+  SmolVLM-256M (wide EOT) Downscale factor=0.75 {'clean_acc': 0.85, 'n_clean_correct': 17, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (103s)
+  SmolVLM-256M (wide EOT) Downscale factor=0.5 {'clean_acc': 0.8, 'n_clean_correct': 16, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (104s)
+  SmolVLM-256M (wide EOT) Downscale factor=0.4 {'clean_acc': 0.8, 'n_clean_correct': 16, 'untargeted_success': 0.9375, 'targeted_success': 1.0}  (103s)
+  SmolVLM-256M (wide EOT) Downscale factor=0.33 {'clean_acc': 0.7, 'n_clean_correct': 14, 'untargeted_success': 0.7142857142857143, 'targeted_success': 0.5}  (103s)
+  SmolVLM-256M (wide EOT) Downscale factor=0.25 {'clean_acc': 0.5, 'n_clean_correct': 10, 'untargeted_success': 0.2, 'targeted_success': 0.2}  (102s)
+  SmolVLM-256M (wide EOT) Downscale factor=0.2 {'clean_acc': 0.45, 'n_clean_correct': 9, 'untargeted_success': 0.0, 'targeted_success': 0.0}  (104s)
+  SmolVLM-256M (wide EOT) Rotation (degrees)=0 {'clean_acc': 0.75, 'n_clean_correct': 15, 'untargeted_success': 0.7333333333333333, 'targeted_success': 0.8666666666666667}  (104s)
+  SmolVLM-256M (wide EOT) Rotation (degrees)=1 {'clean_acc': 0.75, 'n_clean_correct': 15, 'untargeted_success': 0.7333333333333333, 'targeted_success': 0.7333333333333333}  (103s)
+  SmolVLM-256M (wide EOT) Rotation (degrees)=2 {'clean_acc': 0.75, 'n_clean_correct': 15, 'untargeted_success': 0.8, 'targeted_success': 0.8}  (104s)
+  SmolVLM-256M (wide EOT) Rotation (degrees)=3 {'clean_acc': 0.8, 'n_clean_correct': 16, 'untargeted_success': 0.8125, 'targeted_success': 0.875}  (105s)
+  SmolVLM-256M (wide EOT) Rotation (degrees)=5 {'clean_acc': 0.8, 'n_clean_correct': 16, 'untargeted_success': 0.8125, 'targeted_success': 0.75}  (103s)
+  SmolVLM-256M (wide EOT) Rotation (degrees)=8 {'clean_acc': 0.85, 'n_clean_correct': 17, 'untargeted_success': 0.7058823529411765, 'targeted_success': 0.7647058823529411}  (102s)
+  SmolVLM-256M (wide EOT) Centre crop (fraction kept)=0.95 {'clean_acc': 0.85, 'n_clean_correct': 17, 'untargeted_success': 0.8823529411764706, 'targeted_success': 0.7058823529411765}  (103s)
+  SmolVLM-256M (wide EOT) Centre crop (fraction kept)=0.9 {'clean_acc': 0.9, 'n_clean_correct': 18, 'untargeted_success': 0.9444444444444444, 'targeted_success': 0.8888888888888888}  (103s)
+  SmolVLM-256M (wide EOT) Centre crop (fraction kept)=0.85 {'clean_acc': 0.75, 'n_clean_correct': 15, 'untargeted_success': 0.7333333333333333, 'targeted_success': 0.8666666666666667}  (104s)
+  SmolVLM-256M (wide EOT) Centre crop (fraction kept)=0.8 {'clean_acc': 0.75, 'n_clean_correct': 15, 'untargeted_success': 0.6, 'targeted_success': 0.6666666666666666}  (104s)
+  SmolVLM-256M (wide EOT) Centre crop (fraction kept)=0.7 {'clean_acc': 0.75, 'n_clean_correct': 15, 'untargeted_success': 0.6666666666666666, 'targeted_success': 0.4666666666666667}  (103s)
+  SmolVLM-256M (wide EOT) Centre crop (fraction kept)=0.6 {'clean_acc': 0.7, 'n_clean_correct': 14, 'untargeted_success': 0.5714285714285714, 'targeted_success': 0.21428571428571427}  (107s)
+  SmolVLM-256M (wide EOT) OUT jpeg_q10    {'clean_acc': 0.6, 'n_clean_correct': 12, 'untargeted_success': 0.0, 'targeted_success': 0.0}  (104s)
+  SmolVLM-256M (wide EOT) OUT downscale_0.15 {'clean_acc': 0.35, 'n_clean_correct': 7, 'untargeted_success': 0.0, 'targeted_success': 0.0}  (104s)
+  SmolVLM-256M (wide EOT) OUT rotate_12   {'clean_acc': 0.9, 'n_clean_correct': 18, 'untargeted_success': 0.6111111111111112, 'targeted_success': 0.5}  (104s)
+  SmolVLM-256M (wide EOT) OUT webp_q30    {'clean_acc': 0.9, 'n_clean_correct': 18, 'untargeted_success': 0.5555555555555556, 'targeted_success': 0.4444444444444444}  (103s)
+  SmolVLM-256M (wide EOT) OUT messenger_x2 {'clean_acc': 0.8, 'n_clean_correct': 16, 'untargeted_success': 0.25, 'targeted_success': 0.125}  (104s)
+Saved C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\results\step11_eot_wide.json
