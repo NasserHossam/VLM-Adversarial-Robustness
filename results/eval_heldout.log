@@ -1,6 +1,6 @@
 Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights:  18%|#8        | 87/471 [00:00<00:00, 808.41it/s]Loading weights:  36%|###5      | 168/471 [00:00<00:00, 768.65it/s]Loading weights:  52%|#####2    | 245/471 [00:00<00:00, 730.97it/s]Loading weights:  68%|######7   | 319/471 [00:00<00:00, 662.14it/s]Loading weights:  82%|########1 | 386/471 [00:00<00:00, 643.87it/s]Loading weights:  96%|#########5| 451/471 [00:00<00:00, 583.60it/s]Loading weights: 100%|##########| 471/471 [00:00<00:00, 662.73it/s]
 [transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
-C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\.venv\Lib\site-packages\transformers\utils\generic.py:1040: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Idefics3ForConditionalGeneration.forward`. Use `cache` instead.
+.\.venv\Lib\site-packages\transformers\utils\generic.py:1040: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Idefics3ForConditionalGeneration.forward`. Use `cache` instead.
   output = func(self, *args, **kwargs)
   SmolVLM-256M (white-box, EOT subset) none            {'clean_acc': 1.0, 'n_clean_correct': 40, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (308s)
   SmolVLM-256M (white-box, EOT subset) jpeg_q30        {'clean_acc': 0.9, 'n_clean_correct': 36, 'untargeted_success': 0.1388888888888889, 'targeted_success': 0.0}  (363s)
@@ -20,4 +20,4 @@ C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\.venv\Lib\site-pac
   SmolVLM-256M (EOT) saturation_1.3  {'clean_acc': 0.95, 'n_clean_correct': 38, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (867s)
   SmolVLM-256M (EOT) sensor_noise_4  {'clean_acc': 0.95, 'n_clean_correct': 38, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (340s)
   SmolVLM-256M (EOT) messenger_chain {'clean_acc': 0.725, 'n_clean_correct': 29, 'untargeted_success': 0.3793103448275862, 'targeted_success': 0.034482758620689655}  (338s)
-Saved C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\results\step5_heldout.json
+Saved .\results\step5_heldout.json

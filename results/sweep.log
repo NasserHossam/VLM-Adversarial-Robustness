@@ -1,6 +1,6 @@
 Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights:  11%|#1        | 52/471 [00:00<00:00, 519.80it/s]Loading weights:  23%|##3       | 110/471 [00:00<00:00, 552.36it/s]Loading weights:  35%|###5      | 166/471 [00:00<00:00, 535.70it/s]Loading weights:  47%|####6     | 220/471 [00:00<00:00, 531.95it/s]Loading weights:  59%|#####8    | 276/471 [00:00<00:00, 471.38it/s]Loading weights:  69%|######9   | 325/471 [00:00<00:00, 442.90it/s]Loading weights:  79%|#######8  | 371/471 [00:00<00:00, 435.76it/s]Loading weights:  88%|########8 | 416/471 [00:00<00:00, 425.84it/s]Loading weights:  97%|#########7| 459/471 [00:01<00:00, 425.10it/s]Loading weights: 100%|##########| 471/471 [00:01<00:00, 465.55it/s]
 [transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
-C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\.venv\Lib\site-packages\transformers\utils\generic.py:1040: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Idefics3ForConditionalGeneration.forward`. Use `cache` instead.
+.\.venv\Lib\site-packages\transformers\utils\generic.py:1040: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Idefics3ForConditionalGeneration.forward`. Use `cache` instead.
   output = func(self, *args, **kwargs)
   SmolVLM-256M (white-box, EOT subset) JPEG quality=90 {'clean_acc': 0.975, 'n_clean_correct': 39, 'untargeted_success': 0.5128205128205128, 'targeted_success': 0.23076923076923078}  (282s)
   SmolVLM-256M (white-box, EOT subset) JPEG quality=70 {'clean_acc': 0.95, 'n_clean_correct': 38, 'untargeted_success': 0.3157894736842105, 'targeted_success': 0.02631578947368421}  (353s)
@@ -52,5 +52,5 @@ C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\.venv\Lib\site-pac
   SmolVLM-256M (EOT) Centre crop (fraction kept)=0.8 {'clean_acc': 0.675, 'n_clean_correct': 27, 'untargeted_success': 0.5925925925925926, 'targeted_success': 0.07407407407407407}  (333s)
   SmolVLM-256M (EOT) Centre crop (fraction kept)=0.7 {'clean_acc': 0.725, 'n_clean_correct': 29, 'untargeted_success': 0.5172413793103449, 'targeted_success': 0.034482758620689655}  (342s)
   SmolVLM-256M (EOT) Centre crop (fraction kept)=0.6 {'clean_acc': 0.625, 'n_clean_correct': 25, 'untargeted_success': 0.48, 'targeted_success': 0.08}  (334s)
-Saved C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\results\step10_sweep.json
-Saved C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\figures\sweep.png
+Saved .\results\step10_sweep.json
+Saved .\figures\sweep.png

@@ -1,6 +1,6 @@
 Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights:  11%|#         | 50/471 [00:00<00:00, 486.94it/s]Loading weights:  23%|##2       | 108/471 [00:00<00:00, 538.61it/s]Loading weights:  35%|###4      | 163/471 [00:00<00:00, 534.82it/s]Loading weights:  46%|####6     | 219/471 [00:00<00:00, 522.12it/s]Loading weights:  59%|#####8    | 277/471 [00:00<00:00, 530.85it/s]Loading weights:  70%|#######   | 331/471 [00:00<00:00, 483.04it/s]Loading weights:  81%|########  | 380/471 [00:00<00:00, 474.29it/s]Loading weights:  91%|#########1| 429/471 [00:00<00:00, 472.13it/s]Loading weights: 100%|##########| 471/471 [00:00<00:00, 506.01it/s]
 [transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
-C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\.venv\Lib\site-packages\transformers\utils\generic.py:1040: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Idefics3ForConditionalGeneration.forward`. Use `cache` instead.
+.\.venv\Lib\site-packages\transformers\utils\generic.py:1040: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Idefics3ForConditionalGeneration.forward`. Use `cache` instead.
   output = func(self, *args, **kwargs)
   SmolVLM-256M (white-box) none            {'clean_acc': 0.81, 'n_clean_correct': 81, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (610s)
   SmolVLM-256M (white-box) jpeg_q95        {'clean_acc': 0.8, 'n_clean_correct': 80, 'untargeted_success': 0.675, 'targeted_success': 0.3625}  (659s)
@@ -10,4 +10,4 @@ C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\.venv\Lib\site-pac
   SmolVLM-256M (white-box) screenshot_125  {'clean_acc': 0.79, 'n_clean_correct': 79, 'untargeted_success': 1.0, 'targeted_success': 1.0}  (608s)
   SmolVLM-256M (white-box) crop_90         {'clean_acc': 0.71, 'n_clean_correct': 71, 'untargeted_success': 0.16901408450704225, 'targeted_success': 0.014084507042253521}  (633s)
   SmolVLM-256M (white-box) blur_r1         {'clean_acc': 0.77, 'n_clean_correct': 77, 'untargeted_success': 0.2987012987012987, 'targeted_success': 0.05194805194805195}  (694s)
-Saved C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\results\step2_survival.json
+Saved .\results\step2_survival.json

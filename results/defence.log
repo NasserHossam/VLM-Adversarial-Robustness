@@ -1,8 +1,8 @@
 Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights:  96%|#########5| 451/471 [00:00<00:00, 4377.91it/s]Loading weights: 100%|##########| 471/471 [00:00<00:00, 3924.38it/s]
-C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\src\defence.py:76: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:214.)
+.\src\defence.py:76: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:214.)
   real = torch.from_numpy(jpeg_uint8(to_uint8(y.detach())[0], p["q"])).permute(2, 0, 1)
 [transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
-C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\.venv\Lib\site-packages\transformers\utils\generic.py:1040: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Idefics3ForConditionalGeneration.forward`. Use `cache` instead.
+.\.venv\Lib\site-packages\transformers\utils\generic.py:1040: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Idefics3ForConditionalGeneration.forward`. Use `cache` instead.
   output = func(self, *args, **kwargs)
 23:29 untargeted 1/20 (image 0): wins after 10 steps (461s)
 23:32 untargeted 2/20 (image 1): wins after 5 steps (222s)
@@ -48,4 +48,4 @@ clean accuracy with defence: 85% (285s)
 Plain white-box PGD: {'untargeted_success': 0.0, 'targeted_success': 0.0} (516s)
 EOT (8 fixed transforms): {'untargeted_success': 0.17647058823529413, 'targeted_success': 0.0} (408s)
 Adaptive EOT (defence's own randomness): {'untargeted_success': 0.7647058823529411, 'targeted_success': 0.5882352941176471} (386s)
-Saved C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\results\step7_defence.json
+Saved .\results\step7_defence.json

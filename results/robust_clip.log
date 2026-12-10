@@ -59,4 +59,4 @@ TeCoA4 ViT-B/32 eps 8/255 targeted done in 1132s
   TeCoA4 ViT-B/32, eps 8/255 screenshot_125  {'clean_acc': 1.0, 'n_clean_correct': 100, 'untargeted_success': 0.52, 'targeted_success': 0.16}  (16s)
   TeCoA4 ViT-B/32, eps 8/255 crop_90         {'clean_acc': 0.97, 'n_clean_correct': 97, 'untargeted_success': 0.28865979381443296, 'targeted_success': 0.05154639175257732}  (15s)
   TeCoA4 ViT-B/32, eps 8/255 blur_r1         {'clean_acc': 0.97, 'n_clean_correct': 97, 'untargeted_success': 0.38144329896907214, 'targeted_success': 0.08247422680412371}  (15s)
-Saved C:\Users\HP\Desktop\Ejust\Projects\VLM Adversarial Robustness\results\step12_robust_clip.json
+Saved .\results\step12_robust_clip.json
