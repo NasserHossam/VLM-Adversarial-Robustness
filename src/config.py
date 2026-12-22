@@ -15,7 +15,8 @@ MODEL_DIR = ROOT / "models"
 
 # Runs on CPU locally; picks up a CUDA GPU automatically on Colab/Kaggle
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
-DTYPE = torch.float16 if DEVICE == "cuda" else torch.float32
+# VLM_FP32=1 keeps full precision on a GPU (small models), to stay comparable with the CPU results
+DTYPE = torch.float16 if DEVICE == "cuda" and not os.environ.get("VLM_FP32") else torch.float32
 
 # Models (Hugging Face / open_clip ids)
 CLIP_MODEL = ("ViT-B-32-quickgelu", "openai")                   # surrogate for transfer attacks
