@@ -238,6 +238,7 @@ Datasets download to `~/datasets` (override with `VLM_DATA_DIR`); model weights 
 - `src/robust_clip.py` - robust CLIP encoders, FARE4 and TeCoA4 (experiment 12)
 - `notebooks/qwen7b_kaggle.ipynb` - Qwen2.5-VL-7B on two Kaggle T4s (experiment 13); results in `results/qwen2_5_vl_7b/`
 - `src/intervals.py` - 95% confidence intervals from the saved results (no model needed)
+- `src/capture.py` - screen-and-camera test of the EOT images (tool ready, not yet run on real photos; needs `opencv-python`)
 - `src/check_env.py` - loads CLIP and the small VLM and runs one image through each
 - `results/` - JSON metrics and tables
 - `figures/` - all plots
