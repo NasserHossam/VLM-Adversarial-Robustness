@@ -22,3 +22,4 @@ results/**/*.npz
 Thumbs.db
 .vscode/
 .idea/
+capture/
