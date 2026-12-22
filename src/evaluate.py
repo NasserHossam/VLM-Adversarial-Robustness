@@ -4,7 +4,7 @@ For each model x transform: predict on clean, untargeted-adversarial and
 targeted-adversarial images after the transform. Attack success is measured only
 on images the model classifies correctly when clean (after the same transform).
 Output: results/step2_survival.json, results/step2_table.md
-Usage: python evaluate.py [clip|vlm|all|vlm-whitebox|vlm-eot|heldout]
+Usage: python evaluate.py [clip|vlm|all|vlm-whitebox|vlm-full|vlm-eot|heldout]
 heldout: SmolVLM white-box and EOT images under transforms the EOT attack never saw
          (EOT subset only) -> results/step5_heldout.json, results/step5_heldout_table.md
 """
@@ -89,6 +89,15 @@ def main(which="all"):
         clf = VlmClassifier()
         clf.name = "SmolVLM-256M (white-box)"
         results[clf.name] = evaluate(clf, wb_sets, labels, adv["targets"])
+        OUT.write_text(json.dumps(results, indent=2))
+    if which == "vlm-full":       # full-length plain attack (attack_vlm.py both full)
+        from models import VlmClassifier
+        from attack_vlm import VLM_FULL_FILE
+        fl = np.load(VLM_FULL_FILE)
+        fl_sets = {"clean": images, "untargeted": fl["untargeted"], "targeted": fl["targeted"]}
+        clf = VlmClassifier()
+        clf.name = "SmolVLM-256M (white-box, full length)"
+        results[clf.name] = evaluate(clf, fl_sets, labels, adv["targets"])
         OUT.write_text(json.dumps(results, indent=2))
     if which == "vlm-eot":        # EOT images (attack_eot.py), on its subset only
         from models import VlmClassifier
