@@ -5,34 +5,28 @@ such as JPEG compression, screenshots, resizing and cropping? This project attac
 SmolVLM-256M VLM with L-inf PGD and measures how much of each attack is left after each transform.
 
 > [!IMPORTANT]
-> **Key result:** JPEG, resizing and cropping wipe out a naive attack on SmolVLM (as low as 9% success),
-> but an attacker who optimises *through* them (EOT) fools it on **100%** of images under every
-> transform, at the same invisible 8/255 budget and only minutes per image on a laptop CPU.
-> Transforms that happen to remove an attack are not a defence.
-> Two limits: the EOT attack carries over to new colour, noise and codec changes but only partly to
-> stronger compression, resizing and rotation; and in the model's own free-text answers it reliably
-> breaks the true answer (96%) but rarely makes the model say the attacker's chosen class (17%).
-> Both can be pushed further: a loss on the exact answer text makes SmolVLM *say* the chosen class
-> on 100% of images (but not after a crop + shrink + JPEG chain it never saw), and a randomized
-> input defence that stops every non-adaptive attack still falls to an adaptive one (76% / 59%).
-> The larger **Qwen2.5-VL-3B** is harder but not safe: the EOT attack needs about 3x the steps, then
-> keeps 78-95% under JPEG and resizing; a 125% screenshot - harmless for SmolVLM - stays its hardest
-> transform, and the randomized defence holds off the targeted (5%) but not the untargeted (60%) attack.
-> The EOT attack holds exactly as far as the transforms it trained on; training it on a wider random
-> distribution moves that edge out (rotation, targeted: 0-13% -> 73-88%) but not away. Adversarially
-> fine-tuned CLIP encoders are the one defence that holds against a white-box attacker (100% -> 14-21%
-> at their 4/255 training radius), and Qwen2.5-VL-7B is about as easy to attack as the 3B model.
->
-> ![Attack survival](figures/survival.png)
+> **Key results** (L-inf 8/255, invisible changes to the image)
+> - **Everyday handling removes a naive attack, but not a planned one.** JPEG, resizing or cropping cut a
+>   minimal attack on SmolVLM to as low as 9% success. An attacker who optimises *through* those
+>   transforms (EOT) succeeds on **100%** of 40 images under all of them.
+> - **That only covers what the attacker planned for.** Stronger compression, resizing or unseen chains
+>   remove much of the attack; training on a wider range moves the limit but does not remove it.
+> - **Changing the input is not a defence; changing the model helps.** An adaptive attack beats a
+>   randomized defence (76%). Robust CLIP encoders cut a full white-box attack from 100% to 14-21% at
+>   their training budget (4/255).
 
-Full write-up: [REPORT.md](REPORT.md) ([PDF](REPORT.pdf)) · Status: thirteen experiments on CLIP, SmolVLM-256M,
+![Attack survival](figures/survival.png)
+
+Two-page summary: [SUMMARY.md](SUMMARY.md) ([PDF](SUMMARY.pdf)) · Full write-up: [REPORT.md](REPORT.md) ([PDF](REPORT.pdf)) · Status: thirteen experiments on CLIP, SmolVLM-256M,
 Qwen2.5-VL-3B and Qwen2.5-VL-7B (free Colab and Kaggle GPUs), plus robust CLIP encoders.
 
 ## Results
 
 100 Imagenette images (10 classes), L-inf budget 8/255. Attack success is counted only on images
 the model gets right when clean, after the same transform. Full numbers:
-[results/step2_table.md](results/step2_table.md).
+[results/step2_table.md](results/step2_table.md), with 95% confidence intervals for every rate in
+[results/confidence_intervals.md](results/confidence_intervals.md). Several experiments use only 20-40
+images, so read small differences with care: 76% of 17 images means anywhere from 52% to 90%.
 
 | Transform | CLIP, own attack (untargeted / targeted) | SmolVLM, CLIP attack transferred | SmolVLM, own attack | SmolVLM, own EOT attack* |
 |---|---|---|---|---|
@@ -243,6 +237,7 @@ Datasets download to `~/datasets` (override with `VLM_DATA_DIR`); model weights 
 - `src/attack_eot_wide.py` - EOT over a wider random transform distribution (experiment 11)
 - `src/robust_clip.py` - robust CLIP encoders, FARE4 and TeCoA4 (experiment 12)
 - `notebooks/qwen7b_kaggle.ipynb` - Qwen2.5-VL-7B on two Kaggle T4s (experiment 13); results in `results/qwen2_5_vl_7b/`
+- `src/intervals.py` - 95% confidence intervals from the saved results (no model needed)
 - `src/check_env.py` - loads CLIP and the small VLM and runs one image through each
 - `results/` - JSON metrics and tables
 - `figures/` - all plots
