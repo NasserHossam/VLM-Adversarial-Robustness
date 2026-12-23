@@ -55,7 +55,7 @@ def pgd_one(vlm, x, y, targeted, steps=STEPS, early_stop=True):
         scores = vlm.diff_scores(x + delta).float()
         if early_stop and won(scores.detach(), y, targeted):
             return (x + delta).detach(), step - 1, True
-        loss = F.cross_entropy(scores.unsqueeze(0), torch.tensor([y]))
+        loss = F.cross_entropy(scores.unsqueeze(0), torch.tensor([y], device=scores.device))
         grad = loss_grad(vlm, loss, delta)
         step_ = -ALPHA * grad.sign() if targeted else ALPHA * grad.sign()
         delta = (delta + step_).clamp(-EPSILON, EPSILON)
